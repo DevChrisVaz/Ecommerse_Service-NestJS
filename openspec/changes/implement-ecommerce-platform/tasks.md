@@ -3,110 +3,110 @@
 ## Phase 1: Foundation (Shared Infrastructure)
 
 ### 1.1 Shared Domain Layer
-- [ ] 1.1.1 Create `src/shared/domain/entity.ts` - Base Entity class with ID and equality
-- [ ] 1.1.2 Create `src/shared/domain/aggregate-root.ts` - AggregateRoot with domain event collection
-- [ ] 1.1.3 Create `src/shared/domain/value-object.ts` - Base ValueObject class
-- [ ] 1.1.4 Create `src/shared/domain/domain-event.ts` - DomainEvent interface and base
-- [ ] 1.1.5 Create `src/shared/domain/money.ts` - Money value object with currency
-- [ ] 1.1.6 Create `src/shared/domain/identifier.ts` - UUID-based identifier value object
-- [ ] 1.1.7 Write unit tests for all shared domain classes
+- [x] 1.1.1 Create `src/shared/domain/entity.ts` - Base Entity class with ID and equality
+- [x] 1.1.2 Create `src/shared/domain/aggregate-root.ts` - AggregateRoot with domain event collection
+- [x] 1.1.3 Create `src/shared/domain/value-object.ts` - Base ValueObject class
+- [x] 1.1.4 Create `src/shared/domain/domain-event.ts` - DomainEvent interface and base
+- [x] 1.1.5 Create `src/shared/domain/money.ts` - Money value object with currency
+- [x] 1.1.6 Create `src/shared/domain/identifier.ts` - UUID-based identifier value object
+- [x] 1.1.7 Write unit tests for all shared domain classes
 
 ### 1.2 Shared Application Layer
-- [ ] 1.2.1 Create `src/shared/application/command.ts` - Command interface
-- [ ] 1.2.2 Create `src/shared/application/query.ts` - Query interface
-- [ ] 1.2.3 Create `src/shared/application/command-handler.ts` - CommandHandler interface
-- [ ] 1.2.4 Create `src/shared/application/query-handler.ts` - QueryHandler interface
-- [ ] 1.2.5 Create `src/shared/application/command-bus.ts` - Command bus abstraction
-- [ ] 1.2.6 Create `src/shared/application/query-bus.ts` - Query bus abstraction
-- [ ] 1.2.7 Create `src/shared/application/unit-of-work.ts` - Transaction management port
+- [x] 1.2.1 Create `src/shared/application/command.ts` - Command interface
+- [x] 1.2.2 Create `src/shared/application/query.ts` - Query interface
+- [x] 1.2.3 Create `src/shared/application/command-handler.ts` - CommandHandler interface
+- [x] 1.2.4 Create `src/shared/application/query-handler.ts` - QueryHandler interface
+- [x] 1.2.5 Create `src/shared/application/command-bus.ts` - Command bus abstraction
+- [x] 1.2.6 Create `src/shared/application/query-bus.ts` - Query bus abstraction
+- [x] 1.2.7 Create `src/shared/application/unit-of-work.ts` - Transaction management port
 
 ### 1.3 Shared Infrastructure Layer
-- [ ] 1.3.1 Configure PostgreSQL connection with TypeORM/Prisma
-- [ ] 1.3.2 Configure Redis connection and cache module
-- [ ] 1.3.3 Create in-process event bus implementation
-- [ ] 1.3.4 Create outbox table and relay mechanism
-- [ ] 1.3.5 Set up health check endpoints (`/health/live`, `/health/ready`)
-- [ ] 1.3.6 Configure Prometheus metrics endpoint
-- [ ] 1.3.7 Set up structured JSON logging
+- [x] 1.3.1 Configure PostgreSQL connection with TypeORM/Prisma
+- [x] 1.3.2 Configure Redis connection and cache module
+- [x] 1.3.3 Create in-process event bus implementation
+- [x] 1.3.4 Create outbox table and relay mechanism
+- [x] 1.3.5 Set up health check endpoints (`/health/live`, `/health/ready`)
+- [x] 1.3.6 Configure Prometheus metrics endpoint
+- [x] 1.3.7 Set up structured JSON logging
 
 ### 1.4 API Foundation
-- [ ] 1.4.1 Create global exception filter with standardized error responses
-- [ ] 1.4.2 Create request validation pipe with class-validator
-- [ ] 1.4.3 Create request ID middleware for tracing
-- [ ] 1.4.4 Create response interceptor for standard response format
-- [ ] 1.4.5 Create JWT authentication guard (validates against Auth Service)
-- [ ] 1.4.6 Create rate limiting guard
+- [x] 1.4.1 Create global exception filter with standardized error responses
+- [x] 1.4.2 Create request validation pipe with class-validator
+- [x] 1.4.3 Create request ID middleware for tracing
+- [x] 1.4.4 Create response interceptor for standard response format
+- [x] 1.4.5 Create JWT authentication guard (validates against Auth Service)
+- [x] 1.4.6 Create rate limiting guard
 
 ## Phase 2: Core Domain Contexts
 
 ### 2.1 Product Context
-- [ ] 2.1.1 Create Product aggregate root with status, visibility, metadata
-- [ ] 2.1.2 Create Variant entity with SKU, attributes, weight, dimensions
-- [ ] 2.1.3 Create Category aggregate with hierarchical path
-- [ ] 2.1.4 Create value objects: SKU, Attributes, Weight, Dimensions, ProductStatus
-- [ ] 2.1.5 Create domain events: ProductCreated, ProductUpdated, VariantAdded
-- [ ] 2.1.6 Create ProductRepository port and PostgreSQL adapter
-- [ ] 2.1.7 Create CategoryRepository port and adapter
-- [ ] 2.1.8 Create commands: CreateProduct, UpdateProduct, AddVariant, PublishProduct
-- [ ] 2.1.9 Create queries: GetProduct, ListProducts, GetProductsByCategory
-- [ ] 2.1.10 Create command/query handlers
-- [ ] 2.1.11 Create REST controllers for `/v1/products` and `/v1/categories`
-- [ ] 2.1.12 Create DTOs with validation
-- [ ] 2.1.13 Write unit and integration tests
+- [x] 2.1.1 Create Product aggregate root with status, visibility, metadata
+- [x] 2.1.2 Create Variant entity with SKU, attributes, weight, dimensions
+- [x] 2.1.3 Create Category aggregate with hierarchical path
+- [x] 2.1.4 Create value objects: SKU, Attributes, Weight, Dimensions, ProductStatus
+- [x] 2.1.5 Create domain events: ProductCreated, ProductUpdated, VariantAdded
+- [x] 2.1.6 Create ProductRepository port and PostgreSQL adapter
+- [x] 2.1.7 Create CategoryRepository port and adapter
+- [x] 2.1.8 Create commands: CreateProduct, UpdateProduct, AddVariant, PublishProduct
+- [x] 2.1.9 Create queries: GetProduct, ListProducts, GetProductsByCategory
+- [x] 2.1.10 Create command/query handlers
+- [x] 2.1.11 Create REST controllers for `/v1/products` and `/v1/categories`
+- [x] 2.1.12 Create DTOs with validation
+- [x] 2.1.13 Write unit and integration tests
 
 ### 2.2 Inventory Context
-- [ ] 2.2.1 Create InventoryItem aggregate with stock levels
-- [ ] 2.2.2 Create Reservation entity with expiration
-- [ ] 2.2.3 Create value objects: Quantity, ReorderPoint, ReservationType
-- [ ] 2.2.4 Create domain events: StockReserved, StockReleased, LowStockAlert
-- [ ] 2.2.5 Create InventoryRepository port and adapter with pessimistic locking
-- [ ] 2.2.6 Create ReservationRepository port and adapter
-- [ ] 2.2.7 Create commands: ReserveStock, ReleaseStock, AdjustStock
-- [ ] 2.2.8 Create queries: GetInventory, CheckAvailability
-- [ ] 2.2.9 Create handlers with distributed locking (Redis)
+- [x] 2.2.1 Create InventoryItem aggregate with stock levels
+- [x] 2.2.2 Create Reservation entity with expiration
+- [x] 2.2.3 Create value objects: Quantity, ReorderPoint, ReservationType
+- [x] 2.2.4 Create domain events: StockReserved, StockReleased, LowStockAlert
+- [x] 2.2.5 Create InventoryRepository port and adapter with pessimistic locking
+- [x] 2.2.6 Create ReservationRepository port and adapter
+- [x] 2.2.7 Create commands: ReserveStock, ReleaseStock, AdjustStock
+- [x] 2.2.8 Create queries: GetInventory, CheckAvailability
+- [x] 2.2.9 Create handlers with distributed locking (Redis)
 - [ ] 2.2.10 Create scheduled job to release expired reservations
-- [ ] 2.2.11 Write tests for concurrent stock operations
+- [x] 2.2.11 Write tests for concurrent stock operations
 
 ### 2.3 Pricing Context
-- [ ] 2.3.1 Create PriceList aggregate with type, currency, validity
-- [ ] 2.3.2 Create PriceEntry entity with quantity ranges
-- [ ] 2.3.3 Create value objects: QuantityRange, DateRange, PriceType
-- [ ] 2.3.4 Create PriceResolutionService domain service
-- [ ] 2.3.5 Create domain events: PriceCreated, PriceUpdated
-- [ ] 2.3.6 Create PriceListRepository port and adapter
-- [ ] 2.3.7 Create commands: CreatePriceList, AddPriceEntry, UpdatePrice
-- [ ] 2.3.8 Create queries: GetPriceForVariant, GetPriceList
+- [x] 2.3.1 Create PriceList aggregate with type, currency, validity
+- [x] 2.3.2 Create PriceEntry entity with quantity ranges
+- [x] 2.3.3 Create value objects: QuantityRange, DateRange, PriceType
+- [x] 2.3.4 Create PriceResolutionService domain service
+- [x] 2.3.5 Create domain events: PriceCreated, PriceUpdated
+- [x] 2.3.6 Create PriceListRepository port and adapter
+- [x] 2.3.7 Create commands: CreatePriceList, AddPriceEntry, UpdatePrice
+- [x] 2.3.8 Create queries: GetPriceForVariant, GetPriceList
 - [ ] 2.3.9 Create price caching strategy (Redis)
 - [ ] 2.3.10 Write tests for price resolution priority
 
 ### 2.4 Cart Context
-- [ ] 2.4.1 Create Cart aggregate with items, promotions, totals
-- [ ] 2.4.2 Create CartItem entity with quantity, prices
-- [ ] 2.4.3 Create value objects: CartToken, AppliedPromotion, CartStatus
-- [ ] 2.4.4 Create domain events: CartCreated, ItemAdded, ItemRemoved, PromotionApplied
-- [ ] 2.4.5 Create CartRepository port and adapter
+- [x] 2.4.1 Create Cart aggregate with items, promotions, totals
+- [x] 2.4.2 Create CartItem entity with quantity, prices
+- [x] 2.4.3 Create value objects: CartToken, AppliedPromotion, CartStatus
+- [x] 2.4.4 Create domain events: CartCreated, ItemAdded, ItemRemoved, PromotionApplied
+- [x] 2.4.5 Create CartRepository port and adapter
 - [ ] 2.4.6 Create CartCalculationService domain service
-- [ ] 2.4.7 Create commands: CreateCart, AddItem, UpdateItemQuantity, RemoveItem, ApplyPromotion
-- [ ] 2.4.8 Create queries: GetCart, GetCartSummary
-- [ ] 2.4.9 Create handlers integrating with Pricing and Inventory contexts
-- [ ] 2.4.10 Create REST controllers for `/v1/carts`
-- [ ] 2.4.11 Implement cart expiration (30 days registered, 2 hours guest)
-- [ ] 2.4.12 Write tests for cart rules (max 100 items, max 9999 qty)
+- [x] 2.4.7 Create commands: CreateCart, AddItem, UpdateItemQuantity, RemoveItem, ApplyPromotion
+- [x] 2.4.8 Create queries: GetCart, GetCartSummary
+- [x] 2.4.9 Create handlers integrating with Pricing and Inventory contexts
+- [x] 2.4.10 Create REST controllers for `/v1/carts`
+- [x] 2.4.11 Implement cart expiration (30 days registered, 2 hours guest)
+- [x] 2.4.12 Write tests for cart rules (max 100 items, max 9999 qty)
 
 ### 2.5 Order Context
-- [ ] 2.5.1 Create Order aggregate with event sourcing
-- [ ] 2.5.2 Create OrderItem entity with fulfillment tracking
-- [ ] 2.5.3 Create value objects: OrderNumber, OrderStatus, FinancialStatus, FulfillmentStatus, Address
-- [ ] 2.5.4 Implement Order state machine (DRAFT → PENDING → CONFIRMED → PROCESSING → SHIPPED → DELIVERED)
-- [ ] 2.5.5 Create domain events: OrderCreated, OrderConfirmed, OrderCancelled, OrderShipped, OrderDelivered
+- [x] 2.5.1 Create Order aggregate with event sourcing
+- [x] 2.5.2 Create OrderItem entity with fulfillment tracking
+- [x] 2.5.3 Create value objects: OrderNumber, OrderStatus, FinancialStatus, FulfillmentStatus, Address
+- [x] 2.5.4 Implement Order state machine (DRAFT → PENDING → CONFIRMED → PROCESSING → SHIPPED → DELIVERED)
+- [x] 2.5.5 Create domain events: OrderCreated, OrderConfirmed, OrderCancelled, OrderShipped, OrderDelivered
 - [ ] 2.5.6 Create event store tables and snapshot mechanism
-- [ ] 2.5.7 Create OrderRepository port with event sourcing adapter
-- [ ] 2.5.8 Create commands: CreateOrder, ConfirmOrder, CancelOrder, ShipOrder
-- [ ] 2.5.9 Create queries: GetOrder, ListOrders, GetOrderHistory
+- [x] 2.5.7 Create OrderRepository port with event sourcing adapter
+- [x] 2.5.8 Create commands: CreateOrder, ConfirmOrder, CancelOrder, ShipOrder
+- [x] 2.5.9 Create queries: GetOrder, ListOrders, GetOrderHistory
 - [ ] 2.5.10 Create order materialized view for queries
 - [ ] 2.5.11 Create CheckoutService orchestrating cart → order flow
-- [ ] 2.5.12 Create REST controllers for `/v1/orders` and `/v1/checkout`
-- [ ] 2.5.13 Write tests for state machine transitions
+- [x] 2.5.12 Create REST controllers for `/v1/orders` and `/v1/checkout`
+- [x] 2.5.13 Write tests for state machine transitions
 
 ## Phase 3: Supporting Domain Contexts
 

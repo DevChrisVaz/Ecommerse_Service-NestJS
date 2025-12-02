@@ -36,7 +36,6 @@ export abstract class AggregateRoot<TId extends Identifier> extends Entity<TId> 
    */
   protected addDomainEvent(event: DomainEvent): void {
     this._domainEvents.push(event);
-    this.markUpdated();
   }
 
   /**
