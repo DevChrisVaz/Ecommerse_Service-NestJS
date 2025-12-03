@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 // This is a mock implementation - parameters are documented but unused until real Stripe SDK is integrated
 import { Injectable } from '@nestjs/common';
 import {

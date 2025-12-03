@@ -14,7 +14,8 @@ interface ExecutedQuery {
  */
 export class MockQueryBus extends QueryBus {
   private executedQueries: ExecutedQuery[] = [];
-  private handlers: Map<string, QueryHandler<Query<unknown>, unknown>> = new Map();
+  private handlers: Map<string, QueryHandler<Query<unknown>, unknown>> =
+    new Map();
   private mockResults: Map<string, unknown> = new Map();
   private mockErrors: Map<string, Error> = new Map();
 
@@ -69,7 +70,10 @@ export class MockQueryBus extends QueryBus {
     queryType: new (...args: unknown[]) => TQuery,
     handler: QueryHandler<TQuery, TResult>,
   ): void {
-    this.handlers.set(queryType.name, handler as QueryHandler<Query<unknown>, unknown>);
+    this.handlers.set(
+      queryType.name,
+      handler as QueryHandler<Query<unknown>, unknown>,
+    );
   }
 
   // Test helpers

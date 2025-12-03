@@ -42,7 +42,7 @@ import {
   AddVariantDto,
   UpdateVariantDto,
   ListProductsQueryDto,
-} from './product.dtos';
+} from './dto';
 
 /**
  * Products API controller.

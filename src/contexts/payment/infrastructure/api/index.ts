@@ -177,9 +177,8 @@ export class PaymentController {
   @Post('webhook')
   @HttpCode(HttpStatus.OK)
   handleWebhook(
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     @Req() _req: RawBodyRequest<Request>,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
     @Headers('stripe-signature') _signature: string,
   ): { received: boolean } {
     // Process webhook payload

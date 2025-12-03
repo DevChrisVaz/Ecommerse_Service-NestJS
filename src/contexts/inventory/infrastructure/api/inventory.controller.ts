@@ -23,34 +23,13 @@ import {
   GetLowStockItemsQuery,
   StockItemDto,
 } from '../../application/queries';
-
-class CreateStockItemDto {
-  variantId!: string;
-  sku!: string;
-  initialQuantity?: number;
-  lowStockThreshold?: number;
-}
-
-class AddStockDto {
-  quantity!: number;
-  reason?: string;
-}
-
-class ReserveStockDto {
-  variantId!: string;
-  quantity!: number;
-  orderId?: string;
-  cartId?: string;
-  ttlMinutes?: number;
-}
-
-class ConfirmReservationDto {
-  orderId!: string;
-}
-
-class ReleaseReservationDto {
-  reason!: string;
-}
+import {
+  CreateStockItemDto,
+  AddStockDto,
+  ReserveStockDto,
+  ConfirmReservationDto,
+  ReleaseReservationDto,
+} from './dto';
 
 @Controller('inventory')
 export class InventoryController {

@@ -27,7 +27,9 @@ export class MockUnitOfWork extends UnitOfWork {
   private failureError: Error | null = null;
   private currentTx: MockTransactionContext | null = null;
 
-  async transaction<T>(work: (tx: TransactionContext) => Promise<T>): Promise<T> {
+  async transaction<T>(
+    work: (tx: TransactionContext) => Promise<T>,
+  ): Promise<T> {
     this.transactionCount++;
     const tx = new MockTransactionContext();
     this.currentTx = tx;

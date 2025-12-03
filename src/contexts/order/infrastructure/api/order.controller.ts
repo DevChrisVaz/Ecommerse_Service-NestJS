@@ -17,52 +17,17 @@ import {
   DeliverOrderCommand,
   CancelOrderCommand,
   RefundOrderCommand,
-  OrderItemData,
-  ShippingAddressData,
 } from '../../application/commands';
 import { GetOrderQuery, ListOrdersQuery } from '../../application/queries';
 import { OrderDto } from '../../application/dtos';
-
-class PlaceOrderDto {
-  customerId!: string;
-  cartId!: string;
-  items!: OrderItemData[];
-  shippingAddress!: ShippingAddressData;
-  subtotal!: number;
-  discount!: number;
-  shipping!: number;
-  tax!: number;
-  currency!: string;
-  promotionIds!: string[];
-}
-
-class RecordPaymentDto {
-  paymentId!: string;
-  amount!: number;
-  currency!: string;
-  paymentMethod!: string;
-}
-
-class ShipOrderDto {
-  trackingNumber!: string;
-  carrier!: string;
-  estimatedDeliveryDate?: string;
-}
-
-class DeliverOrderDto {
-  signedBy?: string;
-}
-
-class CancelOrderDto {
-  reason!: string;
-  cancelledBy!: string;
-}
-
-class RefundOrderDto {
-  refundId!: string;
-  amount!: number;
-  reason!: string;
-}
+import {
+  PlaceOrderDto,
+  RecordPaymentDto,
+  ShipOrderDto,
+  DeliverOrderDto,
+  CancelOrderDto,
+  RefundOrderDto,
+} from './dto';
 
 @Controller('orders')
 export class OrderController {

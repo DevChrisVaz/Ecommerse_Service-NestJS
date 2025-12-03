@@ -15,7 +15,6 @@ import {
   CreatePriceListCommand,
   UpdatePriceListCommand,
   DeletePriceListCommand,
-  PriceEntryInput,
 } from '../../application/commands';
 import {
   GetPriceListQuery,
@@ -23,32 +22,7 @@ import {
   ResolvePriceQuery,
 } from '../../application/queries';
 import { PriceListDto, ResolvedPriceDto } from '../../application/dtos';
-
-class CreatePriceListDto {
-  name!: string;
-  type!: 'base' | 'sale' | 'customer_group' | 'volume';
-  currency!: string;
-  priority!: number;
-  entries!: PriceEntryInput[];
-  startDate?: string;
-  endDate?: string;
-  customerGroupIds?: string[];
-}
-
-class UpdatePriceListDto {
-  name?: string;
-  priority?: number;
-  startDate?: string;
-  endDate?: string;
-  entries?: PriceEntryInput[];
-}
-
-class ResolvePriceDto {
-  variantId!: string;
-  quantity!: number;
-  customerGroupId?: string;
-  currency?: string;
-}
+import { CreatePriceListDto, UpdatePriceListDto, ResolvePriceDto } from './dto';
 
 @Controller('pricing')
 export class PricingController {

@@ -20,32 +20,12 @@ import {
 } from '../../application/commands';
 import { GetCartQuery, GetCartBySessionQuery } from '../../application/queries';
 import { CartDto } from '../../application/dtos';
-
-class CreateCartDto {
-  sessionId!: string;
-  customerId?: string;
-  currency?: string;
-}
-
-class AddItemDto {
-  variantId!: string;
-  productId!: string;
-  productName!: string;
-  variantName!: string;
-  sku!: string;
-  quantity!: number;
-  unitPrice!: number;
-  currency!: string;
-}
-
-class UpdateQuantityDto {
-  quantity!: number;
-}
-
-class ApplyPromotionDto {
-  promotionId!: string;
-  discountAmount!: number;
-}
+import {
+  CreateCartDto,
+  AddItemDto,
+  UpdateQuantityDto,
+  ApplyPromotionDto,
+} from './dto';
 
 @Controller('carts')
 export class CartController {

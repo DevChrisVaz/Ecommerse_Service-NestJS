@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
 import { DomainEvent } from '../domain/domain-event';
 import { EventBus, EventHandler } from '../application/event-bus';
 
@@ -39,7 +38,7 @@ export class MockEventBus extends EventBus {
     };
   }
 
-  subscribeAll(handler: EventHandler): () => void {
+  subscribeAll(_handler: EventHandler): () => void {
     // Not implemented for mock - just return a no-op unsubscribe
     return () => {};
   }

@@ -1,2 +1,2 @@
 export * from './product.controller';
-export * from './product.dtos';
+export * from './dto';
