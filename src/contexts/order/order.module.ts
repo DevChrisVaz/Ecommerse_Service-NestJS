@@ -11,8 +11,14 @@ import {
   TypeOrmOrderRepository,
   TypeOrmOrderEventStore,
 } from './infrastructure/persistence/repositories';
-import { OrderRepository, OrderEventStore } from './domain/repositories/order.repository';
-import { OrderCommandHandlers, OrderQueryHandlers } from './application/handlers';
+import {
+  OrderRepository,
+  OrderEventStore,
+} from './domain/repositories/order.repository';
+import {
+  OrderCommandHandlers,
+  OrderQueryHandlers,
+} from './application/handlers';
 import { OrderController } from './infrastructure/api/order.controller';
 
 @Module({

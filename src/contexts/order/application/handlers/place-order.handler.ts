@@ -1,4 +1,7 @@
-import { CommandHandlerFor, ICommandHandler } from '../../../../shared/application';
+import {
+  CommandHandlerFor,
+  ICommandHandler,
+} from '../../../../shared/application';
 import { Order } from '../../domain/entities/order';
 import { OrderRepository } from '../../domain/repositories/order.repository';
 import { ShippingAddress } from '../../domain/value-objects';
@@ -6,7 +9,10 @@ import { PlaceOrderCommand } from '../commands/place-order.command';
 import { Money } from '../../../../shared/domain/money';
 
 @CommandHandlerFor(PlaceOrderCommand)
-export class PlaceOrderHandler implements ICommandHandler<PlaceOrderCommand, string> {
+export class PlaceOrderHandler implements ICommandHandler<
+  PlaceOrderCommand,
+  string
+> {
   constructor(private readonly orderRepository: OrderRepository) {}
 
   async execute(command: PlaceOrderCommand): Promise<string> {

@@ -14,9 +14,10 @@ import { ProductRepository } from '../../domain/repositories/product.repository'
 
 @Injectable()
 @CommandHandlerFor(CreateProductCommand)
-export class CreateProductHandler
-  implements CommandHandler<CreateProductCommand, CreateProductResult>
-{
+export class CreateProductHandler implements CommandHandler<
+  CreateProductCommand,
+  CreateProductResult
+> {
   constructor(
     private readonly productRepository: ProductRepository,
     private readonly unitOfWork: UnitOfWork,

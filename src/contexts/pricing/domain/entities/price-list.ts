@@ -1,6 +1,11 @@
 import { AggregateRoot } from '../../../../shared/domain/aggregate-root';
 import { Money } from '../../../../shared/domain/money';
-import { PriceListId, PriceEntryId, PriceListType, PriceTier } from '../value-objects';
+import {
+  PriceListId,
+  PriceEntryId,
+  PriceListType,
+  PriceTier,
+} from '../value-objects';
 
 interface PriceEntry {
   id: PriceEntryId;
@@ -82,17 +87,39 @@ export class PriceList extends AggregateRoot<PriceListId> {
     return new PriceList(id, props);
   }
 
-  get name(): string { return this._name; }
-  get type(): PriceListType { return this._type; }
-  get currency(): string { return this._currency; }
-  get priority(): number { return this._priority; }
-  get isActive(): boolean { return this._isActive; }
-  get validFrom(): Date | null { return this._validFrom; }
-  get validUntil(): Date | null { return this._validUntil; }
-  get customerGroupIds(): string[] { return [...this._customerGroupIds]; }
-  get entries(): PriceEntry[] { return [...this._entries.values()]; }
-  get createdAt(): Date { return this._createdAt; }
-  get updatedAt(): Date { return this._updatedAt; }
+  get name(): string {
+    return this._name;
+  }
+  get type(): PriceListType {
+    return this._type;
+  }
+  get currency(): string {
+    return this._currency;
+  }
+  get priority(): number {
+    return this._priority;
+  }
+  get isActive(): boolean {
+    return this._isActive;
+  }
+  get validFrom(): Date | null {
+    return this._validFrom;
+  }
+  get validUntil(): Date | null {
+    return this._validUntil;
+  }
+  get customerGroupIds(): string[] {
+    return [...this._customerGroupIds];
+  }
+  get entries(): PriceEntry[] {
+    return [...this._entries.values()];
+  }
+  get createdAt(): Date {
+    return this._createdAt;
+  }
+  get updatedAt(): Date {
+    return this._updatedAt;
+  }
 
   isValidAt(date: Date = new Date()): boolean {
     if (!this._isActive) return false;
@@ -124,7 +151,9 @@ export class PriceList extends AggregateRoot<PriceListId> {
     if (!entry || !entry.isActive) return null;
 
     // Check for tier pricing
-    for (const tier of entry.tiers.sort((a, b) => b.minQuantity - a.minQuantity)) {
+    for (const tier of entry.tiers.sort(
+      (a, b) => b.minQuantity - a.minQuantity,
+    )) {
       if (tier.matchesQuantity(quantity)) {
         return Money.fromMinorUnits(tier.priceAmount, tier.currency);
       }

@@ -1,5 +1,5 @@
 import { StockItem } from '../entities/stock-item';
-import { StockItemId, ReservationId, Quantity } from '../value-objects';
+import { ReservationId } from '../value-objects';
 import { BusinessRuleViolationError } from '../../../../shared/domain/errors';
 
 describe('StockItem', () => {
@@ -239,10 +239,7 @@ describe('StockItem', () => {
       });
 
       expect(() =>
-        stockItem.releaseReservation(
-          ReservationId.generate(),
-          'Reason',
-        ),
+        stockItem.releaseReservation(ReservationId.generate(), 'Reason'),
       ).toThrow(BusinessRuleViolationError);
     });
 
@@ -296,10 +293,7 @@ describe('StockItem', () => {
       });
 
       expect(() =>
-        stockItem.confirmReservation(
-          ReservationId.generate(),
-          'order-123',
-        ),
+        stockItem.confirmReservation(ReservationId.generate(), 'order-123'),
       ).toThrow(BusinessRuleViolationError);
     });
 

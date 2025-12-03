@@ -1,4 +1,7 @@
-import { CommandHandlerFor, ICommandHandler } from '../../../../shared/application';
+import {
+  CommandHandlerFor,
+  ICommandHandler,
+} from '../../../../shared/application';
 import { PriceListRepository } from '../../domain/repositories/price-list.repository';
 import { PriceListId, PriceTier } from '../../domain/value-objects';
 import { UpdatePriceListCommand } from '../commands/update-price-list.command';
@@ -6,7 +9,10 @@ import { Money } from '../../../../shared/domain/money';
 import { NotFoundError } from '../../../../shared/domain/errors';
 
 @CommandHandlerFor(UpdatePriceListCommand)
-export class UpdatePriceListHandler implements ICommandHandler<UpdatePriceListCommand, void> {
+export class UpdatePriceListHandler implements ICommandHandler<
+  UpdatePriceListCommand,
+  void
+> {
   constructor(private readonly priceListRepository: PriceListRepository) {}
 
   async execute(command: UpdatePriceListCommand): Promise<void> {
@@ -27,7 +33,8 @@ export class UpdatePriceListHandler implements ICommandHandler<UpdatePriceListCo
       }
 
       for (const entry of command.entries) {
-        const baseTier = entry.tiers.find((t) => t.minQuantity === 1) ?? entry.tiers[0];
+        const baseTier =
+          entry.tiers.find((t) => t.minQuantity === 1) ?? entry.tiers[0];
         const basePrice = Money.create(baseTier.price, priceList.currency);
 
         const tiers = entry.tiers

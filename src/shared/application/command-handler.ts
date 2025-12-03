@@ -33,5 +33,13 @@ export function CommandHandlerFor<TCommand extends Command>(
 export function getHandledCommand(
   handler: object,
 ): (new (...args: unknown[]) => Command) | undefined {
-  return Reflect.getMetadata(COMMAND_HANDLER_METADATA, handler.constructor);
+  return Reflect.getMetadata(COMMAND_HANDLER_METADATA, handler.constructor) as
+    | (new (...args: unknown[]) => Command)
+    | undefined;
 }
+
+// Alias for backward compatibility
+export type ICommandHandler<
+  TCommand extends Command,
+  TResult = void,
+> = CommandHandler<TCommand, TResult>;

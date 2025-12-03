@@ -32,7 +32,10 @@ export class StockItemEntity {
   @Column({ type: 'integer', name: 'low_stock_threshold', default: 10 })
   lowStockThreshold: number;
 
-  @OneToMany(() => ReservationEntity, (r) => r.stockItem, { cascade: true, eager: true })
+  @OneToMany(() => ReservationEntity, (r) => r.stockItem, {
+    cascade: true,
+    eager: true,
+  })
   reservations: ReservationEntity[];
 
   @VersionColumn()

@@ -1,7 +1,7 @@
 import { AggregateRoot } from '../../../../shared/domain/aggregate-root';
 import { BusinessRuleViolationError } from '../../../../shared/domain/errors';
 import { StockItemId, ReservationId, Quantity } from '../value-objects';
-import { Reservation, ReservationStatus } from './reservation';
+import { Reservation } from './reservation';
 import {
   StockItemCreatedEvent,
   StockAddedEvent,
@@ -237,7 +237,9 @@ export class StockItem extends AggregateRoot<StockItemId> {
     reservation.release();
 
     this._availableQuantity = this._availableQuantity.add(reservation.quantity);
-    this._reservedQuantity = this._reservedQuantity.subtract(reservation.quantity);
+    this._reservedQuantity = this._reservedQuantity.subtract(
+      reservation.quantity,
+    );
     this._updatedAt = new Date();
 
     this.addDomainEvent(
@@ -267,7 +269,9 @@ export class StockItem extends AggregateRoot<StockItemId> {
     }
 
     reservation.confirm(orderId);
-    this._reservedQuantity = this._reservedQuantity.subtract(reservation.quantity);
+    this._reservedQuantity = this._reservedQuantity.subtract(
+      reservation.quantity,
+    );
     this._updatedAt = new Date();
 
     this.addDomainEvent(
@@ -286,8 +290,12 @@ export class StockItem extends AggregateRoot<StockItemId> {
     for (const reservation of this._reservations.values()) {
       if (reservation.isActive && now > reservation.expiresAt) {
         reservation.markExpired();
-        this._availableQuantity = this._availableQuantity.add(reservation.quantity);
-        this._reservedQuantity = this._reservedQuantity.subtract(reservation.quantity);
+        this._availableQuantity = this._availableQuantity.add(
+          reservation.quantity,
+        );
+        this._reservedQuantity = this._reservedQuantity.subtract(
+          reservation.quantity,
+        );
         releasedCount++;
 
         this.addDomainEvent(

@@ -67,7 +67,7 @@ export class TypeOrmUnitOfWork extends UnitOfWork {
 
   async commit(tx: TransactionContext): Promise<void> {
     const context = tx as TypeOrmTransactionContext;
-    const queryRunner = context.connection as QueryRunner;
+    const queryRunner = context.connection;
     try {
       await queryRunner.commitTransaction();
     } finally {
@@ -78,7 +78,7 @@ export class TypeOrmUnitOfWork extends UnitOfWork {
 
   async rollback(tx: TransactionContext): Promise<void> {
     const context = tx as TypeOrmTransactionContext;
-    const queryRunner = context.connection as QueryRunner;
+    const queryRunner = context.connection;
     try {
       await queryRunner.rollbackTransaction();
     } finally {

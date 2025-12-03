@@ -25,6 +25,10 @@ export class EntityNotFoundError extends DomainError {
   }
 }
 
+// Alias for backward compatibility
+export const NotFoundError = EntityNotFoundError;
+export type NotFoundError = EntityNotFoundError;
+
 /**
  * Error when validation fails.
  */

@@ -2,8 +2,18 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Order } from '../../../domain/entities/order';
-import { OrderRepository, OrderEventStore } from '../../../domain/repositories/order.repository';
-import { OrderId, OrderItemId, OrderStatus, ShippingAddress, OrderLine, OrderTotals } from '../../../domain/value-objects';
+import {
+  OrderRepository,
+  OrderEventStore,
+} from '../../../domain/repositories/order.repository';
+import {
+  OrderId,
+  OrderItemId,
+  OrderStatus,
+  ShippingAddress,
+  OrderLine,
+  OrderTotals,
+} from '../../../domain/value-objects';
 import { OrderEntity } from '../entities/order.entity';
 import { OrderItemEntity } from '../entities/order-item.entity';
 import { OrderEventEntity } from '../entities/order-event.entity';
@@ -74,13 +84,15 @@ export class TypeOrmOrderRepository extends OrderRepository {
       order: { createdAt: 'DESC' },
     });
 
-    return Promise.all(entities.map(async (e) => {
-      const notes = await this.orderNoteRepo.find({
-        where: { orderId: e.id },
-        order: { addedAt: 'ASC' },
-      });
-      return this.toDomain(e, notes);
-    }));
+    return Promise.all(
+      entities.map(async (e) => {
+        const notes = await this.orderNoteRepo.find({
+          where: { orderId: e.id },
+          order: { addedAt: 'ASC' },
+        });
+        return this.toDomain(e, notes);
+      }),
+    );
   }
 
   async findByStatus(status: OrderStatus): Promise<Order[]> {
@@ -90,29 +102,36 @@ export class TypeOrmOrderRepository extends OrderRepository {
       order: { createdAt: 'DESC' },
     });
 
-    return Promise.all(entities.map(async (e) => {
-      const notes = await this.orderNoteRepo.find({
-        where: { orderId: e.id },
-        order: { addedAt: 'ASC' },
-      });
-      return this.toDomain(e, notes);
-    }));
+    return Promise.all(
+      entities.map(async (e) => {
+        const notes = await this.orderNoteRepo.find({
+          where: { orderId: e.id },
+          order: { addedAt: 'ASC' },
+        });
+        return this.toDomain(e, notes);
+      }),
+    );
   }
 
-  async findByCustomerIdAndStatus(customerId: string, status: OrderStatus): Promise<Order[]> {
+  async findByCustomerIdAndStatus(
+    customerId: string,
+    status: OrderStatus,
+  ): Promise<Order[]> {
     const entities = await this.orderRepo.find({
       where: { customerId, status: status.toString() },
       relations: ['items'],
       order: { createdAt: 'DESC' },
     });
 
-    return Promise.all(entities.map(async (e) => {
-      const notes = await this.orderNoteRepo.find({
-        where: { orderId: e.id },
-        order: { addedAt: 'ASC' },
-      });
-      return this.toDomain(e, notes);
-    }));
+    return Promise.all(
+      entities.map(async (e) => {
+        const notes = await this.orderNoteRepo.find({
+          where: { orderId: e.id },
+          order: { addedAt: 'ASC' },
+        });
+        return this.toDomain(e, notes);
+      }),
+    );
   }
 
   private toDomain(entity: OrderEntity, notes: OrderNoteEntity[]): Order {
@@ -148,7 +167,7 @@ export class TypeOrmOrderRepository extends OrderRepository {
     });
 
     // Use private constructor via casting
-    const order = Object.create(Order.prototype);
+    const order = Object.create(Order.prototype) as Order;
     Object.assign(order, {
       _id: OrderId.create(entity.id),
       _customerId: entity.customerId,
@@ -158,26 +177,32 @@ export class TypeOrmOrderRepository extends OrderRepository {
       _shippingAddress: shippingAddress,
       _totals: totals,
       _promotionIds: entity.promotionIds ?? [],
-      _payment: entity.paymentId ? {
-        paymentId: entity.paymentId,
-        amount: Number(entity.paymentAmount),
-        currency: entity.paymentCurrency!,
-        paymentMethod: entity.paymentMethod!,
-        paidAt: entity.paidAt!,
-      } : undefined,
-      _shipping: entity.trackingNumber ? {
-        trackingNumber: entity.trackingNumber,
-        carrier: entity.carrier!,
-        shippedAt: entity.shippedAt!,
-        estimatedDeliveryDate: entity.estimatedDeliveryDate,
-      } : undefined,
+      _payment: entity.paymentId
+        ? {
+            paymentId: entity.paymentId,
+            amount: Number(entity.paymentAmount),
+            currency: entity.paymentCurrency!,
+            paymentMethod: entity.paymentMethod!,
+            paidAt: entity.paidAt!,
+          }
+        : undefined,
+      _shipping: entity.trackingNumber
+        ? {
+            trackingNumber: entity.trackingNumber,
+            carrier: entity.carrier!,
+            shippedAt: entity.shippedAt!,
+            estimatedDeliveryDate: entity.estimatedDeliveryDate,
+          }
+        : undefined,
       _deliveredAt: entity.deliveredAt,
       _signedBy: entity.signedBy,
       _cancelReason: entity.cancelReason,
       _cancelledBy: entity.cancelledBy,
       _cancelledAt: entity.cancelledAt,
       _refundId: entity.refundId,
-      _refundAmount: entity.refundAmount ? Number(entity.refundAmount) : undefined,
+      _refundAmount: entity.refundAmount
+        ? Number(entity.refundAmount)
+        : undefined,
       _refundReason: entity.refundReason,
       _refundedAt: entity.refundedAt,
       _notes: notes.map((n) => ({
@@ -275,7 +300,11 @@ export class TypeOrmOrderEventStore extends OrderEventStore {
     return events.map((e) => this.deserializeEvent(e));
   }
 
-  async appendEvents(orderId: OrderId, events: DomainEvent[], expectedVersion: number): Promise<void> {
+  async appendEvents(
+    orderId: OrderId,
+    events: DomainEvent[],
+    expectedVersion: number,
+  ): Promise<void> {
     const lastEvent = await this.eventRepo.findOne({
       where: { orderId: orderId.value },
       order: { version: 'DESC' },
@@ -283,7 +312,12 @@ export class TypeOrmOrderEventStore extends OrderEventStore {
 
     const currentVersion = lastEvent?.version ?? 0;
     if (currentVersion !== expectedVersion) {
-      throw new ConcurrencyError(`Expected version ${expectedVersion} but got ${currentVersion}`);
+      throw new ConcurrencyError(
+        'Order',
+        orderId.value,
+        expectedVersion,
+        currentVersion,
+      );
     }
 
     let version = expectedVersion;
@@ -300,7 +334,10 @@ export class TypeOrmOrderEventStore extends OrderEventStore {
     }
   }
 
-  async getEventsSince(orderId: OrderId, version: number): Promise<DomainEvent[]> {
+  async getEventsSince(
+    orderId: OrderId,
+    version: number,
+  ): Promise<DomainEvent[]> {
     const events = await this.eventRepo.find({
       where: { orderId: orderId.value },
       order: { version: 'ASC' },
@@ -312,12 +349,11 @@ export class TypeOrmOrderEventStore extends OrderEventStore {
   }
 
   private serializeEvent(event: DomainEvent): Record<string, unknown> {
-    return JSON.parse(JSON.stringify(event));
+    return JSON.parse(JSON.stringify(event)) as Record<string, unknown>;
   }
 
   private deserializeEvent(entity: OrderEventEntity): DomainEvent {
     // Simple deserialization - in production, use a proper event registry
-    const payload = entity.payload;
-    return payload as unknown as DomainEvent;
+    return entity.payload as unknown as DomainEvent;
   }
 }

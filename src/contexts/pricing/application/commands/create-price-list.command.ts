@@ -1,14 +1,14 @@
 import { BaseCommand } from '../../../../shared/application';
 
-export interface PriceTierData {
+export interface PriceTierInput {
   minQuantity: number;
   maxQuantity?: number;
   price: number;
 }
 
-export interface PriceEntryData {
+export interface PriceEntryInput {
   variantId: string;
-  tiers: PriceTierData[];
+  tiers: PriceTierInput[];
 }
 
 export class CreatePriceListCommand extends BaseCommand {
@@ -17,7 +17,7 @@ export class CreatePriceListCommand extends BaseCommand {
     public readonly type: 'base' | 'sale' | 'customer_group' | 'volume',
     public readonly currency: string,
     public readonly priority: number,
-    public readonly entries: PriceEntryData[],
+    public readonly entries: PriceEntryInput[],
     public readonly startDate?: Date,
     public readonly endDate?: Date,
     public readonly customerGroupIds?: string[],

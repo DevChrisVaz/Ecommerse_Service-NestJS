@@ -7,7 +7,9 @@ import { DomainEvent } from './domain-event';
  * Aggregate roots are entities that serve as the entry point for a cluster of domain objects.
  * They maintain consistency boundaries and collect domain events.
  */
-export abstract class AggregateRoot<TId extends Identifier> extends Entity<TId> {
+export abstract class AggregateRoot<
+  TId extends Identifier,
+> extends Entity<TId> {
   private _domainEvents: DomainEvent[] = [];
   private _version: number = 0;
 

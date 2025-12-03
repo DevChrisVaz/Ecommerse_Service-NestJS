@@ -11,7 +11,9 @@ export abstract class UnitOfWork {
    * @param work The function to execute within the transaction
    * @returns The result of the work function
    */
-  abstract transaction<T>(work: (tx: TransactionContext) => Promise<T>): Promise<T>;
+  abstract transaction<T>(
+    work: (tx: TransactionContext) => Promise<T>,
+  ): Promise<T>;
 
   /**
    * Start a new transaction manually.

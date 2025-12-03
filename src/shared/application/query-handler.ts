@@ -1,10 +1,13 @@
-import { Query, QueryResult } from './query';
+import { Query } from './query';
 
 /**
  * Interface for query handlers.
  * Each query type should have exactly one handler.
  */
-export interface QueryHandler<TQuery extends Query<TResult>, TResult = unknown> {
+export interface QueryHandler<
+  TQuery extends Query<TResult>,
+  TResult = unknown,
+> {
   /**
    * Execute the query and return the result.
    */
@@ -33,5 +36,13 @@ export function QueryHandlerFor<TQuery extends Query<unknown>>(
 export function getHandledQuery(
   handler: object,
 ): (new (...args: unknown[]) => Query<unknown>) | undefined {
-  return Reflect.getMetadata(QUERY_HANDLER_METADATA, handler.constructor);
+  return Reflect.getMetadata(QUERY_HANDLER_METADATA, handler.constructor) as
+    | (new (...args: unknown[]) => Query<unknown>)
+    | undefined;
 }
+
+// Alias for backward compatibility
+export type IQueryHandler<
+  TQuery extends Query<TResult>,
+  TResult = unknown,
+> = QueryHandler<TQuery, TResult>;

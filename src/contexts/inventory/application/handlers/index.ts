@@ -1,5 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { CommandHandlerFor, CommandHandler } from '../../../../shared/application/command-handler';
+import {
+  CommandHandlerFor,
+  CommandHandler,
+} from '../../../../shared/application/command-handler';
 import { QueryHandlerFor } from '../../../../shared/application/query-handler';
 import { UnitOfWork } from '../../../../shared/application/unit-of-work';
 import { EventBus } from '../../../../shared/application/event-bus';
@@ -14,11 +17,19 @@ import {
   ReleaseReservationCommand,
   ConfirmReservationCommand,
 } from '../commands';
-import { GetStockQuery, CheckAvailabilityQuery, GetLowStockItemsQuery, StockItemDto } from '../queries';
+import {
+  GetStockQuery,
+  CheckAvailabilityQuery,
+  GetLowStockItemsQuery,
+  StockItemDto,
+} from '../queries';
 
 @Injectable()
 @CommandHandlerFor(CreateStockItemCommand)
-export class CreateStockItemHandler implements CommandHandler<CreateStockItemCommand, string> {
+export class CreateStockItemHandler implements CommandHandler<
+  CreateStockItemCommand,
+  string
+> {
   constructor(
     private readonly repository: StockItemRepository,
     private readonly unitOfWork: UnitOfWork,
@@ -57,7 +68,9 @@ export class AddStockHandler implements CommandHandler<AddStockCommand, void> {
 
   async execute(command: AddStockCommand): Promise<void> {
     await this.unitOfWork.transaction(async () => {
-      const stockItem = await this.repository.findById(StockItemId.create(command.stockItemId));
+      const stockItem = await this.repository.findById(
+        StockItemId.create(command.stockItemId),
+      );
       if (!stockItem) {
         throw new EntityNotFoundError('StockItem', command.stockItemId);
       }
@@ -75,7 +88,10 @@ export class AddStockHandler implements CommandHandler<AddStockCommand, void> {
 
 @Injectable()
 @CommandHandlerFor(ReserveStockCommand)
-export class ReserveStockHandler implements CommandHandler<ReserveStockCommand, string> {
+export class ReserveStockHandler implements CommandHandler<
+  ReserveStockCommand,
+  string
+> {
   constructor(
     private readonly repository: StockItemRepository,
     private readonly unitOfWork: UnitOfWork,
@@ -84,7 +100,9 @@ export class ReserveStockHandler implements CommandHandler<ReserveStockCommand, 
 
   async execute(command: ReserveStockCommand): Promise<string> {
     return this.unitOfWork.transaction(async () => {
-      const stockItem = await this.repository.findByVariantId(command.variantId);
+      const stockItem = await this.repository.findByVariantId(
+        command.variantId,
+      );
       if (!stockItem) {
         throw new EntityNotFoundError('StockItem', command.variantId);
       }
@@ -110,7 +128,10 @@ export class ReserveStockHandler implements CommandHandler<ReserveStockCommand, 
 
 @Injectable()
 @CommandHandlerFor(ConfirmReservationCommand)
-export class ConfirmReservationHandler implements CommandHandler<ConfirmReservationCommand, void> {
+export class ConfirmReservationHandler implements CommandHandler<
+  ConfirmReservationCommand,
+  void
+> {
   constructor(
     private readonly repository: StockItemRepository,
     private readonly unitOfWork: UnitOfWork,
@@ -119,7 +140,9 @@ export class ConfirmReservationHandler implements CommandHandler<ConfirmReservat
 
   async execute(command: ConfirmReservationCommand): Promise<void> {
     await this.unitOfWork.transaction(async () => {
-      const stockItem = await this.repository.findById(StockItemId.create(command.stockItemId));
+      const stockItem = await this.repository.findById(
+        StockItemId.create(command.stockItemId),
+      );
       if (!stockItem) {
         throw new EntityNotFoundError('StockItem', command.stockItemId);
       }
@@ -141,7 +164,10 @@ export class ConfirmReservationHandler implements CommandHandler<ConfirmReservat
 
 @Injectable()
 @CommandHandlerFor(ReleaseReservationCommand)
-export class ReleaseReservationHandler implements CommandHandler<ReleaseReservationCommand, void> {
+export class ReleaseReservationHandler implements CommandHandler<
+  ReleaseReservationCommand,
+  void
+> {
   constructor(
     private readonly repository: StockItemRepository,
     private readonly unitOfWork: UnitOfWork,
@@ -150,7 +176,9 @@ export class ReleaseReservationHandler implements CommandHandler<ReleaseReservat
 
   async execute(command: ReleaseReservationCommand): Promise<void> {
     await this.unitOfWork.transaction(async () => {
-      const stockItem = await this.repository.findById(StockItemId.create(command.stockItemId));
+      const stockItem = await this.repository.findById(
+        StockItemId.create(command.stockItemId),
+      );
       if (!stockItem) {
         throw new EntityNotFoundError('StockItem', command.stockItemId);
       }
@@ -198,7 +226,9 @@ export class GetStockHandler {
 export class CheckAvailabilityHandler {
   constructor(private readonly repository: StockItemRepository) {}
 
-  async execute(query: CheckAvailabilityQuery): Promise<{ available: boolean; quantity: number }> {
+  async execute(
+    query: CheckAvailabilityQuery,
+  ): Promise<{ available: boolean; quantity: number }> {
     const stockItem = await this.repository.findByVariantId(query.variantId);
     if (!stockItem) {
       return { available: false, quantity: 0 };

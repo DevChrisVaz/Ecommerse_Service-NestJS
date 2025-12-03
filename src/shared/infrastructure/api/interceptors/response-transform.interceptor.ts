@@ -69,9 +69,10 @@ export class PaginatedResult<T> {
  * a consistent API response format.
  */
 @Injectable()
-export class ResponseTransformInterceptor<T>
-  implements NestInterceptor<T, ApiResponse<T>>
-{
+export class ResponseTransformInterceptor<T> implements NestInterceptor<
+  T,
+  ApiResponse<T>
+> {
   intercept(
     context: ExecutionContext,
     next: CallHandler,
@@ -80,7 +81,7 @@ export class ResponseTransformInterceptor<T>
     const requestId = request.requestId;
 
     return next.handle().pipe(
-      map((data) => {
+      map((data: T | PaginatedResult<unknown>) => {
         // Handle paginated results
         if (data instanceof PaginatedResult) {
           return {
@@ -95,7 +96,7 @@ export class ResponseTransformInterceptor<T>
 
         // Handle regular responses
         return {
-          data,
+          data: data,
           meta: {
             requestId,
             timestamp: new Date().toISOString(),

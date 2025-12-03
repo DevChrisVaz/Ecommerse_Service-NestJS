@@ -3,13 +3,21 @@ import { ValueObject } from '../../../../shared/domain/value-object';
 import { Money } from '../../../../shared/domain/money';
 
 export class OrderId extends Identifier {
-  static create(value: string): OrderId { return new OrderId(value); }
-  static generate(): OrderId { return new OrderId(Identifier.generateUUID()); }
+  static create(value: string): OrderId {
+    return new OrderId(value);
+  }
+  static generate(): OrderId {
+    return new OrderId(Identifier.generateUUID());
+  }
 }
 
 export class OrderItemId extends Identifier {
-  static create(value: string): OrderItemId { return new OrderItemId(value); }
-  static generate(): OrderItemId { return new OrderItemId(Identifier.generateUUID()); }
+  static create(value: string): OrderItemId {
+    return new OrderItemId(value);
+  }
+  static generate(): OrderItemId {
+    return new OrderItemId(Identifier.generateUUID());
+  }
 }
 
 export enum OrderStatus {
@@ -46,10 +54,13 @@ interface ShippingAddressProps {
 }
 
 export class ShippingAddress extends ValueObject<ShippingAddressProps> {
-  private constructor(props: ShippingAddressProps) { super(props); }
+  private constructor(props: ShippingAddressProps) {
+    super(props);
+  }
 
   static create(params: ShippingAddressProps): ShippingAddress {
-    if (!params.recipientName?.trim()) throw new Error('Recipient name is required');
+    if (!params.recipientName?.trim())
+      throw new Error('Recipient name is required');
     if (!params.street?.trim()) throw new Error('Street is required');
     if (!params.city?.trim()) throw new Error('City is required');
     if (!params.postalCode?.trim()) throw new Error('Postal code is required');
@@ -58,13 +69,27 @@ export class ShippingAddress extends ValueObject<ShippingAddressProps> {
     return new ShippingAddress(params);
   }
 
-  get recipientName(): string { return this.props.recipientName; }
-  get street(): string { return this.props.street; }
-  get city(): string { return this.props.city; }
-  get state(): string { return this.props.state; }
-  get postalCode(): string { return this.props.postalCode; }
-  get country(): string { return this.props.country; }
-  get phone(): string | undefined { return this.props.phone; }
+  get recipientName(): string {
+    return this.props.recipientName;
+  }
+  get street(): string {
+    return this.props.street;
+  }
+  get city(): string {
+    return this.props.city;
+  }
+  get state(): string {
+    return this.props.state;
+  }
+  get postalCode(): string {
+    return this.props.postalCode;
+  }
+  get country(): string {
+    return this.props.country;
+  }
+  get phone(): string | undefined {
+    return this.props.phone;
+  }
 
   get formattedAddress(): string {
     const parts = [
@@ -88,20 +113,36 @@ interface OrderLineProps {
 }
 
 export class OrderLine extends ValueObject<OrderLineProps> {
-  private constructor(props: OrderLineProps) { super(props); }
+  private constructor(props: OrderLineProps) {
+    super(props);
+  }
 
   static create(params: OrderLineProps): OrderLine {
     if (params.quantity < 1) throw new Error('Quantity must be at least 1');
     return new OrderLine(params);
   }
 
-  get variantId(): string { return this.props.variantId; }
-  get productId(): string { return this.props.productId; }
-  get productName(): string { return this.props.productName; }
-  get variantName(): string { return this.props.variantName; }
-  get sku(): string { return this.props.sku; }
-  get quantity(): number { return this.props.quantity; }
-  get unitPrice(): Money { return this.props.unitPrice; }
+  get variantId(): string {
+    return this.props.variantId;
+  }
+  get productId(): string {
+    return this.props.productId;
+  }
+  get productName(): string {
+    return this.props.productName;
+  }
+  get variantName(): string {
+    return this.props.variantName;
+  }
+  get sku(): string {
+    return this.props.sku;
+  }
+  get quantity(): number {
+    return this.props.quantity;
+  }
+  get unitPrice(): Money {
+    return this.props.unitPrice;
+  }
 
   get lineTotal(): Money {
     return this.unitPrice.multiply(this.quantity);
@@ -118,7 +159,9 @@ interface OrderTotalsProps {
 }
 
 export class OrderTotals extends ValueObject<OrderTotalsProps> {
-  private constructor(props: OrderTotalsProps) { super(props); }
+  private constructor(props: OrderTotalsProps) {
+    super(props);
+  }
 
   static create(params: {
     subtotal: number;
@@ -142,10 +185,22 @@ export class OrderTotals extends ValueObject<OrderTotalsProps> {
     });
   }
 
-  get subtotal(): number { return this.props.subtotal; }
-  get discount(): number { return this.props.discount; }
-  get shipping(): number { return this.props.shipping; }
-  get tax(): number { return this.props.tax; }
-  get total(): number { return this.props.total; }
-  get currency(): string { return this.props.currency; }
+  get subtotal(): number {
+    return this.props.subtotal;
+  }
+  get discount(): number {
+    return this.props.discount;
+  }
+  get shipping(): number {
+    return this.props.shipping;
+  }
+  get tax(): number {
+    return this.props.tax;
+  }
+  get total(): number {
+    return this.props.total;
+  }
+  get currency(): string {
+    return this.props.currency;
+  }
 }

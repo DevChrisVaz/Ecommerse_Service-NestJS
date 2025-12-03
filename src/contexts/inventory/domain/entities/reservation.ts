@@ -104,8 +104,11 @@ export class Reservation extends Entity<ReservationId> {
   }
 
   get isExpired(): boolean {
-    return this._status === ReservationStatus.EXPIRED ||
-           (this._status === ReservationStatus.ACTIVE && new Date() > this._expiresAt);
+    return (
+      this._status === ReservationStatus.EXPIRED ||
+      (this._status === ReservationStatus.ACTIVE &&
+        new Date() > this._expiresAt)
+    );
   }
 
   confirm(orderId: string): void {

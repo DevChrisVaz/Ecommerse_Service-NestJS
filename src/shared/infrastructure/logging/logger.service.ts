@@ -204,7 +204,9 @@ export class StructuredLogger implements LoggerService {
     return undefined;
   }
 
-  private extractMetadata(params: unknown[]): Record<string, unknown> | undefined {
+  private extractMetadata(
+    params: unknown[],
+  ): Record<string, unknown> | undefined {
     for (const param of params) {
       if (
         typeof param === 'object' &&

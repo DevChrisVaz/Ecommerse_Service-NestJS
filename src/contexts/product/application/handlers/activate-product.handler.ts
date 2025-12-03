@@ -12,9 +12,10 @@ import { ProductId } from '../../domain/value-objects';
 
 @Injectable()
 @CommandHandlerFor(ActivateProductCommand)
-export class ActivateProductHandler
-  implements CommandHandler<ActivateProductCommand, void>
-{
+export class ActivateProductHandler implements CommandHandler<
+  ActivateProductCommand,
+  void
+> {
   constructor(
     private readonly productRepository: ProductRepository,
     private readonly unitOfWork: UnitOfWork,

@@ -63,9 +63,9 @@ describe('Money', () => {
     describe('add', () => {
       it('should add two Money values with same currency', () => {
         const a = Money.create(10, 'USD');
-        const b = Money.create(5.50, 'USD');
+        const b = Money.create(5.5, 'USD');
         const result = a.add(b);
-        expect(result.amount).toBe(15.50);
+        expect(result.amount).toBe(15.5);
       });
 
       it('should throw when adding different currencies', () => {

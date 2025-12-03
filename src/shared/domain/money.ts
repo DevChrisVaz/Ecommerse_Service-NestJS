@@ -48,7 +48,9 @@ export class Money extends ValueObject<MoneyProps> {
     Money.validateAmount(amount);
 
     // Store as minor units (cents) to avoid floating point issues
-    const minorUnits = Math.round(amount * Money.getMinorUnitMultiplier(currency));
+    const minorUnits = Math.round(
+      amount * Money.getMinorUnitMultiplier(currency),
+    );
 
     return new Money({
       amount: minorUnits,
@@ -115,7 +117,9 @@ export class Money extends ValueObject<MoneyProps> {
    * Get amount in major units (dollars).
    */
   get amount(): number {
-    return this.props.amount / Money.getMinorUnitMultiplier(this.props.currency);
+    return (
+      this.props.amount / Money.getMinorUnitMultiplier(this.props.currency)
+    );
   }
 
   get currency(): string {

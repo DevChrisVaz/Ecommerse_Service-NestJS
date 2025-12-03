@@ -6,7 +6,10 @@ import { OrderDto } from '../dtos/order.dto';
 import { Order } from '../../domain/entities/order';
 
 @QueryHandlerFor(ListOrdersQuery)
-export class ListOrdersHandler implements IQueryHandler<ListOrdersQuery, OrderDto[]> {
+export class ListOrdersHandler implements IQueryHandler<
+  ListOrdersQuery,
+  OrderDto[]
+> {
   constructor(private readonly orderRepository: OrderRepository) {}
 
   async execute(query: ListOrdersQuery): Promise<OrderDto[]> {
@@ -20,7 +23,9 @@ export class ListOrdersHandler implements IQueryHandler<ListOrdersQuery, OrderDt
     } else if (query.customerId) {
       orders = await this.orderRepository.findByCustomerId(query.customerId);
     } else if (query.status) {
-      orders = await this.orderRepository.findByStatus(query.status as OrderStatus);
+      orders = await this.orderRepository.findByStatus(
+        query.status as OrderStatus,
+      );
     } else {
       orders = [];
     }
@@ -64,19 +69,23 @@ export class ListOrdersHandler implements IQueryHandler<ListOrdersQuery, OrderDt
         currency: order.totals.currency,
       },
       promotionIds: order.promotionIds,
-      payment: order.payment ? {
-        paymentId: order.payment.paymentId,
-        amount: order.payment.amount,
-        currency: order.payment.currency,
-        paymentMethod: order.payment.paymentMethod,
-        paidAt: order.payment.paidAt,
-      } : undefined,
-      shipping: order.shipping ? {
-        trackingNumber: order.shipping.trackingNumber,
-        carrier: order.shipping.carrier,
-        shippedAt: order.shipping.shippedAt,
-        estimatedDeliveryDate: order.shipping.estimatedDeliveryDate,
-      } : undefined,
+      payment: order.payment
+        ? {
+            paymentId: order.payment.paymentId,
+            amount: order.payment.amount,
+            currency: order.payment.currency,
+            paymentMethod: order.payment.paymentMethod,
+            paidAt: order.payment.paidAt,
+          }
+        : undefined,
+      shipping: order.shipping
+        ? {
+            trackingNumber: order.shipping.trackingNumber,
+            carrier: order.shipping.carrier,
+            shippedAt: order.shipping.shippedAt,
+            estimatedDeliveryDate: order.shipping.estimatedDeliveryDate,
+          }
+        : undefined,
       deliveredAt: order.deliveredAt,
       notes: order.notes.map((note) => ({
         id: note.id,

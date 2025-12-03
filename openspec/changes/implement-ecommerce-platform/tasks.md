@@ -111,42 +111,42 @@
 ## Phase 3: Supporting Domain Contexts
 
 ### 3.1 Promotion Context
-- [ ] 3.1.1 Create Promotion aggregate with rules, validity, usage limits
-- [ ] 3.1.2 Create value objects: PromotionCode, DiscountValue, PromotionRule, UsageLimit
-- [ ] 3.1.3 Create PromotionEvaluationService domain service
-- [ ] 3.1.4 Create domain events: PromotionCreated, PromotionApplied, PromotionLimitReached
-- [ ] 3.1.5 Create PromotionRepository port and adapter
-- [ ] 3.1.6 Create commands: CreatePromotion, ActivatePromotion, RecordUsage
-- [ ] 3.1.7 Create queries: ValidatePromotionCode, GetActivePromotions
-- [ ] 3.1.8 Implement promotion types: PERCENTAGE, FIXED_AMOUNT, BOGO, FREE_SHIPPING
-- [ ] 3.1.9 Implement rule types: MINIMUM_AMOUNT, SPECIFIC_PRODUCTS, CUSTOMER_SEGMENT
+- [x] 3.1.1 Create Promotion aggregate with rules, validity, usage limits
+- [x] 3.1.2 Create value objects: PromotionCode, DiscountValue, PromotionRule, UsageLimit
+- [x] 3.1.3 Create PromotionEvaluationService domain service
+- [x] 3.1.4 Create domain events: PromotionCreated, PromotionApplied, PromotionLimitReached
+- [x] 3.1.5 Create PromotionRepository port and adapter
+- [x] 3.1.6 Create commands: CreatePromotion, ActivatePromotion, RecordUsage
+- [x] 3.1.7 Create queries: ValidatePromotionCode, GetActivePromotions
+- [x] 3.1.8 Implement promotion types: PERCENTAGE, FIXED_AMOUNT, BOGO, FREE_SHIPPING
+- [x] 3.1.9 Implement rule types: MINIMUM_AMOUNT, SPECIFIC_PRODUCTS, CUSTOMER_SEGMENT
 - [ ] 3.1.10 Write tests for stackable promotions
 
 ### 3.2 Payment Context
-- [ ] 3.2.1 Create Payment aggregate with state machine
-- [ ] 3.2.2 Create PaymentMethod aggregate (stored tokens)
-- [ ] 3.2.3 Create value objects: PaymentStatus, CardInfo, GatewayTransactionId
-- [ ] 3.2.4 Create PaymentGateway port (abstract interface)
-- [ ] 3.2.5 Create StripeAdapter implementing PaymentGateway
-- [ ] 3.2.6 Create domain events: PaymentAuthorized, PaymentCaptured, PaymentFailed, PaymentRefunded
-- [ ] 3.2.7 Create PaymentRepository port and adapter
-- [ ] 3.2.8 Create commands: CreatePaymentIntent, CapturePayment, RefundPayment
-- [ ] 3.2.9 Create webhook handler for payment gateway callbacks
-- [ ] 3.2.10 Create REST controllers for `/v1/payments`
+- [x] 3.2.1 Create Payment aggregate with state machine
+- [x] 3.2.2 Create PaymentMethod aggregate (stored tokens)
+- [x] 3.2.3 Create value objects: PaymentStatus, CardInfo, GatewayTransactionId
+- [x] 3.2.4 Create PaymentGateway port (abstract interface)
+- [x] 3.2.5 Create StripeAdapter implementing PaymentGateway
+- [x] 3.2.6 Create domain events: PaymentAuthorized, PaymentCaptured, PaymentFailed, PaymentRefunded
+- [x] 3.2.7 Create PaymentRepository port and adapter
+- [x] 3.2.8 Create commands: CreatePaymentIntent, CapturePayment, RefundPayment
+- [x] 3.2.9 Create webhook handler for payment gateway callbacks
+- [x] 3.2.10 Create REST controllers for `/v1/payments`
 - [ ] 3.2.11 Write tests with mocked payment gateway
 
 ### 3.3 Subscription Context
-- [ ] 3.3.1 Create Subscription aggregate with event sourcing
-- [ ] 3.3.2 Create SubscriptionItem entity
-- [ ] 3.3.3 Create value objects: BillingCycle, Period, SubscriptionStatus
-- [ ] 3.3.4 Implement Subscription state machine (TRIALING → ACTIVE → PAUSED → CANCELLED)
-- [ ] 3.3.5 Create domain events: SubscriptionCreated, SubscriptionRenewed, SubscriptionCancelled
-- [ ] 3.3.6 Create SubscriptionRepository port with event sourcing adapter
-- [ ] 3.3.7 Create SubscriptionBillingService domain service
-- [ ] 3.3.8 Create commands: CreateSubscription, PauseSubscription, ResumeSubscription, CancelSubscription
-- [ ] 3.3.9 Create queries: GetSubscription, ListSubscriptions
+- [x] 3.3.1 Create Subscription aggregate with event sourcing
+- [x] 3.3.2 Create SubscriptionItem entity
+- [x] 3.3.3 Create value objects: BillingCycle, Period, SubscriptionStatus
+- [x] 3.3.4 Implement Subscription state machine (TRIALING → ACTIVE → PAUSED → CANCELLED)
+- [x] 3.3.5 Create domain events: SubscriptionCreated, SubscriptionRenewed, SubscriptionCancelled
+- [x] 3.3.6 Create SubscriptionRepository port with event sourcing adapter
+- [x] 3.3.7 Create SubscriptionBillingService domain service
+- [x] 3.3.8 Create commands: CreateSubscription, PauseSubscription, ResumeSubscription, CancelSubscription
+- [x] 3.3.9 Create queries: GetSubscription, ListSubscriptions
 - [ ] 3.3.10 Create scheduled job for renewal processing
-- [ ] 3.3.11 Create REST controllers for `/v1/subscriptions`
+- [x] 3.3.11 Create REST controllers for `/v1/subscriptions`
 - [ ] 3.3.12 Write tests for billing cycle calculations
 
 ## Phase 4: Integration & Polish

@@ -202,7 +202,11 @@ export class Product extends AggregateRoot<ProductId> {
       this.addDomainEvent(
         new ProductUpdatedEvent(
           this.id.value,
-          changes as { name?: string; description?: string; categoryIds?: string[] },
+          changes as {
+            name?: string;
+            description?: string;
+            categoryIds?: string[];
+          },
         ),
       );
     }

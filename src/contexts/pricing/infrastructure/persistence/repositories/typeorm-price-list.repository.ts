@@ -3,7 +3,12 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { PriceList } from '../../../domain/entities/price-list';
 import { PriceListRepository } from '../../../domain/repositories/price-list.repository';
-import { PriceListId, PriceEntryId, PriceListType, PriceTier } from '../../../domain/value-objects';
+import {
+  PriceListId,
+  PriceEntryId,
+  PriceListType,
+  PriceTier,
+} from '../../../domain/value-objects';
 import { PriceListEntity } from '../entities/price-list.entity';
 import { PriceEntryEntity } from '../entities/price-entry.entity';
 import { Money } from '../../../../../shared/domain/money';
@@ -59,7 +64,9 @@ export class TypeOrmPriceListRepository extends PriceListRepository {
       .leftJoinAndSelect('pl.entries', 'entries');
 
     if (params.currency) {
-      queryBuilder.andWhere('pl.currency = :currency', { currency: params.currency });
+      queryBuilder.andWhere('pl.currency = :currency', {
+        currency: params.currency,
+      });
     }
 
     if (params.date) {
@@ -94,17 +101,24 @@ export class TypeOrmPriceListRepository extends PriceListRepository {
   }
 
   private toDomain(entity: PriceListEntity): PriceList {
-    const entries = new Map<string, {
-      id: PriceEntryId;
-      variantId: string;
-      basePrice: Money;
-      tiers: PriceTier[];
-      isActive: boolean;
-    }>();
+    const entries = new Map<
+      string,
+      {
+        id: PriceEntryId;
+        variantId: string;
+        basePrice: Money;
+        tiers: PriceTier[];
+        isActive: boolean;
+      }
+    >();
 
     for (const entry of entity.entries ?? []) {
-      const baseTier = entry.tiers.find((t) => t.minQuantity === 1) ?? entry.tiers[0];
-      const basePrice = Money.create(baseTier?.amount ?? 0, baseTier?.currency ?? entity.currency);
+      const baseTier =
+        entry.tiers.find((t) => t.minQuantity === 1) ?? entry.tiers[0];
+      const basePrice = Money.create(
+        baseTier?.amount ?? 0,
+        baseTier?.currency ?? entity.currency,
+      );
 
       const tiers = entry.tiers
         .filter((t) => t.minQuantity > 1)

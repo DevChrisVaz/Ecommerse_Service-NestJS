@@ -1,4 +1,4 @@
-import { Query, QueryResult } from './query';
+import { Query } from './query';
 import { QueryHandler } from './query-handler';
 
 /**
@@ -15,6 +15,15 @@ export abstract class QueryBus {
   abstract dispatch<TQuery extends Query<TResult>, TResult>(
     query: TQuery,
   ): Promise<TResult>;
+
+  /**
+   * Alias for dispatch - execute a query.
+   */
+  execute<TQuery extends Query<TResult>, TResult>(
+    query: TQuery,
+  ): Promise<TResult> {
+    return this.dispatch(query);
+  }
 
   /**
    * Register a query handler.

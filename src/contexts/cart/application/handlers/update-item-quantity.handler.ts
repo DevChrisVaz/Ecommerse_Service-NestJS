@@ -1,11 +1,17 @@
-import { CommandHandlerFor, ICommandHandler } from '../../../../shared/application';
+import {
+  CommandHandlerFor,
+  ICommandHandler,
+} from '../../../../shared/application';
 import { CartRepository } from '../../domain/repositories/cart.repository';
 import { CartId } from '../../domain/value-objects';
 import { UpdateItemQuantityCommand } from '../commands/update-item-quantity.command';
 import { NotFoundError } from '../../../../shared/domain/errors';
 
 @CommandHandlerFor(UpdateItemQuantityCommand)
-export class UpdateItemQuantityHandler implements ICommandHandler<UpdateItemQuantityCommand, void> {
+export class UpdateItemQuantityHandler implements ICommandHandler<
+  UpdateItemQuantityCommand,
+  void
+> {
   constructor(private readonly cartRepository: CartRepository) {}
 
   async execute(command: UpdateItemQuantityCommand): Promise<void> {

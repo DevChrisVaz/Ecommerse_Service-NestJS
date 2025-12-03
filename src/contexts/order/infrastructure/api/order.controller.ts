@@ -20,10 +20,7 @@ import {
   OrderItemData,
   ShippingAddressData,
 } from '../../application/commands';
-import {
-  GetOrderQuery,
-  ListOrdersQuery,
-} from '../../application/queries';
+import { GetOrderQuery, ListOrdersQuery } from '../../application/queries';
 import { OrderDto } from '../../application/dtos';
 
 class PlaceOrderDto {
@@ -90,7 +87,9 @@ export class OrderController {
       dto.promotionIds,
     );
 
-    const id = await this.commandBus.execute<PlaceOrderCommand, string>(command);
+    const id = await this.commandBus.execute<PlaceOrderCommand, string>(
+      command,
+    );
     return { id };
   }
 
@@ -163,7 +162,11 @@ export class OrderController {
     @Param('id') orderId: string,
     @Body() dto: CancelOrderDto,
   ): Promise<void> {
-    const command = new CancelOrderCommand(orderId, dto.reason, dto.cancelledBy);
+    const command = new CancelOrderCommand(
+      orderId,
+      dto.reason,
+      dto.cancelledBy,
+    );
     await this.commandBus.execute(command);
   }
 

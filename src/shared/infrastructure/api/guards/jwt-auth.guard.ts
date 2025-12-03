@@ -26,6 +26,7 @@ export interface AuthenticatedUser {
 }
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace Express {
     interface Request {
       user?: AuthenticatedUser;
@@ -45,7 +46,10 @@ export class JwtAuthGuard implements CanActivate {
     private readonly reflector: Reflector,
     private readonly configService: ConfigService,
   ) {
-    this.jwtSecret = this.configService.get<string>('JWT_SECRET', 'default-secret');
+    this.jwtSecret = this.configService.get<string>(
+      'JWT_SECRET',
+      'default-secret',
+    );
   }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {

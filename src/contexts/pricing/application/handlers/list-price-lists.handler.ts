@@ -4,7 +4,10 @@ import { ListPriceListsQuery } from '../queries/list-price-lists.query';
 import { PriceListDto } from '../dtos/price-list.dto';
 
 @QueryHandlerFor(ListPriceListsQuery)
-export class ListPriceListsHandler implements IQueryHandler<ListPriceListsQuery, PriceListDto[]> {
+export class ListPriceListsHandler implements IQueryHandler<
+  ListPriceListsQuery,
+  PriceListDto[]
+> {
   constructor(private readonly priceListRepository: PriceListRepository) {}
 
   async execute(query: ListPriceListsQuery): Promise<PriceListDto[]> {

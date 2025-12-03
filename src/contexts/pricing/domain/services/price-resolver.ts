@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { Money } from '../../../../shared/domain/money';
-import { PriceList } from '../entities/price-list';
 import { PriceListRepository } from '../repositories/price-list.repository';
 
 export interface PriceResolutionContext {
@@ -22,7 +21,9 @@ export interface ResolvedPrice {
 export class PriceResolver {
   constructor(private readonly priceListRepository: PriceListRepository) {}
 
-  async resolvePrice(context: PriceResolutionContext): Promise<ResolvedPrice | null> {
+  async resolvePrice(
+    context: PriceResolutionContext,
+  ): Promise<ResolvedPrice | null> {
     const date = context.date ?? new Date();
 
     // Get all applicable price lists sorted by priority

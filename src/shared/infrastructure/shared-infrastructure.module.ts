@@ -49,10 +49,14 @@ import { HealthController } from './api/controllers/health.controller';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (configService: ConfigService) => ({
-        ...configService.get('database'),
-        autoLoadEntities: true,
-      }),
+      useFactory: (configService: ConfigService) => {
+        const dbConfig =
+          configService.get<Record<string, unknown>>('database') ?? {};
+        return {
+          ...dbConfig,
+          autoLoadEntities: true,
+        };
+      },
     }),
     TypeOrmModule.forFeature([OutboxEvent]),
 

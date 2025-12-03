@@ -10,8 +10,7 @@ import { Product } from '../../domain/entities/product';
 
 @Injectable()
 @QueryHandlerFor(ListProductsQuery)
-export class ListProductsHandler
-{
+export class ListProductsHandler {
   constructor(private readonly productRepository: ProductRepository) {}
 
   async execute(query: ListProductsQuery): Promise<ListProductsResult> {
@@ -31,7 +30,10 @@ export class ListProductsHandler
         offset,
       });
       // For search, we'd need a count method - simplified here
-      total = products.length >= pageSize ? offset + pageSize + 1 : offset + products.length;
+      total =
+        products.length >= pageSize
+          ? offset + pageSize + 1
+          : offset + products.length;
     } else if (input.categoryId) {
       products = await this.productRepository.findByCategoryId(
         input.categoryId,

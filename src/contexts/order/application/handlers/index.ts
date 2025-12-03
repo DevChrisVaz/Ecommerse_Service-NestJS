@@ -28,7 +28,4 @@ export const OrderCommandHandlers = [
   RefundOrderHandler,
 ];
 
-export const OrderQueryHandlers = [
-  GetOrderHandler,
-  ListOrdersHandler,
-];
+export const OrderQueryHandlers = [GetOrderHandler, ListOrdersHandler];

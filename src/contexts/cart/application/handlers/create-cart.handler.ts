@@ -1,10 +1,16 @@
-import { CommandHandlerFor, ICommandHandler } from '../../../../shared/application';
+import {
+  CommandHandlerFor,
+  ICommandHandler,
+} from '../../../../shared/application';
 import { Cart } from '../../domain/entities/cart';
 import { CartRepository } from '../../domain/repositories/cart.repository';
 import { CreateCartCommand } from '../commands/create-cart.command';
 
 @CommandHandlerFor(CreateCartCommand)
-export class CreateCartHandler implements ICommandHandler<CreateCartCommand, string> {
+export class CreateCartHandler implements ICommandHandler<
+  CreateCartCommand,
+  string
+> {
   constructor(private readonly cartRepository: CartRepository) {}
 
   async execute(command: CreateCartCommand): Promise<string> {

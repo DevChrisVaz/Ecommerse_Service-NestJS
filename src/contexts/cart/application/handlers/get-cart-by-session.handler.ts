@@ -5,7 +5,10 @@ import { CartDto } from '../dtos/cart.dto';
 import { Cart } from '../../domain/entities/cart';
 
 @QueryHandlerFor(GetCartBySessionQuery)
-export class GetCartBySessionHandler implements IQueryHandler<GetCartBySessionQuery, CartDto | null> {
+export class GetCartBySessionHandler implements IQueryHandler<
+  GetCartBySessionQuery,
+  CartDto | null
+> {
   constructor(private readonly cartRepository: CartRepository) {}
 
   async execute(query: GetCartBySessionQuery): Promise<CartDto | null> {

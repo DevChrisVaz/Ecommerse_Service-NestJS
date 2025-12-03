@@ -7,12 +7,22 @@ export abstract class OrderRepository {
   abstract save(order: Order): Promise<void>;
   abstract findByCustomerId(customerId: string): Promise<Order[]>;
   abstract findByStatus(status: OrderStatus): Promise<Order[]>;
-  abstract findByCustomerIdAndStatus(customerId: string, status: OrderStatus): Promise<Order[]>;
+  abstract findByCustomerIdAndStatus(
+    customerId: string,
+    status: OrderStatus,
+  ): Promise<Order[]>;
 }
 
 // Event store interface for event sourcing
 export abstract class OrderEventStore {
   abstract getEvents(orderId: OrderId): Promise<DomainEvent[]>;
-  abstract appendEvents(orderId: OrderId, events: DomainEvent[], expectedVersion: number): Promise<void>;
-  abstract getEventsSince(orderId: OrderId, version: number): Promise<DomainEvent[]>;
+  abstract appendEvents(
+    orderId: OrderId,
+    events: DomainEvent[],
+    expectedVersion: number,
+  ): Promise<void>;
+  abstract getEventsSince(
+    orderId: OrderId,
+    version: number,
+  ): Promise<DomainEvent[]>;
 }

@@ -18,7 +18,10 @@ export class GetStockQuery extends BaseQuery<StockItemDto | null> {
   }
 }
 
-export class CheckAvailabilityQuery extends BaseQuery<{ available: boolean; quantity: number }> {
+export class CheckAvailabilityQuery extends BaseQuery<{
+  available: boolean;
+  quantity: number;
+}> {
   constructor(
     public readonly variantId: string,
     public readonly requestedQuantity: number,

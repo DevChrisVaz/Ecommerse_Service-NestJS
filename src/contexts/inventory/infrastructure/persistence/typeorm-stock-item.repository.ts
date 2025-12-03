@@ -1,10 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, LessThanOrEqual, LessThan } from 'typeorm';
+import { Repository } from 'typeorm';
 import { StockItemRepository } from '../../domain/repositories/stock-item.repository';
 import { StockItem } from '../../domain/entities/stock-item';
-import { Reservation, ReservationStatus } from '../../domain/entities/reservation';
-import { StockItemId, ReservationId, Quantity } from '../../domain/value-objects';
+import {
+  Reservation,
+  ReservationStatus,
+} from '../../domain/entities/reservation';
+import {
+  StockItemId,
+  ReservationId,
+  Quantity,
+} from '../../domain/value-objects';
 import { StockItemEntity } from './stock-item.entity';
 import { ReservationEntity } from './reservation.entity';
 
@@ -44,13 +51,18 @@ export class TypeOrmStockItemRepository extends StockItemRepository {
   async findLowStock(threshold?: number): Promise<StockItem[]> {
     const entities = await this.stockRepo
       .createQueryBuilder('s')
-      .where('s.available_quantity <= COALESCE(:threshold, s.low_stock_threshold)', { threshold })
+      .where(
+        's.available_quantity <= COALESCE(:threshold, s.low_stock_threshold)',
+        { threshold },
+      )
       .getMany();
     return entities.map((e) => this.toDomain(e));
   }
 
   async findOutOfStock(): Promise<StockItem[]> {
-    const entities = await this.stockRepo.find({ where: { availableQuantity: 0 } });
+    const entities = await this.stockRepo.find({
+      where: { availableQuantity: 0 },
+    });
     return entities.map((e) => this.toDomain(e));
   }
 
@@ -68,16 +80,19 @@ export class TypeOrmStockItemRepository extends StockItemRepository {
     const reservations = new Map<string, Reservation>();
 
     for (const re of entity.reservations || []) {
-      const reservation = Reservation.reconstitute(ReservationId.create(re.id), {
-        quantity: Quantity.create(re.quantity),
-        orderId: re.orderId,
-        cartId: re.cartId,
-        status: re.status,
-        expiresAt: re.expiresAt,
-        createdAt: re.createdAt,
-        confirmedAt: re.confirmedAt,
-        releasedAt: re.releasedAt,
-      });
+      const reservation = Reservation.reconstitute(
+        ReservationId.create(re.id),
+        {
+          quantity: Quantity.create(re.quantity),
+          orderId: re.orderId,
+          cartId: re.cartId,
+          status: re.status,
+          expiresAt: re.expiresAt,
+          createdAt: re.createdAt,
+          confirmedAt: re.confirmedAt,
+          releasedAt: re.releasedAt,
+        },
+      );
       reservations.set(re.id, reservation);
     }
 

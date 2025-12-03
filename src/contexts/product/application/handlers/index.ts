@@ -23,7 +23,4 @@ export const ProductCommandHandlers = [
   AddVariantHandler,
 ];
 
-export const ProductQueryHandlers = [
-  GetProductHandler,
-  ListProductsHandler,
-];
+export const ProductQueryHandlers = [GetProductHandler, ListProductsHandler];

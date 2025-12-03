@@ -1,11 +1,17 @@
-import { CommandHandlerFor, ICommandHandler } from '../../../../shared/application';
+import {
+  CommandHandlerFor,
+  ICommandHandler,
+} from '../../../../shared/application';
 import { CartRepository } from '../../domain/repositories/cart.repository';
 import { CartId } from '../../domain/value-objects';
 import { ApplyPromotionCommand } from '../commands/apply-promotion.command';
 import { NotFoundError } from '../../../../shared/domain/errors';
 
 @CommandHandlerFor(ApplyPromotionCommand)
-export class ApplyPromotionHandler implements ICommandHandler<ApplyPromotionCommand, void> {
+export class ApplyPromotionHandler implements ICommandHandler<
+  ApplyPromotionCommand,
+  void
+> {
   constructor(private readonly cartRepository: CartRepository) {}
 
   async execute(command: ApplyPromotionCommand): Promise<void> {

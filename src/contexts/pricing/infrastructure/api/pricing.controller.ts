@@ -15,7 +15,7 @@ import {
   CreatePriceListCommand,
   UpdatePriceListCommand,
   DeletePriceListCommand,
-  PriceEntryData,
+  PriceEntryInput,
 } from '../../application/commands';
 import {
   GetPriceListQuery,
@@ -29,7 +29,7 @@ class CreatePriceListDto {
   type!: 'base' | 'sale' | 'customer_group' | 'volume';
   currency!: string;
   priority!: number;
-  entries!: PriceEntryData[];
+  entries!: PriceEntryInput[];
   startDate?: string;
   endDate?: string;
   customerGroupIds?: string[];
@@ -40,7 +40,7 @@ class UpdatePriceListDto {
   priority?: number;
   startDate?: string;
   endDate?: string;
-  entries?: PriceEntryData[];
+  entries?: PriceEntryInput[];
 }
 
 class ResolvePriceDto {
@@ -59,7 +59,9 @@ export class PricingController {
 
   @Post('price-lists')
   @HttpCode(HttpStatus.CREATED)
-  async createPriceList(@Body() dto: CreatePriceListDto): Promise<{ id: string }> {
+  async createPriceList(
+    @Body() dto: CreatePriceListDto,
+  ): Promise<{ id: string }> {
     const command = new CreatePriceListCommand(
       dto.name,
       dto.type,
@@ -71,7 +73,9 @@ export class PricingController {
       dto.customerGroupIds,
     );
 
-    const id = await this.commandBus.execute<CreatePriceListCommand, string>(command);
+    const id = await this.commandBus.execute<CreatePriceListCommand, string>(
+      command,
+    );
     return { id };
   }
 
@@ -116,7 +120,9 @@ export class PricingController {
   }
 
   @Post('resolve')
-  async resolvePrice(@Body() dto: ResolvePriceDto): Promise<ResolvedPriceDto | null> {
+  async resolvePrice(
+    @Body() dto: ResolvePriceDto,
+  ): Promise<ResolvedPriceDto | null> {
     const query = new ResolvePriceQuery(
       dto.variantId,
       dto.quantity,

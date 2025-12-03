@@ -1,7 +1,10 @@
 import { Product } from '../entities/product';
-import { ProductId, VariantId, CategoryId, ProductStatus } from '../value-objects';
+import { ProductId, CategoryId, ProductStatus } from '../value-objects';
 import { Money } from '../../../../shared/domain/money';
-import { BusinessRuleViolationError, ValidationError } from '../../../../shared/domain/errors';
+import {
+  BusinessRuleViolationError,
+  ValidationError,
+} from '../../../../shared/domain/errors';
 
 // Helper to create valid category IDs
 const createCategoryId = () => CategoryId.generate().value;
@@ -259,7 +262,10 @@ describe('Product', () => {
         basePrice: Money.create(1999, 'USD'),
       });
 
-      const found = product.findVariantByAttributes({ color: 'red', size: 'M' });
+      const found = product.findVariantByAttributes({
+        color: 'red',
+        size: 'M',
+      });
       expect(found).toBeDefined();
       expect(found?.sku.value).toBe('SKU-001');
     });
@@ -274,7 +280,7 @@ describe('Product', () => {
         description: 'Description',
       });
       // Add an active variant for activation tests
-      const variant = product.addVariant({
+      product.addVariant({
         sku: 'SKU-001',
         attributes: { color: 'red' },
         basePrice: Money.create(1999, 'USD'),
@@ -370,8 +376,8 @@ describe('Product', () => {
       expect(json.name).toBe('Test Product');
       expect(json.description).toBe('Description');
       expect(json.status).toBe(ProductStatus.DRAFT);
-      expect((json.categoryIds as string[])).toHaveLength(1);
-      expect((json.variants as unknown[])).toHaveLength(1);
+      expect(json.categoryIds as string[]).toHaveLength(1);
+      expect(json.variants as unknown[]).toHaveLength(1);
     });
   });
 });

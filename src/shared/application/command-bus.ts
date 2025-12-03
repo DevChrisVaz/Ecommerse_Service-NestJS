@@ -17,6 +17,15 @@ export abstract class CommandBus {
   ): Promise<TResult>;
 
   /**
+   * Alias for dispatch - execute a command.
+   */
+  execute<TCommand extends Command, TResult>(
+    command: TCommand,
+  ): Promise<TResult> {
+    return this.dispatch(command);
+  }
+
+  /**
    * Register a command handler.
    * @param commandType The command class to handle
    * @param handler The handler instance
@@ -46,9 +55,7 @@ export class InMemoryCommandBus extends CommandBus {
     const handler = this.handlers.get(commandType);
 
     if (!handler) {
-      throw new Error(
-        `No handler registered for command: ${commandType.name}`,
-      );
+      throw new Error(`No handler registered for command: ${commandType.name}`);
     }
 
     return handler.execute(command) as Promise<TResult>;
@@ -63,10 +70,7 @@ export class InMemoryCommandBus extends CommandBus {
         `Handler already registered for command: ${commandType.name}`,
       );
     }
-    this.handlers.set(
-      commandType,
-      handler as CommandHandler<Command, unknown>,
-    );
+    this.handlers.set(commandType, handler as CommandHandler<Command, unknown>);
   }
 
   /**

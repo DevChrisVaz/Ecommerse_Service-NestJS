@@ -6,7 +6,6 @@ import {
   Delete,
   Param,
   Body,
-  Query,
   HttpCode,
   HttpStatus,
 } from '@nestjs/common';
@@ -19,10 +18,7 @@ import {
   ClearCartCommand,
   ApplyPromotionCommand,
 } from '../../application/commands';
-import {
-  GetCartQuery,
-  GetCartBySessionQuery,
-} from '../../application/queries';
+import { GetCartQuery, GetCartBySessionQuery } from '../../application/queries';
 import { CartDto } from '../../application/dtos';
 
 class CreateCartDto {
@@ -67,7 +63,9 @@ export class CartController {
       dto.currency,
     );
 
-    const id = await this.commandBus.execute<CreateCartCommand, string>(command);
+    const id = await this.commandBus.execute<CreateCartCommand, string>(
+      command,
+    );
     return { id };
   }
 
@@ -78,7 +76,9 @@ export class CartController {
   }
 
   @Get('session/:sessionId')
-  async getCartBySession(@Param('sessionId') sessionId: string): Promise<CartDto | null> {
+  async getCartBySession(
+    @Param('sessionId') sessionId: string,
+  ): Promise<CartDto | null> {
     const query = new GetCartBySessionQuery(sessionId);
     return this.queryBus.execute(query);
   }
@@ -111,7 +111,11 @@ export class CartController {
     @Param('variantId') variantId: string,
     @Body() dto: UpdateQuantityDto,
   ): Promise<void> {
-    const command = new UpdateItemQuantityCommand(cartId, variantId, dto.quantity);
+    const command = new UpdateItemQuantityCommand(
+      cartId,
+      variantId,
+      dto.quantity,
+    );
     await this.commandBus.execute(command);
   }
 

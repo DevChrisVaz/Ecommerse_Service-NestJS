@@ -1,7 +1,14 @@
-import { CommandHandlerFor, ICommandHandler } from '../../../../shared/application';
+import {
+  CommandHandlerFor,
+  ICommandHandler,
+} from '../../../../shared/application';
 import { PriceList } from '../../domain/entities/price-list';
 import { PriceListRepository } from '../../domain/repositories/price-list.repository';
-import { PriceListId, PriceListType, PriceTier } from '../../domain/value-objects';
+import {
+  PriceListId,
+  PriceListType,
+  PriceTier,
+} from '../../domain/value-objects';
 import { CreatePriceListCommand } from '../commands/create-price-list.command';
 import { Money } from '../../../../shared/domain/money';
 
@@ -13,7 +20,10 @@ const typeMap: Record<string, PriceListType> = {
 };
 
 @CommandHandlerFor(CreatePriceListCommand)
-export class CreatePriceListHandler implements ICommandHandler<CreatePriceListCommand, string> {
+export class CreatePriceListHandler implements ICommandHandler<
+  CreatePriceListCommand,
+  string
+> {
   constructor(private readonly priceListRepository: PriceListRepository) {}
 
   async execute(command: CreatePriceListCommand): Promise<string> {
@@ -33,7 +43,8 @@ export class CreatePriceListHandler implements ICommandHandler<CreatePriceListCo
 
     // Add entries - each entry has a base price and optional tiers
     for (const entry of command.entries) {
-      const baseTier = entry.tiers.find((t) => t.minQuantity === 1) ?? entry.tiers[0];
+      const baseTier =
+        entry.tiers.find((t) => t.minQuantity === 1) ?? entry.tiers[0];
       const basePrice = Money.create(baseTier.price, command.currency);
 
       const tiers = entry.tiers

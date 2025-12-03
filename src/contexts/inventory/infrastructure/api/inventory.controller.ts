@@ -61,7 +61,9 @@ export class InventoryController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  async createStockItem(@Body() dto: CreateStockItemDto): Promise<{ id: string }> {
+  async createStockItem(
+    @Body() dto: CreateStockItemDto,
+  ): Promise<{ id: string }> {
     const command = new CreateStockItemCommand(
       dto.variantId,
       dto.sku,
@@ -69,12 +71,16 @@ export class InventoryController {
       dto.lowStockThreshold,
     );
 
-    const id = await this.commandBus.execute<CreateStockItemCommand, string>(command);
+    const id = await this.commandBus.execute<CreateStockItemCommand, string>(
+      command,
+    );
     return { id };
   }
 
   @Get('variant/:variantId')
-  async getStock(@Param('variantId') variantId: string): Promise<StockItemDto | null> {
+  async getStock(
+    @Param('variantId') variantId: string,
+  ): Promise<StockItemDto | null> {
     const query = new GetStockQuery(variantId);
     return this.queryBus.execute(query);
   }
@@ -84,7 +90,10 @@ export class InventoryController {
     @Param('variantId') variantId: string,
     @Query('quantity') quantity: string,
   ): Promise<{ available: boolean; quantity: number }> {
-    const query = new CheckAvailabilityQuery(variantId, parseInt(quantity, 10) || 1);
+    const query = new CheckAvailabilityQuery(
+      variantId,
+      parseInt(quantity, 10) || 1,
+    );
     return this.queryBus.execute(query);
   }
 
@@ -110,7 +119,9 @@ export class InventoryController {
 
   @Post('reserve')
   @HttpCode(HttpStatus.CREATED)
-  async reserveStock(@Body() dto: ReserveStockDto): Promise<{ reservationId: string }> {
+  async reserveStock(
+    @Body() dto: ReserveStockDto,
+  ): Promise<{ reservationId: string }> {
     const command = new ReserveStockCommand(
       dto.variantId,
       dto.quantity,
@@ -119,7 +130,10 @@ export class InventoryController {
       dto.ttlMinutes,
     );
 
-    const reservationId = await this.commandBus.execute<ReserveStockCommand, string>(command);
+    const reservationId = await this.commandBus.execute<
+      ReserveStockCommand,
+      string
+    >(command);
     return { reservationId };
   }
 
@@ -130,7 +144,11 @@ export class InventoryController {
     @Param('reservationId') reservationId: string,
     @Body() dto: ConfirmReservationDto,
   ): Promise<void> {
-    const command = new ConfirmReservationCommand(stockItemId, reservationId, dto.orderId);
+    const command = new ConfirmReservationCommand(
+      stockItemId,
+      reservationId,
+      dto.orderId,
+    );
     await this.commandBus.execute(command);
   }
 
@@ -141,7 +159,11 @@ export class InventoryController {
     @Param('reservationId') reservationId: string,
     @Body() dto: ReleaseReservationDto,
   ): Promise<void> {
-    const command = new ReleaseReservationCommand(stockItemId, reservationId, dto.reason);
+    const command = new ReleaseReservationCommand(
+      stockItemId,
+      reservationId,
+      dto.reason,
+    );
     await this.commandBus.execute(command);
   }
 }

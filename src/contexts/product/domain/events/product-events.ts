@@ -1,4 +1,7 @@
-import { BaseDomainEvent, EventMetadata } from '../../../../shared/domain/domain-event';
+import {
+  BaseDomainEvent,
+  EventMetadata,
+} from '../../../../shared/domain/domain-event';
 import { ProductStatus } from '../value-objects/product-status';
 
 const AGGREGATE_TYPE = 'Product';

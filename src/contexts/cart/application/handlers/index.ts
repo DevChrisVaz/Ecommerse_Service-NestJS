@@ -25,7 +25,4 @@ export const CartCommandHandlers = [
   ApplyPromotionHandler,
 ];
 
-export const CartQueryHandlers = [
-  GetCartHandler,
-  GetCartBySessionHandler,
-];
+export const CartQueryHandlers = [GetCartHandler, GetCartBySessionHandler];

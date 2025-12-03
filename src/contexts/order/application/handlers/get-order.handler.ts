@@ -6,7 +6,10 @@ import { OrderDto } from '../dtos/order.dto';
 import { Order } from '../../domain/entities/order';
 
 @QueryHandlerFor(GetOrderQuery)
-export class GetOrderHandler implements IQueryHandler<GetOrderQuery, OrderDto | null> {
+export class GetOrderHandler implements IQueryHandler<
+  GetOrderQuery,
+  OrderDto | null
+> {
   constructor(private readonly orderRepository: OrderRepository) {}
 
   async execute(query: GetOrderQuery): Promise<OrderDto | null> {
@@ -56,19 +59,23 @@ export class GetOrderHandler implements IQueryHandler<GetOrderQuery, OrderDto | 
         currency: order.totals.currency,
       },
       promotionIds: order.promotionIds,
-      payment: order.payment ? {
-        paymentId: order.payment.paymentId,
-        amount: order.payment.amount,
-        currency: order.payment.currency,
-        paymentMethod: order.payment.paymentMethod,
-        paidAt: order.payment.paidAt,
-      } : undefined,
-      shipping: order.shipping ? {
-        trackingNumber: order.shipping.trackingNumber,
-        carrier: order.shipping.carrier,
-        shippedAt: order.shipping.shippedAt,
-        estimatedDeliveryDate: order.shipping.estimatedDeliveryDate,
-      } : undefined,
+      payment: order.payment
+        ? {
+            paymentId: order.payment.paymentId,
+            amount: order.payment.amount,
+            currency: order.payment.currency,
+            paymentMethod: order.payment.paymentMethod,
+            paidAt: order.payment.paidAt,
+          }
+        : undefined,
+      shipping: order.shipping
+        ? {
+            trackingNumber: order.shipping.trackingNumber,
+            carrier: order.shipping.carrier,
+            shippedAt: order.shipping.shippedAt,
+            estimatedDeliveryDate: order.shipping.estimatedDeliveryDate,
+          }
+        : undefined,
       deliveredAt: order.deliveredAt,
       notes: order.notes.map((note) => ({
         id: note.id,

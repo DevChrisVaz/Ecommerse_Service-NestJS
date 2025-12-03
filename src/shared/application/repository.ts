@@ -23,14 +23,20 @@ export abstract class Repository<
    * @param tx Optional transaction context
    * @returns The aggregate or null if not found
    */
-  abstract findById(id: TId, tx?: TransactionContext): Promise<TAggregate | null>;
+  abstract findById(
+    id: TId,
+    tx?: TransactionContext,
+  ): Promise<TAggregate | null>;
 
   /**
    * Delete an aggregate.
    * @param aggregate The aggregate to delete
    * @param tx Optional transaction context
    */
-  abstract delete(aggregate: TAggregate, tx?: TransactionContext): Promise<void>;
+  abstract delete(
+    aggregate: TAggregate,
+    tx?: TransactionContext,
+  ): Promise<void>;
 
   /**
    * Check if an aggregate exists.

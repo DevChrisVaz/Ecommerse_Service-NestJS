@@ -23,6 +23,5 @@ export abstract class BaseQuery<TResult = unknown> implements Query<TResult> {
 /**
  * Type helper to extract the result type from a query.
  */
-export type QueryResult<Q extends Query<unknown>> = Q extends Query<infer R>
-  ? R
-  : never;
+export type QueryResult<Q extends Query<unknown>> =
+  Q extends Query<infer R> ? R : never;

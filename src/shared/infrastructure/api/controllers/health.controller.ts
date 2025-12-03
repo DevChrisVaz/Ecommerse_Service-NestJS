@@ -24,7 +24,7 @@ export class HealthController {
    * Kubernetes uses this to know when to restart the container.
    */
   @Get('live')
-  async liveness(): Promise<{ status: string }> {
+  liveness(): { status: string } {
     return { status: 'ok' };
   }
 
@@ -63,7 +63,7 @@ export class HealthController {
     ]);
   }
 
-  private async checkRedis(): Promise<HealthIndicatorResult> {
+  private checkRedis(): HealthIndicatorResult {
     const isHealthy = this.redis.isConnected();
     const result: HealthIndicatorResult = {
       redis: {

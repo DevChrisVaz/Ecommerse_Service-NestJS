@@ -99,7 +99,9 @@ export class HttpExceptionFilter implements ExceptionFilter {
           code: 'VALIDATION_ERROR',
           title: 'Validation Failed',
           detail: exception.message,
-          meta: exception.errors ? { validationErrors: exception.errors } : undefined,
+          meta: exception.errors
+            ? { validationErrors: exception.errors }
+            : undefined,
         },
       ];
     }

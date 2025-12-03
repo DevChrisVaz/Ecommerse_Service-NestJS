@@ -5,8 +5,6 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
-  ManyToMany,
-  JoinTable,
   Index,
 } from 'typeorm';
 import { ProductStatus } from '../../domain/value-objects/product-status';

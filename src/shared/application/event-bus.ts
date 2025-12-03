@@ -108,6 +108,11 @@ export class InMemoryEventBus extends EventBus {
   }
 }
 
+interface EventHandlerMetadata {
+  eventType: string;
+  methodName: string | symbol;
+}
+
 /**
  * Decorator to mark a method as an event handler.
  */
@@ -117,8 +122,10 @@ export function EventHandlerFor(eventType: string): MethodDecorator {
     propertyKey: string | symbol,
     descriptor: PropertyDescriptor,
   ) => {
-    const existingHandlers =
-      Reflect.getMetadata('eventHandlers', target.constructor) || [];
+    const existingHandlers: EventHandlerMetadata[] =
+      (Reflect.getMetadata('eventHandlers', target.constructor) as
+        | EventHandlerMetadata[]
+        | undefined) ?? [];
     existingHandlers.push({ eventType, methodName: propertyKey });
     Reflect.defineMetadata(
       'eventHandlers',
@@ -132,8 +139,10 @@ export function EventHandlerFor(eventType: string): MethodDecorator {
 /**
  * Get all event handlers defined on a class.
  */
-export function getEventHandlers(
-  target: object,
-): Array<{ eventType: string; methodName: string | symbol }> {
-  return Reflect.getMetadata('eventHandlers', target.constructor) || [];
+export function getEventHandlers(target: object): EventHandlerMetadata[] {
+  return (
+    (Reflect.getMetadata('eventHandlers', target.constructor) as
+      | EventHandlerMetadata[]
+      | undefined) ?? []
+  );
 }

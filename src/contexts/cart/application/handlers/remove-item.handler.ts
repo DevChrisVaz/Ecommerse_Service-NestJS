@@ -1,11 +1,17 @@
-import { CommandHandlerFor, ICommandHandler } from '../../../../shared/application';
+import {
+  CommandHandlerFor,
+  ICommandHandler,
+} from '../../../../shared/application';
 import { CartRepository } from '../../domain/repositories/cart.repository';
 import { CartId } from '../../domain/value-objects';
 import { RemoveItemCommand } from '../commands/remove-item.command';
 import { NotFoundError } from '../../../../shared/domain/errors';
 
 @CommandHandlerFor(RemoveItemCommand)
-export class RemoveItemHandler implements ICommandHandler<RemoveItemCommand, void> {
+export class RemoveItemHandler implements ICommandHandler<
+  RemoveItemCommand,
+  void
+> {
   constructor(private readonly cartRepository: CartRepository) {}
 
   async execute(command: RemoveItemCommand): Promise<void> {

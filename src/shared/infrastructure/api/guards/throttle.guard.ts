@@ -1,9 +1,5 @@
 import { Injectable, ExecutionContext } from '@nestjs/common';
-import {
-  ThrottlerGuard,
-  ThrottlerException,
-  ThrottlerLimitDetail,
-} from '@nestjs/throttler';
+import { ThrottlerGuard, ThrottlerException } from '@nestjs/throttler';
 import type { Request } from 'express';
 
 /**
@@ -15,15 +11,15 @@ export class CustomThrottlerGuard extends ThrottlerGuard {
   /**
    * Get the client tracker (IP address or user ID).
    */
-  protected async getTracker(req: Request): Promise<string> {
+  protected getTracker(req: Request): Promise<string> {
     // Use user ID if authenticated
     if (req.user?.id) {
-      return `user:${req.user.id}`;
+      return Promise.resolve(`user:${req.user.id}`);
     }
 
     // Use tenant ID if available (B2B)
     if (req.user?.tenantId) {
-      return `tenant:${req.user.tenantId}`;
+      return Promise.resolve(`tenant:${req.user.tenantId}`);
     }
 
     // Fall back to IP address
@@ -32,19 +28,16 @@ export class CustomThrottlerGuard extends ThrottlerGuard {
       const ips = Array.isArray(forwardedFor)
         ? forwardedFor[0]
         : forwardedFor.split(',')[0];
-      return `ip:${ips.trim()}`;
+      return Promise.resolve(`ip:${ips.trim()}`);
     }
 
-    return `ip:${req.ip || 'unknown'}`;
+    return Promise.resolve(`ip:${req.ip || 'unknown'}`);
   }
 
   /**
    * Custom error handler for rate limit exceeded.
    */
-  protected async throwThrottlingException(
-    context: ExecutionContext,
-    _throttlerLimitDetail: ThrottlerLimitDetail,
-  ): Promise<void> {
+  protected throwThrottlingException(context: ExecutionContext): never {
     const request = context.switchToHttp().getRequest<Request>();
     const tracker = request.user?.id
       ? `user ${request.user.id}`

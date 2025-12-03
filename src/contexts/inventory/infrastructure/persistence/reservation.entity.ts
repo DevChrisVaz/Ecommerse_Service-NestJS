@@ -19,7 +19,9 @@ export class ReservationEntity {
   @Index()
   stockItemId: string;
 
-  @ManyToOne(() => StockItemEntity, (s) => s.reservations, { onDelete: 'CASCADE' })
+  @ManyToOne(() => StockItemEntity, (s) => s.reservations, {
+    onDelete: 'CASCADE',
+  })
   @JoinColumn({ name: 'stock_item_id' })
   stockItem: StockItemEntity;
 
@@ -34,7 +36,11 @@ export class ReservationEntity {
   @Index()
   cartId: string | null;
 
-  @Column({ type: 'enum', enum: ReservationStatus, default: ReservationStatus.ACTIVE })
+  @Column({
+    type: 'enum',
+    enum: ReservationStatus,
+    default: ReservationStatus.ACTIVE,
+  })
   @Index()
   status: ReservationStatus;
 

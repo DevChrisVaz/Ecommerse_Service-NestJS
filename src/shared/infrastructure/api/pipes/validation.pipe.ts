@@ -4,7 +4,10 @@ import {
   ArgumentMetadata,
   BadRequestException,
 } from '@nestjs/common';
-import { validate, ValidationError as ClassValidatorError } from 'class-validator';
+import {
+  validate,
+  ValidationError as ClassValidatorError,
+} from 'class-validator';
 import { plainToInstance } from 'class-transformer';
 
 export interface ValidationPipeOptions {
@@ -36,7 +39,10 @@ export class CustomValidationPipe implements PipeTransform {
     };
   }
 
-  async transform(value: unknown, metadata: ArgumentMetadata): Promise<unknown> {
+  async transform(
+    value: unknown,
+    metadata: ArgumentMetadata,
+  ): Promise<unknown> {
     const { metatype } = metadata;
 
     // Skip validation for primitive types
@@ -45,7 +51,8 @@ export class CustomValidationPipe implements PipeTransform {
     }
 
     // Transform plain object to class instance
-    const object = plainToInstance(metatype, value, {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+    const object: object = plainToInstance(metatype, value as object, {
       enableImplicitConversion: true,
       excludeExtraneousValues: this.options.whitelist,
     });

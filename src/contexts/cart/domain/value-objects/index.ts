@@ -2,13 +2,21 @@ import { Identifier } from '../../../../shared/domain/identifier';
 import { ValueObject } from '../../../../shared/domain/value-object';
 
 export class CartId extends Identifier {
-  static create(value: string): CartId { return new CartId(value); }
-  static generate(): CartId { return new CartId(Identifier.generateUUID()); }
+  static create(value: string): CartId {
+    return new CartId(value);
+  }
+  static generate(): CartId {
+    return new CartId(Identifier.generateUUID());
+  }
 }
 
 export class CartItemId extends Identifier {
-  static create(value: string): CartItemId { return new CartItemId(value); }
-  static generate(): CartItemId { return new CartItemId(Identifier.generateUUID()); }
+  static create(value: string): CartItemId {
+    return new CartItemId(value);
+  }
+  static generate(): CartItemId {
+    return new CartItemId(Identifier.generateUUID());
+  }
 }
 
 export enum CartStatus {
@@ -27,7 +35,9 @@ interface CartTotalsProps {
 }
 
 export class CartTotals extends ValueObject<CartTotalsProps> {
-  private constructor(props: CartTotalsProps) { super(props); }
+  private constructor(props: CartTotalsProps) {
+    super(props);
+  }
 
   static create(params: {
     subtotal: number;
@@ -59,11 +69,21 @@ export class CartTotals extends ValueObject<CartTotalsProps> {
     });
   }
 
-  get subtotal(): number { return this.props.subtotal; }
-  get discount(): number { return this.props.discount; }
-  get tax(): number { return this.props.tax; }
-  get total(): number { return this.props.total; }
-  get currency(): string { return this.props.currency; }
+  get subtotal(): number {
+    return this.props.subtotal;
+  }
+  get discount(): number {
+    return this.props.discount;
+  }
+  get tax(): number {
+    return this.props.tax;
+  }
+  get total(): number {
+    return this.props.total;
+  }
+  get currency(): string {
+    return this.props.currency;
+  }
 
   withDiscount(discount: number): CartTotals {
     return CartTotals.create({

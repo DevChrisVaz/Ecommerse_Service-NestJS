@@ -4,15 +4,17 @@ import { CartId, CartStatus } from '../value-objects';
 import { Money } from '../../../../shared/domain/money';
 
 describe('Cart', () => {
-  const createTestItem = (overrides: Partial<{
-    variantId: string;
-    productId: string;
-    productName: string;
-    variantName: string;
-    sku: string;
-    quantity: number;
-    unitPrice: Money;
-  }> = {}) =>
+  const createTestItem = (
+    overrides: Partial<{
+      variantId: string;
+      productId: string;
+      productName: string;
+      variantName: string;
+      sku: string;
+      quantity: number;
+      unitPrice: Money;
+    }> = {},
+  ) =>
     CartItem.create({
       variantId: overrides.variantId ?? 'variant-1',
       productId: overrides.productId ?? 'product-1',
@@ -109,7 +111,9 @@ describe('Cart', () => {
     it('should recalculate totals', () => {
       const cart = Cart.create({ sessionId: 'session-123' });
 
-      cart.addItem(createTestItem({ quantity: 2, unitPrice: Money.create(1000, 'USD') }));
+      cart.addItem(
+        createTestItem({ quantity: 2, unitPrice: Money.create(1000, 'USD') }),
+      );
 
       expect(cart.totals.subtotal).toBe(2000);
     });
@@ -118,7 +122,9 @@ describe('Cart', () => {
       const cart = Cart.create({ sessionId: 'session-123' });
       cart.markAsConverted('order-123');
 
-      expect(() => cart.addItem(createTestItem())).toThrow('Cart is not active');
+      expect(() => cart.addItem(createTestItem())).toThrow(
+        'Cart is not active',
+      );
     });
   });
 
@@ -145,8 +151,20 @@ describe('Cart', () => {
 
     it('should recalculate totals', () => {
       const cart = Cart.create({ sessionId: 'session-123' });
-      cart.addItem(createTestItem({ variantId: 'v1', quantity: 2, unitPrice: Money.create(1000, 'USD') }));
-      cart.addItem(createTestItem({ variantId: 'v2', quantity: 1, unitPrice: Money.create(500, 'USD') }));
+      cart.addItem(
+        createTestItem({
+          variantId: 'v1',
+          quantity: 2,
+          unitPrice: Money.create(1000, 'USD'),
+        }),
+      );
+      cart.addItem(
+        createTestItem({
+          variantId: 'v2',
+          quantity: 1,
+          unitPrice: Money.create(500, 'USD'),
+        }),
+      );
 
       expect(cart.totals.subtotal).toBe(2500);
 
@@ -184,7 +202,9 @@ describe('Cart', () => {
     it('should throw for non-existent item', () => {
       const cart = Cart.create({ sessionId: 'session-123' });
 
-      expect(() => cart.updateItemQuantity('non-existent', 5)).toThrow('not found');
+      expect(() => cart.updateItemQuantity('non-existent', 5)).toThrow(
+        'not found',
+      );
     });
   });
 
@@ -205,7 +225,9 @@ describe('Cart', () => {
 
     it('should reset totals', () => {
       const cart = Cart.create({ sessionId: 'session-123' });
-      cart.addItem(createTestItem({ quantity: 5, unitPrice: Money.create(1000, 'USD') }));
+      cart.addItem(
+        createTestItem({ quantity: 5, unitPrice: Money.create(1000, 'USD') }),
+      );
 
       cart.clear();
 
@@ -243,7 +265,9 @@ describe('Cart', () => {
       cart.addItem(createTestItem());
       cart.applyPromotion('promo-1', 100);
 
-      expect(() => cart.applyPromotion('promo-1', 100)).toThrow('already applied');
+      expect(() => cart.applyPromotion('promo-1', 100)).toThrow(
+        'already applied',
+      );
     });
 
     it('should stack multiple promotions', () => {
@@ -304,14 +328,18 @@ describe('Cart', () => {
       const cart = Cart.create({ sessionId: 'session-123' });
       cart.markAsConverted('order-123');
 
-      expect(() => cart.markAsAbandoned()).toThrow('only abandon an active cart');
+      expect(() => cart.markAsAbandoned()).toThrow(
+        'only abandon an active cart',
+      );
     });
 
     it('should throw when converting non-active cart', () => {
       const cart = Cart.create({ sessionId: 'session-123' });
       cart.markAsAbandoned();
 
-      expect(() => cart.markAsConverted('order-123')).toThrow('only convert an active cart');
+      expect(() => cart.markAsConverted('order-123')).toThrow(
+        'only convert an active cart',
+      );
     });
   });
 
@@ -325,7 +353,9 @@ describe('Cart', () => {
 
       cart.extendExpiration(12);
 
-      expect(cart.expiresAt.getTime()).toBe(originalExpiry + 12 * 60 * 60 * 1000);
+      expect(cart.expiresAt.getTime()).toBe(
+        originalExpiry + 12 * 60 * 60 * 1000,
+      );
     });
   });
 

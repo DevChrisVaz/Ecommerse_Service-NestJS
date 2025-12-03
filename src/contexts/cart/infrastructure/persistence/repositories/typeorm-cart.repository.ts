@@ -4,7 +4,12 @@ import { Repository, LessThan } from 'typeorm';
 import { Cart } from '../../../domain/entities/cart';
 import { CartItem } from '../../../domain/entities/cart-item';
 import { CartRepository } from '../../../domain/repositories/cart.repository';
-import { CartId, CartItemId, CartStatus, CartTotals } from '../../../domain/value-objects';
+import {
+  CartId,
+  CartItemId,
+  CartStatus,
+  CartTotals,
+} from '../../../domain/value-objects';
 import { CartEntity } from '../entities/cart.entity';
 import { CartItemEntity } from '../entities/cart-item.entity';
 import { Money } from '../../../../../shared/domain/money';
@@ -88,19 +93,19 @@ export class TypeOrmCartRepository extends CartRepository {
     const items = new Map<string, CartItem>();
 
     for (const itemEntity of entity.items ?? []) {
-      const item = CartItem.reconstitute(
-        CartItemId.create(itemEntity.id),
-        {
-          variantId: itemEntity.variantId,
-          productId: itemEntity.productId,
-          productName: itemEntity.productName,
-          variantName: itemEntity.variantName,
-          sku: itemEntity.sku,
-          quantity: itemEntity.quantity,
-          unitPrice: Money.create(Number(itemEntity.unitPrice), itemEntity.currency),
-          addedAt: itemEntity.addedAt,
-        },
-      );
+      const item = CartItem.reconstitute(CartItemId.create(itemEntity.id), {
+        variantId: itemEntity.variantId,
+        productId: itemEntity.productId,
+        productName: itemEntity.productName,
+        variantName: itemEntity.variantName,
+        sku: itemEntity.sku,
+        quantity: itemEntity.quantity,
+        unitPrice: Money.create(
+          Number(itemEntity.unitPrice),
+          itemEntity.currency,
+        ),
+        addedAt: itemEntity.addedAt,
+      });
       items.set(itemEntity.variantId, item);
     }
 

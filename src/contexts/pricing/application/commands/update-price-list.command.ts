@@ -1,5 +1,5 @@
 import { BaseCommand } from '../../../../shared/application';
-import { PriceEntryData } from './create-price-list.command';
+import { PriceEntryInput } from './create-price-list.command';
 
 export class UpdatePriceListCommand extends BaseCommand {
   constructor(
@@ -8,7 +8,7 @@ export class UpdatePriceListCommand extends BaseCommand {
     public readonly priority?: number,
     public readonly startDate?: Date,
     public readonly endDate?: Date,
-    public readonly entries?: PriceEntryData[],
+    public readonly entries?: PriceEntryInput[],
   ) {
     super();
   }

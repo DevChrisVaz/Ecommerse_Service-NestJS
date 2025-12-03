@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { QueryHandlerFor } from '../../../../shared/application/query-handler';
-import { GetProductQuery, GetProductResult } from '../queries/get-product.query';
+import {
+  GetProductQuery,
+  GetProductResult,
+} from '../queries/get-product.query';
 import { ProductRepository } from '../../domain/repositories/product.repository';
 import { ProductId } from '../../domain/value-objects';
 import { ProductDto, VariantDto } from '../dtos/product.dto';
@@ -8,8 +11,7 @@ import { Product } from '../../domain/entities/product';
 
 @Injectable()
 @QueryHandlerFor(GetProductQuery)
-export class GetProductHandler
-{
+export class GetProductHandler {
   constructor(private readonly productRepository: ProductRepository) {}
 
   async execute(query: GetProductQuery): Promise<GetProductResult> {

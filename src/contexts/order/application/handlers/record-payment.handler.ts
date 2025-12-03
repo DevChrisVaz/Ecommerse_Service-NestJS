@@ -1,11 +1,17 @@
-import { CommandHandlerFor, ICommandHandler } from '../../../../shared/application';
+import {
+  CommandHandlerFor,
+  ICommandHandler,
+} from '../../../../shared/application';
 import { OrderRepository } from '../../domain/repositories/order.repository';
 import { OrderId } from '../../domain/value-objects';
 import { RecordPaymentCommand } from '../commands/record-payment.command';
 import { NotFoundError } from '../../../../shared/domain/errors';
 
 @CommandHandlerFor(RecordPaymentCommand)
-export class RecordPaymentHandler implements ICommandHandler<RecordPaymentCommand, void> {
+export class RecordPaymentHandler implements ICommandHandler<
+  RecordPaymentCommand,
+  void
+> {
   constructor(private readonly orderRepository: OrderRepository) {}
 
   async execute(command: RecordPaymentCommand): Promise<void> {

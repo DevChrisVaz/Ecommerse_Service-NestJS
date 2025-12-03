@@ -14,7 +14,9 @@ describe('Order', () => {
       phone: '+1-555-123-4567',
     });
 
-  const createTestOrder = (overrides: Partial<Parameters<typeof Order.place>[0]> = {}) =>
+  const createTestOrder = (
+    overrides: Partial<Parameters<typeof Order.place>[0]> = {},
+  ) =>
     Order.place({
       customerId: overrides.customerId ?? 'customer-123',
       cartId: overrides.cartId ?? 'cart-456',
@@ -267,7 +269,9 @@ describe('Order', () => {
       order.ship({ trackingNumber: 'TRACK123', carrier: 'FedEx' });
       order.deliver();
 
-      expect(() => order.cancel('Too late', 'customer')).toThrow('Cannot transition');
+      expect(() => order.cancel('Too late', 'customer')).toThrow(
+        'Cannot transition',
+      );
     });
   });
 

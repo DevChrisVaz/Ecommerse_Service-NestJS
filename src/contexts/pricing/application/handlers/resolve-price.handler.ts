@@ -4,7 +4,10 @@ import { ResolvePriceQuery } from '../queries/resolve-price.query';
 import { ResolvedPriceDto } from '../dtos/resolved-price.dto';
 
 @QueryHandlerFor(ResolvePriceQuery)
-export class ResolvePriceHandler implements IQueryHandler<ResolvePriceQuery, ResolvedPriceDto | null> {
+export class ResolvePriceHandler implements IQueryHandler<
+  ResolvePriceQuery,
+  ResolvedPriceDto | null
+> {
   constructor(private readonly priceResolver: PriceResolver) {}
 
   async execute(query: ResolvePriceQuery): Promise<ResolvedPriceDto | null> {

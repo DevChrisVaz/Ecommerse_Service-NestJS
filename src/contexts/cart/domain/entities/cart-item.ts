@@ -65,14 +65,30 @@ export class CartItem extends Entity<CartItemId> {
     return new CartItem(id, props);
   }
 
-  get variantId(): string { return this._variantId; }
-  get productId(): string { return this._productId; }
-  get productName(): string { return this._productName; }
-  get variantName(): string { return this._variantName; }
-  get sku(): string { return this._sku; }
-  get quantity(): number { return this._quantity; }
-  get unitPrice(): Money { return this._unitPrice; }
-  get addedAt(): Date { return this._addedAt; }
+  get variantId(): string {
+    return this._variantId;
+  }
+  get productId(): string {
+    return this._productId;
+  }
+  get productName(): string {
+    return this._productName;
+  }
+  get variantName(): string {
+    return this._variantName;
+  }
+  get sku(): string {
+    return this._sku;
+  }
+  get quantity(): number {
+    return this._quantity;
+  }
+  get unitPrice(): Money {
+    return this._unitPrice;
+  }
+  get addedAt(): Date {
+    return this._addedAt;
+  }
 
   get lineTotal(): Money {
     return this._unitPrice.multiply(this._quantity);

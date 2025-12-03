@@ -28,7 +28,10 @@ import {
 } from '../../application/commands/add-variant.command';
 import { UpdateVariantCommand } from '../../application/commands/update-variant.command';
 import { RemoveVariantCommand } from '../../application/commands/remove-variant.command';
-import { GetProductQuery, GetProductResult } from '../../application/queries/get-product.query';
+import {
+  GetProductQuery,
+  GetProductResult,
+} from '../../application/queries/get-product.query';
 import {
   ListProductsQuery,
   ListProductsResult,
@@ -124,9 +127,7 @@ export class ProductController {
    */
   @Patch(':id/activate')
   @HttpCode(HttpStatus.NO_CONTENT)
-  async activateProduct(
-    @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<void> {
+  async activateProduct(@Param('id', ParseUUIDPipe) id: string): Promise<void> {
     await this.commandBus.dispatch(new ActivateProductCommand(id));
   }
 

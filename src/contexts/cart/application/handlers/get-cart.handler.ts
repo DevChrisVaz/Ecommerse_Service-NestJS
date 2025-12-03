@@ -6,7 +6,10 @@ import { CartDto } from '../dtos/cart.dto';
 import { Cart } from '../../domain/entities/cart';
 
 @QueryHandlerFor(GetCartQuery)
-export class GetCartHandler implements IQueryHandler<GetCartQuery, CartDto | null> {
+export class GetCartHandler implements IQueryHandler<
+  GetCartQuery,
+  CartDto | null
+> {
   constructor(private readonly cartRepository: CartRepository) {}
 
   async execute(query: GetCartQuery): Promise<CartDto | null> {

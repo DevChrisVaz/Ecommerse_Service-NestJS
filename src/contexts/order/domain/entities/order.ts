@@ -95,7 +95,6 @@ export class Order extends AggregateRoot<OrderId> {
   private _refundReason?: string;
   private _refundedAt?: Date;
   private _notes: OrderNote[];
-  private _version: number;
   private _createdAt: Date;
   private _updatedAt: Date;
 
@@ -120,7 +119,7 @@ export class Order extends AggregateRoot<OrderId> {
     this._refundReason = props.refundReason;
     this._refundedAt = props.refundedAt;
     this._notes = props.notes;
-    this._version = props.version;
+    this.setVersion(props.version);
     this._createdAt = props.createdAt;
     this._updatedAt = props.updatedAt;
   }
@@ -215,59 +214,86 @@ export class Order extends AggregateRoot<OrderId> {
       updatedAt: now,
     });
 
-    order.addDomainEvent(new OrderPlacedEvent(
-      id.value,
-      params.customerId,
-      params.cartId,
-      items.map((item) => ({
-        id: item.id.value,
-        variantId: item.line.variantId,
-        productId: item.line.productId,
-        productName: item.line.productName,
-        variantName: item.line.variantName,
-        sku: item.line.sku,
-        quantity: item.line.quantity,
-        unitPrice: item.line.unitPrice.amount,
-        currency: item.line.unitPrice.currency,
-      })),
-      {
-        recipientName: params.shippingAddress.recipientName,
-        street: params.shippingAddress.street,
-        city: params.shippingAddress.city,
-        state: params.shippingAddress.state,
-        postalCode: params.shippingAddress.postalCode,
-        country: params.shippingAddress.country,
-        phone: params.shippingAddress.phone,
-      },
-      {
-        subtotal: totals.subtotal,
-        discount: totals.discount,
-        shipping: totals.shipping,
-        tax: totals.tax,
-        total: totals.total,
-        currency: totals.currency,
-      },
-      params.promotionIds ?? [],
-    ));
+    order.addDomainEvent(
+      new OrderPlacedEvent(
+        id.value,
+        params.customerId,
+        params.cartId,
+        items.map((item) => ({
+          id: item.id.value,
+          variantId: item.line.variantId,
+          productId: item.line.productId,
+          productName: item.line.productName,
+          variantName: item.line.variantName,
+          sku: item.line.sku,
+          quantity: item.line.quantity,
+          unitPrice: item.line.unitPrice.amount,
+          currency: item.line.unitPrice.currency,
+        })),
+        {
+          recipientName: params.shippingAddress.recipientName,
+          street: params.shippingAddress.street,
+          city: params.shippingAddress.city,
+          state: params.shippingAddress.state,
+          postalCode: params.shippingAddress.postalCode,
+          country: params.shippingAddress.country,
+          phone: params.shippingAddress.phone,
+        },
+        {
+          subtotal: totals.subtotal,
+          discount: totals.discount,
+          shipping: totals.shipping,
+          tax: totals.tax,
+          total: totals.total,
+          currency: totals.currency,
+        },
+        params.promotionIds ?? [],
+      ),
+    );
 
     return order;
   }
 
   // Getters
-  get customerId(): string { return this._customerId; }
-  get cartId(): string { return this._cartId; }
-  get status(): OrderStatus { return this._status; }
-  get items(): OrderItem[] { return [...this._items]; }
-  get shippingAddress(): ShippingAddress { return this._shippingAddress; }
-  get totals(): OrderTotals { return this._totals; }
-  get promotionIds(): string[] { return [...this._promotionIds]; }
-  get payment(): PaymentInfo | undefined { return this._payment; }
-  get shipping(): ShippingInfo | undefined { return this._shipping; }
-  get deliveredAt(): Date | undefined { return this._deliveredAt; }
-  get notes(): OrderNote[] { return [...this._notes]; }
-  get version(): number { return this._version; }
-  get createdAt(): Date { return this._createdAt; }
-  get updatedAt(): Date { return this._updatedAt; }
+  get customerId(): string {
+    return this._customerId;
+  }
+  get cartId(): string {
+    return this._cartId;
+  }
+  get status(): OrderStatus {
+    return this._status;
+  }
+  get items(): OrderItem[] {
+    return [...this._items];
+  }
+  get shippingAddress(): ShippingAddress {
+    return this._shippingAddress;
+  }
+  get totals(): OrderTotals {
+    return this._totals;
+  }
+  get promotionIds(): string[] {
+    return [...this._promotionIds];
+  }
+  get payment(): PaymentInfo | undefined {
+    return this._payment;
+  }
+  get shipping(): ShippingInfo | undefined {
+    return this._shipping;
+  }
+  get deliveredAt(): Date | undefined {
+    return this._deliveredAt;
+  }
+  get notes(): OrderNote[] {
+    return [...this._notes];
+  }
+  get createdAt(): Date {
+    return this._createdAt;
+  }
+  get updatedAt(): Date {
+    return this._updatedAt;
+  }
 
   // State machine transition validation
   private canTransitionTo(newStatus: OrderStatus): boolean {
@@ -288,7 +314,7 @@ export class Order extends AggregateRoot<OrderId> {
 
     this._status = OrderStatus.CONFIRMED;
     this._updatedAt = now;
-    this._version++;
+    this.incrementVersion();
 
     this.addDomainEvent(new OrderConfirmedEvent(this.id.value, now));
   }
@@ -311,16 +337,18 @@ export class Order extends AggregateRoot<OrderId> {
     };
     this._status = OrderStatus.PAID;
     this._updatedAt = now;
-    this._version++;
+    this.incrementVersion();
 
-    this.addDomainEvent(new OrderPaymentReceivedEvent(
-      this.id.value,
-      params.paymentId,
-      params.amount,
-      params.currency,
-      params.paymentMethod,
-      now,
-    ));
+    this.addDomainEvent(
+      new OrderPaymentReceivedEvent(
+        this.id.value,
+        params.paymentId,
+        params.amount,
+        params.currency,
+        params.paymentMethod,
+        now,
+      ),
+    );
   }
 
   startProcessing(): void {
@@ -329,7 +357,7 @@ export class Order extends AggregateRoot<OrderId> {
 
     this._status = OrderStatus.PROCESSING;
     this._updatedAt = now;
-    this._version++;
+    this.incrementVersion();
 
     this.addDomainEvent(new OrderProcessingStartedEvent(this.id.value, now));
   }
@@ -350,15 +378,17 @@ export class Order extends AggregateRoot<OrderId> {
     };
     this._status = OrderStatus.SHIPPED;
     this._updatedAt = now;
-    this._version++;
+    this.incrementVersion();
 
-    this.addDomainEvent(new OrderShippedEvent(
-      this.id.value,
-      params.trackingNumber,
-      params.carrier,
-      now,
-      params.estimatedDeliveryDate,
-    ));
+    this.addDomainEvent(
+      new OrderShippedEvent(
+        this.id.value,
+        params.trackingNumber,
+        params.carrier,
+        now,
+        params.estimatedDeliveryDate,
+      ),
+    );
   }
 
   deliver(signedBy?: string): void {
@@ -369,7 +399,7 @@ export class Order extends AggregateRoot<OrderId> {
     this._signedBy = signedBy;
     this._status = OrderStatus.DELIVERED;
     this._updatedAt = now;
-    this._version++;
+    this.incrementVersion();
 
     this.addDomainEvent(new OrderDeliveredEvent(this.id.value, now, signedBy));
   }
@@ -383,16 +413,14 @@ export class Order extends AggregateRoot<OrderId> {
     this._cancelledAt = now;
     this._status = OrderStatus.CANCELLED;
     this._updatedAt = now;
-    this._version++;
+    this.incrementVersion();
 
-    this.addDomainEvent(new OrderCancelledEvent(this.id.value, reason, now, cancelledBy));
+    this.addDomainEvent(
+      new OrderCancelledEvent(this.id.value, reason, now, cancelledBy),
+    );
   }
 
-  refund(params: {
-    refundId: string;
-    amount: number;
-    reason: string;
-  }): void {
+  refund(params: { refundId: string; amount: number; reason: string }): void {
     this.ensureCanTransitionTo(OrderStatus.REFUNDED);
     const now = new Date();
 
@@ -402,16 +430,18 @@ export class Order extends AggregateRoot<OrderId> {
     this._refundedAt = now;
     this._status = OrderStatus.REFUNDED;
     this._updatedAt = now;
-    this._version++;
+    this.incrementVersion();
 
-    this.addDomainEvent(new OrderRefundedEvent(
-      this.id.value,
-      params.refundId,
-      params.amount,
-      this._totals.currency,
-      params.reason,
-      now,
-    ));
+    this.addDomainEvent(
+      new OrderRefundedEvent(
+        this.id.value,
+        params.refundId,
+        params.amount,
+        this._totals.currency,
+        params.reason,
+        now,
+      ),
+    );
   }
 
   addNote(content: string, isInternal: boolean, addedBy: string): void {
@@ -426,16 +456,18 @@ export class Order extends AggregateRoot<OrderId> {
       addedAt: now,
     });
     this._updatedAt = now;
-    this._version++;
+    this.incrementVersion();
 
-    this.addDomainEvent(new OrderNoteAddedEvent(
-      this.id.value,
-      noteId,
-      content,
-      isInternal,
-      addedBy,
-      now,
-    ));
+    this.addDomainEvent(
+      new OrderNoteAddedEvent(
+        this.id.value,
+        noteId,
+        content,
+        isInternal,
+        addedBy,
+        now,
+      ),
+    );
   }
 
   // Apply event for event sourcing reconstruction
@@ -513,6 +545,6 @@ export class Order extends AggregateRoot<OrderId> {
     }
 
     this._updatedAt = event.occurredOn;
-    this._version++;
+    this.incrementVersion();
   }
 }

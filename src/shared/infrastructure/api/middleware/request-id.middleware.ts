@@ -3,6 +3,7 @@ import type { Request, Response, NextFunction } from 'express';
 import { randomUUID } from 'crypto';
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace Express {
     interface Request {
       requestId?: string;
@@ -22,13 +23,17 @@ export const CORRELATION_ID_HEADER = 'X-Correlation-Id';
 export class RequestIdMiddleware implements NestMiddleware {
   use(req: Request, res: Response, next: NextFunction): void {
     // Get or generate request ID
-    let requestId = req.headers[REQUEST_ID_HEADER.toLowerCase()] as string | undefined;
+    let requestId = req.headers[REQUEST_ID_HEADER.toLowerCase()] as
+      | string
+      | undefined;
     if (!requestId) {
       requestId = randomUUID();
     }
 
     // Get or use request ID as correlation ID
-    let correlationId = req.headers[CORRELATION_ID_HEADER.toLowerCase()] as string | undefined;
+    let correlationId = req.headers[CORRELATION_ID_HEADER.toLowerCase()] as
+      | string
+      | undefined;
     if (!correlationId) {
       correlationId = requestId;
     }

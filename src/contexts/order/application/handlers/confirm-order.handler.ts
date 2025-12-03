@@ -1,11 +1,17 @@
-import { CommandHandlerFor, ICommandHandler } from '../../../../shared/application';
+import {
+  CommandHandlerFor,
+  ICommandHandler,
+} from '../../../../shared/application';
 import { OrderRepository } from '../../domain/repositories/order.repository';
 import { OrderId } from '../../domain/value-objects';
 import { ConfirmOrderCommand } from '../commands/confirm-order.command';
 import { NotFoundError } from '../../../../shared/domain/errors';
 
 @CommandHandlerFor(ConfirmOrderCommand)
-export class ConfirmOrderHandler implements ICommandHandler<ConfirmOrderCommand, void> {
+export class ConfirmOrderHandler implements ICommandHandler<
+  ConfirmOrderCommand,
+  void
+> {
   constructor(private readonly orderRepository: OrderRepository) {}
 
   async execute(command: ConfirmOrderCommand): Promise<void> {

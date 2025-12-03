@@ -29,7 +29,10 @@ export abstract class ProductRepository {
   /**
    * Check if a SKU exists across all products.
    */
-  abstract skuExists(sku: string, excludeProductId?: ProductId): Promise<boolean>;
+  abstract skuExists(
+    sku: string,
+    excludeProductId?: ProductId,
+  ): Promise<boolean>;
 
   /**
    * Find products by category ID.
