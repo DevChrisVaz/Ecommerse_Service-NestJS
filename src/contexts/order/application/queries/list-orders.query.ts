@@ -1,7 +1,7 @@
 import { BaseQuery } from '../../../../shared/application';
-import { OrderDto } from '../dtos/order.dto';
+import { OrderResponseDto } from '../../infrastructure/api/dto';
 
-export class ListOrdersQuery extends BaseQuery<OrderDto[]> {
+export class ListOrdersQuery extends BaseQuery<OrderResponseDto[]> {
   constructor(
     public readonly customerId?: string,
     public readonly status?: string,

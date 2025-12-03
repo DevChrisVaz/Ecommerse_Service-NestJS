@@ -1,7 +1,7 @@
 import { BaseQuery } from '../../../../shared/application';
-import { PriceListDto } from '../dtos/price-list.dto';
+import { PriceListResponseDto } from '../../infrastructure/api/dto';
 
-export class GetPriceListQuery extends BaseQuery<PriceListDto | null> {
+export class GetPriceListQuery extends BaseQuery<PriceListResponseDto | null> {
   constructor(public readonly priceListId: string) {
     super();
   }

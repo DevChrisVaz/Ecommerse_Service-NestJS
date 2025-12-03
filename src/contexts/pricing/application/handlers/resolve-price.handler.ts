@@ -1,16 +1,16 @@
 import { QueryHandlerFor, IQueryHandler } from '../../../../shared/application';
 import { PriceResolver } from '../../domain/services/price-resolver';
 import { ResolvePriceQuery } from '../queries/resolve-price.query';
-import { ResolvedPriceDto } from '../dtos/resolved-price.dto';
+import { ResolvedPriceResponseDto } from '../../infrastructure/api/dto';
 
 @QueryHandlerFor(ResolvePriceQuery)
 export class ResolvePriceHandler implements IQueryHandler<
   ResolvePriceQuery,
-  ResolvedPriceDto | null
+  ResolvedPriceResponseDto | null
 > {
   constructor(private readonly priceResolver: PriceResolver) {}
 
-  async execute(query: ResolvePriceQuery): Promise<ResolvedPriceDto | null> {
+  async execute(query: ResolvePriceQuery): Promise<ResolvedPriceResponseDto | null> {
     const resolved = await this.priceResolver.resolvePrice({
       variantId: query.variantId,
       quantity: query.quantity,

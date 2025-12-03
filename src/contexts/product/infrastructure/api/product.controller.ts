@@ -12,6 +12,12 @@ import {
   HttpStatus,
   ParseUUIDPipe,
 } from '@nestjs/common';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
 import { CommandBus } from '../../../../shared/application/command-bus';
 import { QueryBus } from '../../../../shared/application/query-bus';
 import { Public } from '../../../../shared/infrastructure/api/guards/jwt-auth.guard';
@@ -44,9 +50,8 @@ import {
   ListProductsQueryDto,
 } from './dto';
 
-/**
- * Products API controller.
- */
+@ApiTags('Products')
+@ApiBearerAuth()
 @Controller('products')
 export class ProductController {
   constructor(
@@ -54,11 +59,11 @@ export class ProductController {
     private readonly queryBus: QueryBus,
   ) {}
 
-  /**
-   * Create a new product.
-   */
   @Post()
   @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({ summary: 'Create a new product' })
+  @ApiResponse({ status: 201, description: 'Product created successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid input' })
   async createProduct(
     @Body() dto: CreateProductDto,
   ): Promise<CreateProductResult> {
@@ -71,11 +76,11 @@ export class ProductController {
     );
   }
 
-  /**
-   * Get a product by ID.
-   */
   @Get(':id')
   @Public()
+  @ApiOperation({ summary: 'Get a product by ID' })
+  @ApiResponse({ status: 200, description: 'Product found' })
+  @ApiResponse({ status: 404, description: 'Product not found' })
   async getProduct(
     @Param('id', ParseUUIDPipe) id: string,
   ): Promise<GetProductResult> {
@@ -84,11 +89,10 @@ export class ProductController {
     );
   }
 
-  /**
-   * List products with optional filters.
-   */
   @Get()
   @Public()
+  @ApiOperation({ summary: 'List products with optional filters' })
+  @ApiResponse({ status: 200, description: 'Products retrieved' })
   async listProducts(
     @Query() query: ListProductsQueryDto,
   ): Promise<ListProductsResult> {
@@ -103,11 +107,11 @@ export class ProductController {
     );
   }
 
-  /**
-   * Update a product.
-   */
   @Put(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Update a product' })
+  @ApiResponse({ status: 204, description: 'Product updated' })
+  @ApiResponse({ status: 404, description: 'Product not found' })
   async updateProduct(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateProductDto,
@@ -122,31 +126,31 @@ export class ProductController {
     );
   }
 
-  /**
-   * Activate a product.
-   */
   @Patch(':id/activate')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Activate a product' })
+  @ApiResponse({ status: 204, description: 'Product activated' })
+  @ApiResponse({ status: 404, description: 'Product not found' })
   async activateProduct(@Param('id', ParseUUIDPipe) id: string): Promise<void> {
     await this.commandBus.dispatch(new ActivateProductCommand(id));
   }
 
-  /**
-   * Deactivate a product.
-   */
   @Patch(':id/deactivate')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Deactivate a product' })
+  @ApiResponse({ status: 204, description: 'Product deactivated' })
+  @ApiResponse({ status: 404, description: 'Product not found' })
   async deactivateProduct(
     @Param('id', ParseUUIDPipe) id: string,
   ): Promise<void> {
     await this.commandBus.dispatch(new DeactivateProductCommand(id));
   }
 
-  /**
-   * Add a variant to a product.
-   */
   @Post(':id/variants')
   @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({ summary: 'Add a variant to a product' })
+  @ApiResponse({ status: 201, description: 'Variant added' })
+  @ApiResponse({ status: 404, description: 'Product not found' })
   async addVariant(
     @Param('id', ParseUUIDPipe) productId: string,
     @Body() dto: AddVariantDto,
@@ -161,11 +165,11 @@ export class ProductController {
     );
   }
 
-  /**
-   * Update a variant.
-   */
   @Put(':id/variants/:variantId')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Update a variant' })
+  @ApiResponse({ status: 204, description: 'Variant updated' })
+  @ApiResponse({ status: 404, description: 'Product or variant not found' })
   async updateVariant(
     @Param('id', ParseUUIDPipe) productId: string,
     @Param('variantId', ParseUUIDPipe) variantId: string,
@@ -182,11 +186,11 @@ export class ProductController {
     );
   }
 
-  /**
-   * Remove a variant.
-   */
   @Delete(':id/variants/:variantId')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Remove a variant from a product' })
+  @ApiResponse({ status: 204, description: 'Variant removed' })
+  @ApiResponse({ status: 404, description: 'Product or variant not found' })
   async removeVariant(
     @Param('id', ParseUUIDPipe) productId: string,
     @Param('variantId', ParseUUIDPipe) variantId: string,

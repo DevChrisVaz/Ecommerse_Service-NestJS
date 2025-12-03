@@ -1,5 +1,5 @@
 import { BaseQuery } from '../../../../shared/application/query';
-import { ProductDto } from '../dtos/product.dto';
+import { ProductResponseDto } from '../../infrastructure/api/dto';
 
 export interface ListProductsInput {
   categoryId?: string;
@@ -10,7 +10,7 @@ export interface ListProductsInput {
 }
 
 export interface ListProductsResult {
-  items: ProductDto[];
+  items: ProductResponseDto[];
   total: number;
   page: number;
   pageSize: number;

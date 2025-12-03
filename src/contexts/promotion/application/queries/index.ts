@@ -1,19 +1,22 @@
 import { BaseQuery } from '../../../../shared/application';
-import { PromotionDto, ApplicablePromotionDto } from '../dtos';
+import {
+  PromotionResponseDto,
+  ApplicablePromotionResponseDto,
+} from '../../infrastructure/api/dto';
 
-export class GetPromotionQuery extends BaseQuery<PromotionDto | null> {
+export class GetPromotionQuery extends BaseQuery<PromotionResponseDto | null> {
   constructor(public readonly promotionId: string) {
     super();
   }
 }
 
-export class GetPromotionByCodeQuery extends BaseQuery<PromotionDto | null> {
+export class GetPromotionByCodeQuery extends BaseQuery<PromotionResponseDto | null> {
   constructor(public readonly code: string) {
     super();
   }
 }
 
-export class ListActivePromotionsQuery extends BaseQuery<PromotionDto[]> {
+export class ListActivePromotionsQuery extends BaseQuery<PromotionResponseDto[]> {
   constructor() {
     super();
   }
@@ -43,7 +46,7 @@ export class ValidatePromotionCodeQuery extends BaseQuery<{
 }
 
 export class GetApplicablePromotionsQuery extends BaseQuery<
-  ApplicablePromotionDto[]
+  ApplicablePromotionResponseDto[]
 > {
   constructor(
     public readonly cartItems: Array<{

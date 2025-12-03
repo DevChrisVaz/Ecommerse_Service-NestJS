@@ -1,4 +1,4 @@
-export interface ResolvedPriceDto {
+export interface ResolvedPriceResponseDto {
   amount: number;
   currency: string;
   priceListId: string;

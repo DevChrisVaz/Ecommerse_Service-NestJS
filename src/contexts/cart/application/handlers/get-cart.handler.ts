@@ -2,17 +2,17 @@ import { QueryHandlerFor, IQueryHandler } from '../../../../shared/application';
 import { CartRepository } from '../../domain/repositories/cart.repository';
 import { CartId } from '../../domain/value-objects';
 import { GetCartQuery } from '../queries/get-cart.query';
-import { CartDto } from '../dtos/cart.dto';
+import { CartResponseDto } from '../../infrastructure/api/dto';
 import { Cart } from '../../domain/entities/cart';
 
 @QueryHandlerFor(GetCartQuery)
 export class GetCartHandler implements IQueryHandler<
   GetCartQuery,
-  CartDto | null
+  CartResponseDto | null
 > {
   constructor(private readonly cartRepository: CartRepository) {}
 
-  async execute(query: GetCartQuery): Promise<CartDto | null> {
+  async execute(query: GetCartQuery): Promise<CartResponseDto | null> {
     const cartId = CartId.create(query.cartId);
     const cart = await this.cartRepository.findById(cartId);
 
@@ -23,7 +23,7 @@ export class GetCartHandler implements IQueryHandler<
     return this.toDto(cart);
   }
 
-  private toDto(cart: Cart): CartDto {
+  private toDto(cart: Cart): CartResponseDto {
     return {
       id: cart.id.value,
       customerId: cart.customerId,

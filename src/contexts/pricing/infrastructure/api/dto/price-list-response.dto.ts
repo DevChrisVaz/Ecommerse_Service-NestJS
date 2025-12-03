@@ -1,17 +1,17 @@
-export interface PriceTierDto {
+export interface PriceTierResponseDto {
   minQuantity: number;
   maxQuantity?: number;
   price: number;
   currency: string;
 }
 
-export interface PriceEntryDto {
+export interface PriceEntryResponseDto {
   id: string;
   variantId: string;
-  tiers: PriceTierDto[];
+  tiers: PriceTierResponseDto[];
 }
 
-export interface PriceListDto {
+export interface PriceListResponseDto {
   id: string;
   name: string;
   type: string;
@@ -20,7 +20,7 @@ export interface PriceListDto {
   startDate?: Date;
   endDate?: Date;
   customerGroupIds: string[];
-  entries: PriceEntryDto[];
+  entries: PriceEntryResponseDto[];
   createdAt: Date;
   updatedAt: Date;
 }

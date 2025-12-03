@@ -3,11 +3,11 @@ import {
   BillingInterval,
   CancellationDetails,
   PauseDetails,
-} from '../../domain/value-objects';
-import { Subscription } from '../../domain/entities/subscription';
-import { SubscriptionItem } from '../../domain/entities/subscription-item';
+} from '../../../domain/value-objects';
+import { Subscription } from '../../../domain/entities/subscription';
+import { SubscriptionItem } from '../../../domain/entities/subscription-item';
 
-export interface SubscriptionItemDto {
+export interface SubscriptionItemResponseDto {
   id: string;
   productId: string;
   variantId?: string;
@@ -20,7 +20,7 @@ export interface SubscriptionItemDto {
   updatedAt: Date;
 }
 
-export interface SubscriptionDto {
+export interface SubscriptionResponseDto {
   id: string;
   customerId: string;
   planId: string;
@@ -32,7 +32,7 @@ export interface SubscriptionDto {
   priceAmount: number;
   priceCurrency: string;
   totalAmount: number;
-  items: SubscriptionItemDto[];
+  items: SubscriptionItemResponseDto[];
   trial?: {
     days: number;
     startDate: Date;
@@ -55,9 +55,9 @@ export interface SubscriptionDto {
   updatedAt: Date;
 }
 
-export function mapSubscriptionItemToDto(
+export function mapSubscriptionItemToResponseDto(
   item: SubscriptionItem,
-): SubscriptionItemDto {
+): SubscriptionItemResponseDto {
   return {
     id: item.id.value,
     productId: item.productId,
@@ -72,9 +72,9 @@ export function mapSubscriptionItemToDto(
   };
 }
 
-export function mapSubscriptionToDto(
+export function mapSubscriptionToResponseDto(
   subscription: Subscription,
-): SubscriptionDto {
+): SubscriptionResponseDto {
   const now = new Date();
 
   return {
@@ -89,7 +89,7 @@ export function mapSubscriptionToDto(
     priceAmount: subscription.price.amount,
     priceCurrency: subscription.price.currency,
     totalAmount: subscription.totalAmount,
-    items: subscription.items.map(mapSubscriptionItemToDto),
+    items: subscription.items.map(mapSubscriptionItemToResponseDto),
     trial: subscription.trial
       ? {
           days: subscription.trial.days,

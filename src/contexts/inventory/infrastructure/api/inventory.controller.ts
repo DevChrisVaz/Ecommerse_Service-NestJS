@@ -9,6 +9,14 @@ import {
   HttpCode,
   HttpStatus,
 } from '@nestjs/common';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+  ApiParam,
+  ApiQuery,
+} from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '../../../../shared/application';
 import {
   CreateStockItemCommand,
@@ -31,6 +39,8 @@ import {
   ReleaseReservationDto,
 } from './dto';
 
+@ApiTags('Inventory')
+@ApiBearerAuth()
 @Controller('inventory')
 export class InventoryController {
   constructor(
@@ -40,6 +50,16 @@ export class InventoryController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({
+    summary: 'Create stock item',
+    description: 'Create a new stock item for a product variant',
+  })
+  @ApiResponse({ status: 201, description: 'Stock item created successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid input data' })
+  @ApiResponse({
+    status: 409,
+    description: 'Stock item already exists for this variant',
+  })
   async createStockItem(
     @Body() dto: CreateStockItemDto,
   ): Promise<{ id: string }> {
@@ -57,6 +77,13 @@ export class InventoryController {
   }
 
   @Get('variant/:variantId')
+  @ApiOperation({
+    summary: 'Get stock by variant',
+    description: 'Retrieve stock information for a specific product variant',
+  })
+  @ApiParam({ name: 'variantId', description: 'Product variant ID' })
+  @ApiResponse({ status: 200, description: 'Stock item found' })
+  @ApiResponse({ status: 404, description: 'Stock item not found' })
   async getStock(
     @Param('variantId') variantId: string,
   ): Promise<StockItemDto | null> {
@@ -65,6 +92,19 @@ export class InventoryController {
   }
 
   @Get('variant/:variantId/availability')
+  @ApiOperation({
+    summary: 'Check stock availability',
+    description:
+      'Check if requested quantity is available for a product variant',
+  })
+  @ApiParam({ name: 'variantId', description: 'Product variant ID' })
+  @ApiQuery({
+    name: 'quantity',
+    description: 'Quantity to check availability for',
+    required: false,
+    example: '1',
+  })
+  @ApiResponse({ status: 200, description: 'Availability check result' })
   async checkAvailability(
     @Param('variantId') variantId: string,
     @Query('quantity') quantity: string,
@@ -77,6 +117,17 @@ export class InventoryController {
   }
 
   @Get('low-stock')
+  @ApiOperation({
+    summary: 'Get low stock items',
+    description: 'Retrieve all stock items below the threshold',
+  })
+  @ApiQuery({
+    name: 'threshold',
+    description: 'Custom low stock threshold to check',
+    required: false,
+    example: '10',
+  })
+  @ApiResponse({ status: 200, description: 'List of low stock items' })
   async getLowStockItems(
     @Query('threshold') threshold?: string,
   ): Promise<StockItemDto[]> {
@@ -88,6 +139,14 @@ export class InventoryController {
 
   @Post(':id/add')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({
+    summary: 'Add stock',
+    description: 'Add quantity to an existing stock item',
+  })
+  @ApiParam({ name: 'id', description: 'Stock item ID' })
+  @ApiResponse({ status: 204, description: 'Stock added successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid input data' })
+  @ApiResponse({ status: 404, description: 'Stock item not found' })
   async addStock(
     @Param('id') stockItemId: string,
     @Body() dto: AddStockDto,
@@ -98,6 +157,16 @@ export class InventoryController {
 
   @Post('reserve')
   @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({
+    summary: 'Reserve stock',
+    description: 'Create a stock reservation for a product variant',
+  })
+  @ApiResponse({ status: 201, description: 'Stock reserved successfully' })
+  @ApiResponse({
+    status: 400,
+    description: 'Invalid input data or insufficient stock',
+  })
+  @ApiResponse({ status: 404, description: 'Stock item not found' })
   async reserveStock(
     @Body() dto: ReserveStockDto,
   ): Promise<{ reservationId: string }> {
@@ -118,6 +187,20 @@ export class InventoryController {
 
   @Post(':id/reservations/:reservationId/confirm')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({
+    summary: 'Confirm reservation',
+    description: 'Confirm a stock reservation and commit the stock',
+  })
+  @ApiParam({ name: 'id', description: 'Stock item ID' })
+  @ApiParam({ name: 'reservationId', description: 'Reservation ID to confirm' })
+  @ApiResponse({
+    status: 204,
+    description: 'Reservation confirmed successfully',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Stock item or reservation not found',
+  })
   async confirmReservation(
     @Param('id') stockItemId: string,
     @Param('reservationId') reservationId: string,
@@ -133,6 +216,20 @@ export class InventoryController {
 
   @Delete(':id/reservations/:reservationId')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({
+    summary: 'Release reservation',
+    description: 'Release a stock reservation and return stock to available',
+  })
+  @ApiParam({ name: 'id', description: 'Stock item ID' })
+  @ApiParam({ name: 'reservationId', description: 'Reservation ID to release' })
+  @ApiResponse({
+    status: 204,
+    description: 'Reservation released successfully',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Stock item or reservation not found',
+  })
   async releaseReservation(
     @Param('id') stockItemId: string,
     @Param('reservationId') reservationId: string,

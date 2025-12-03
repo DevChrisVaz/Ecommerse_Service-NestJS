@@ -1,4 +1,4 @@
-export interface OrderItemDto {
+export interface OrderItemResponseDto {
   id: string;
   variantId: string;
   productId: string;
@@ -11,7 +11,7 @@ export interface OrderItemDto {
   currency: string;
 }
 
-export interface ShippingAddressDto {
+export interface ShippingAddressResponseDto {
   recipientName: string;
   street: string;
   city: string;
@@ -21,7 +21,7 @@ export interface ShippingAddressDto {
   phone?: string;
 }
 
-export interface OrderTotalsDto {
+export interface OrderTotalsResponseDto {
   subtotal: number;
   discount: number;
   shipping: number;
@@ -30,7 +30,7 @@ export interface OrderTotalsDto {
   currency: string;
 }
 
-export interface PaymentInfoDto {
+export interface OrderPaymentResponseDto {
   paymentId: string;
   amount: number;
   currency: string;
@@ -38,14 +38,14 @@ export interface PaymentInfoDto {
   paidAt: Date;
 }
 
-export interface ShippingInfoDto {
+export interface OrderShippingResponseDto {
   trackingNumber: string;
   carrier: string;
   shippedAt: Date;
   estimatedDeliveryDate?: Date;
 }
 
-export interface OrderNoteDto {
+export interface OrderNoteResponseDto {
   id: string;
   content: string;
   isInternal: boolean;
@@ -53,19 +53,19 @@ export interface OrderNoteDto {
   addedAt: Date;
 }
 
-export interface OrderDto {
+export interface OrderResponseDto {
   id: string;
   customerId: string;
   cartId: string;
   status: string;
-  items: OrderItemDto[];
-  shippingAddress: ShippingAddressDto;
-  totals: OrderTotalsDto;
+  items: OrderItemResponseDto[];
+  shippingAddress: ShippingAddressResponseDto;
+  totals: OrderTotalsResponseDto;
   promotionIds: string[];
-  payment?: PaymentInfoDto;
-  shipping?: ShippingInfoDto;
+  payment?: OrderPaymentResponseDto;
+  shipping?: OrderShippingResponseDto;
   deliveredAt?: Date;
-  notes: OrderNoteDto[];
+  notes: OrderNoteResponseDto[];
   version: number;
   createdAt: Date;
   updatedAt: Date;

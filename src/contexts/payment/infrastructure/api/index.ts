@@ -31,10 +31,10 @@ import {
   GetPaymentMethodQuery,
 } from '../../application/queries';
 import {
-  PaymentDto,
-  PaymentMethodDto,
-  PaymentIntentDto,
-} from '../../application/dtos';
+  PaymentResponseDto,
+  PaymentMethodResponseDto,
+  PaymentIntentResponseDto,
+} from './dto';
 
 // Request DTOs
 class CreatePaymentDto {
@@ -103,7 +103,7 @@ export class PaymentController {
   @HttpCode(HttpStatus.CREATED)
   async createPaymentIntent(
     @Body() dto: CreatePaymentIntentDto,
-  ): Promise<PaymentIntentDto> {
+  ): Promise<PaymentIntentResponseDto> {
     const command = new CreatePaymentIntentCommand(
       dto.orderId,
       dto.customerId,
@@ -115,12 +115,12 @@ export class PaymentController {
 
     return this.commandBus.execute<
       CreatePaymentIntentCommand,
-      PaymentIntentDto
+      PaymentIntentResponseDto
     >(command);
   }
 
   @Get(':id')
-  async getPayment(@Param('id') id: string): Promise<PaymentDto | null> {
+  async getPayment(@Param('id') id: string): Promise<PaymentResponseDto | null> {
     const query = new GetPaymentQuery(id);
     return this.queryBus.execute(query);
   }
@@ -128,7 +128,7 @@ export class PaymentController {
   @Get('order/:orderId')
   async getPaymentsByOrder(
     @Param('orderId') orderId: string,
-  ): Promise<PaymentDto[]> {
+  ): Promise<PaymentResponseDto[]> {
     const query = new GetPaymentsByOrderQuery(orderId);
     return this.queryBus.execute(query);
   }
@@ -136,7 +136,7 @@ export class PaymentController {
   @Get('customer/:customerId')
   async getPaymentsByCustomer(
     @Param('customerId') customerId: string,
-  ): Promise<PaymentDto[]> {
+  ): Promise<PaymentResponseDto[]> {
     const query = new GetPaymentsByCustomerQuery(customerId);
     return this.queryBus.execute(query);
   }
@@ -217,7 +217,7 @@ export class PaymentMethodController {
   @Get(':id')
   async getPaymentMethod(
     @Param('id') id: string,
-  ): Promise<PaymentMethodDto | null> {
+  ): Promise<PaymentMethodResponseDto | null> {
     const query = new GetPaymentMethodQuery(id);
     return this.queryBus.execute(query);
   }
@@ -225,7 +225,7 @@ export class PaymentMethodController {
   @Get('customer/:customerId')
   async getPaymentMethods(
     @Param('customerId') customerId: string,
-  ): Promise<PaymentMethodDto[]> {
+  ): Promise<PaymentMethodResponseDto[]> {
     const query = new GetPaymentMethodsQuery(customerId);
     return this.queryBus.execute(query);
   }

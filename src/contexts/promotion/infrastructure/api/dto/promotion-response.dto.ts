@@ -2,14 +2,14 @@ import {
   DiscountType,
   RuleType,
   PromotionStatus,
-} from '../../domain/value-objects';
+} from '../../../domain/value-objects';
 
-export interface PromotionRuleDto {
+export interface PromotionRuleResponseDto {
   type: RuleType;
   value: unknown;
 }
 
-export interface PromotionDto {
+export interface PromotionResponseDto {
   id: string;
   code: string;
   name: string;
@@ -26,12 +26,12 @@ export interface PromotionDto {
   totalUsageCount: number;
   stackable: boolean;
   priority: number;
-  rules: PromotionRuleDto[];
+  rules: PromotionRuleResponseDto[];
   createdAt: string;
   updatedAt: string;
 }
 
-export interface ApplicablePromotionDto {
+export interface ApplicablePromotionResponseDto {
   promotionId: string;
   code: string;
   name: string;
@@ -41,13 +41,13 @@ export interface ApplicablePromotionDto {
   priority: number;
 }
 
-export interface PromotionValidationResultDto {
+export interface PromotionValidationResultResponseDto {
   valid: boolean;
   discountAmount?: number;
   error?: string;
 }
 
-export function toPromotionDto(promotion: {
+export function mapPromotionToResponseDto(promotion: {
   id: { value: string };
   code: { value: string };
   name: string;
@@ -71,7 +71,7 @@ export function toPromotionDto(promotion: {
   rules: Array<{ type: RuleType; value: unknown }>;
   createdAt: Date;
   updatedAt: Date;
-}): PromotionDto {
+}): PromotionResponseDto {
   return {
     id: promotion.id.value,
     code: promotion.code.value,

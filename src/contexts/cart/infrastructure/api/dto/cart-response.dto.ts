@@ -1,4 +1,4 @@
-export interface CartItemDto {
+export interface CartItemResponseDto {
   id: string;
   variantId: string;
   productId: string;
@@ -12,7 +12,7 @@ export interface CartItemDto {
   addedAt: Date;
 }
 
-export interface CartTotalsDto {
+export interface CartTotalsResponseDto {
   subtotal: number;
   discount: number;
   tax: number;
@@ -20,18 +20,18 @@ export interface CartTotalsDto {
   currency: string;
 }
 
-export interface CartDto {
+export interface CartResponseDto {
   id: string;
   customerId: string | null;
   sessionId: string;
   status: string;
   currency: string;
-  items: CartItemDto[];
+  items: CartItemResponseDto[];
   itemCount: number;
   totalQuantity: number;
   appliedPromotionIds: string[];
-  totals: CartTotalsDto;
-  expiresAt: Date;
+  totals: CartTotalsResponseDto;
+  expiresAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }

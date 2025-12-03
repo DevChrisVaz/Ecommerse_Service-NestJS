@@ -1,7 +1,7 @@
 import { BaseQuery } from '../../../../shared/application';
-import { CartDto } from '../dtos/cart.dto';
+import { CartResponseDto } from '../../infrastructure/api/dto';
 
-export class GetCartBySessionQuery extends BaseQuery<CartDto | null> {
+export class GetCartBySessionQuery extends BaseQuery<CartResponseDto | null> {
   constructor(public readonly sessionId: string) {
     super();
   }

@@ -34,7 +34,11 @@ import {
   ValidatePromotionCodeQuery,
   GetApplicablePromotionsQuery,
 } from '../queries';
-import { PromotionDto, ApplicablePromotionDto, toPromotionDto } from '../dtos';
+import {
+  PromotionResponseDto,
+  ApplicablePromotionResponseDto,
+  mapPromotionToResponseDto,
+} from '../../infrastructure/api/dto';
 
 // Command Handlers
 
@@ -377,18 +381,18 @@ export class DeletePromotionHandler implements CommandHandler<
 @QueryHandlerFor(GetPromotionQuery)
 export class GetPromotionHandler implements QueryHandler<
   GetPromotionQuery,
-  PromotionDto | null
+  PromotionResponseDto | null
 > {
   constructor(private readonly repository: PromotionRepository) {}
 
-  async execute(query: GetPromotionQuery): Promise<PromotionDto | null> {
+  async execute(query: GetPromotionQuery): Promise<PromotionResponseDto | null> {
     const promotion = await this.repository.findById(
       PromotionId.create(query.promotionId),
     );
     if (!promotion) {
       return null;
     }
-    return toPromotionDto(promotion);
+    return mapPromotionToResponseDto(promotion);
   }
 }
 
@@ -396,18 +400,18 @@ export class GetPromotionHandler implements QueryHandler<
 @QueryHandlerFor(GetPromotionByCodeQuery)
 export class GetPromotionByCodeHandler implements QueryHandler<
   GetPromotionByCodeQuery,
-  PromotionDto | null
+  PromotionResponseDto | null
 > {
   constructor(private readonly repository: PromotionRepository) {}
 
-  async execute(query: GetPromotionByCodeQuery): Promise<PromotionDto | null> {
+  async execute(query: GetPromotionByCodeQuery): Promise<PromotionResponseDto | null> {
     const promotion = await this.repository.findByCode(
       PromotionCode.create(query.code),
     );
     if (!promotion) {
       return null;
     }
-    return toPromotionDto(promotion);
+    return mapPromotionToResponseDto(promotion);
   }
 }
 
@@ -415,13 +419,13 @@ export class GetPromotionByCodeHandler implements QueryHandler<
 @QueryHandlerFor(ListActivePromotionsQuery)
 export class ListActivePromotionsHandler implements QueryHandler<
   ListActivePromotionsQuery,
-  PromotionDto[]
+  PromotionResponseDto[]
 > {
   constructor(private readonly repository: PromotionRepository) {}
 
-  async execute(): Promise<PromotionDto[]> {
+  async execute(): Promise<PromotionResponseDto[]> {
     const promotions = await this.repository.findActive();
-    return promotions.map(toPromotionDto);
+    return promotions.map(mapPromotionToResponseDto);
   }
 }
 
@@ -458,7 +462,7 @@ export class ValidatePromotionCodeHandler implements QueryHandler<
 @QueryHandlerFor(GetApplicablePromotionsQuery)
 export class GetApplicablePromotionsHandler implements QueryHandler<
   GetApplicablePromotionsQuery,
-  ApplicablePromotionDto[]
+  ApplicablePromotionResponseDto[]
 > {
   constructor(
     private readonly repository: PromotionRepository,
@@ -467,7 +471,7 @@ export class GetApplicablePromotionsHandler implements QueryHandler<
 
   async execute(
     query: GetApplicablePromotionsQuery,
-  ): Promise<ApplicablePromotionDto[]> {
+  ): Promise<ApplicablePromotionResponseDto[]> {
     const activePromotions = await this.repository.findActive();
     return this.evaluationService.findApplicablePromotions(
       activePromotions,

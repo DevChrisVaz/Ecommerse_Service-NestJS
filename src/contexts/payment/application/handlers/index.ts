@@ -34,12 +34,12 @@ import {
   GetPaymentMethodQuery,
 } from '../queries';
 import {
-  PaymentDto,
-  PaymentMethodDto,
-  PaymentIntentDto,
-  mapPaymentToDto,
-  mapPaymentMethodToDto,
-} from '../dtos';
+  PaymentResponseDto,
+  PaymentMethodResponseDto,
+  PaymentIntentResponseDto,
+  mapPaymentToResponseDto,
+  mapPaymentMethodToResponseDto,
+} from '../../infrastructure/api/dto';
 
 // Command Handlers
 
@@ -81,13 +81,13 @@ export class CreatePaymentHandler implements CommandHandler<
 @CommandHandlerFor(CreatePaymentIntentCommand)
 export class CreatePaymentIntentHandler implements CommandHandler<
   CreatePaymentIntentCommand,
-  PaymentIntentDto
+  PaymentIntentResponseDto
 > {
   constructor(private readonly paymentGateway: PaymentGateway) {}
 
   async execute(
     command: CreatePaymentIntentCommand,
-  ): Promise<PaymentIntentDto> {
+  ): Promise<PaymentIntentResponseDto> {
     const response = await this.paymentGateway.createPaymentIntent({
       amount: command.amount,
       currency: command.currency,
@@ -469,16 +469,16 @@ export class SetDefaultPaymentMethodHandler implements CommandHandler<
 @QueryHandlerFor(GetPaymentQuery)
 export class GetPaymentQueryHandler implements QueryHandler<
   GetPaymentQuery,
-  PaymentDto | null
+  PaymentResponseDto | null
 > {
   constructor(private readonly paymentRepository: PaymentRepository) {}
 
-  async execute(query: GetPaymentQuery): Promise<PaymentDto | null> {
+  async execute(query: GetPaymentQuery): Promise<PaymentResponseDto | null> {
     const payment = await this.paymentRepository.findById(query.paymentId);
     if (!payment) {
       return null;
     }
-    return mapPaymentToDto(payment);
+    return mapPaymentToResponseDto(payment);
   }
 }
 
@@ -486,13 +486,13 @@ export class GetPaymentQueryHandler implements QueryHandler<
 @QueryHandlerFor(GetPaymentsByOrderQuery)
 export class GetPaymentsByOrderQueryHandler implements QueryHandler<
   GetPaymentsByOrderQuery,
-  PaymentDto[]
+  PaymentResponseDto[]
 > {
   constructor(private readonly paymentRepository: PaymentRepository) {}
 
-  async execute(query: GetPaymentsByOrderQuery): Promise<PaymentDto[]> {
+  async execute(query: GetPaymentsByOrderQuery): Promise<PaymentResponseDto[]> {
     const payments = await this.paymentRepository.findByOrderId(query.orderId);
-    return payments.map(mapPaymentToDto);
+    return payments.map(mapPaymentToResponseDto);
   }
 }
 
@@ -500,18 +500,18 @@ export class GetPaymentsByOrderQueryHandler implements QueryHandler<
 @QueryHandlerFor(GetPaymentsByCustomerQuery)
 export class GetPaymentsByCustomerQueryHandler implements QueryHandler<
   GetPaymentsByCustomerQuery,
-  PaymentDto[]
+  PaymentResponseDto[]
 > {
   constructor(private readonly paymentRepository: PaymentRepository) {}
 
-  async execute(query: GetPaymentsByCustomerQuery): Promise<PaymentDto[]> {
+  async execute(query: GetPaymentsByCustomerQuery): Promise<PaymentResponseDto[]> {
     const payments = await this.paymentRepository.findByCustomerId(
       query.customerId,
     );
     // Apply pagination if needed
     const start = query.offset || 0;
     const end = query.limit ? start + query.limit : undefined;
-    return payments.slice(start, end).map(mapPaymentToDto);
+    return payments.slice(start, end).map(mapPaymentToResponseDto);
   }
 }
 
@@ -519,18 +519,18 @@ export class GetPaymentsByCustomerQueryHandler implements QueryHandler<
 @QueryHandlerFor(GetPaymentMethodsQuery)
 export class GetPaymentMethodsQueryHandler implements QueryHandler<
   GetPaymentMethodsQuery,
-  PaymentMethodDto[]
+  PaymentMethodResponseDto[]
 > {
   constructor(
     private readonly paymentMethodRepository: PaymentMethodRepository,
   ) {}
 
-  async execute(query: GetPaymentMethodsQuery): Promise<PaymentMethodDto[]> {
+  async execute(query: GetPaymentMethodsQuery): Promise<PaymentMethodResponseDto[]> {
     const methods = await this.paymentMethodRepository.findActiveByCustomerId(
       query.customerId,
     );
     return methods.map((m) =>
-      mapPaymentMethodToDto({
+      mapPaymentMethodToResponseDto({
         id: m.id,
         customerId: m.customerId,
         type: m.type,
@@ -556,7 +556,7 @@ export class GetPaymentMethodsQueryHandler implements QueryHandler<
 @QueryHandlerFor(GetPaymentMethodQuery)
 export class GetPaymentMethodQueryHandler implements QueryHandler<
   GetPaymentMethodQuery,
-  PaymentMethodDto | null
+  PaymentMethodResponseDto | null
 > {
   constructor(
     private readonly paymentMethodRepository: PaymentMethodRepository,
@@ -564,14 +564,14 @@ export class GetPaymentMethodQueryHandler implements QueryHandler<
 
   async execute(
     query: GetPaymentMethodQuery,
-  ): Promise<PaymentMethodDto | null> {
+  ): Promise<PaymentMethodResponseDto | null> {
     const method = await this.paymentMethodRepository.findById(
       query.paymentMethodId,
     );
     if (!method) {
       return null;
     }
-    return mapPaymentMethodToDto({
+    return mapPaymentMethodToResponseDto({
       id: method.id,
       customerId: method.customerId,
       type: method.type,

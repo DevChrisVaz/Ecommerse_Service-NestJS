@@ -5,7 +5,7 @@ import {
   ListProductsResult,
 } from '../queries/list-products.query';
 import { ProductRepository } from '../../domain/repositories/product.repository';
-import { ProductDto, VariantDto } from '../dtos/product.dto';
+import { ProductResponseDto, VariantResponseDto } from '../../infrastructure/api/dto';
 import { Product } from '../../domain/entities/product';
 
 @Injectable()
@@ -64,7 +64,7 @@ export class ListProductsHandler {
     };
   }
 
-  private toDto(product: Product): ProductDto {
+  private toDto(product: Product): ProductResponseDto {
     return {
       id: product.id.value,
       name: product.name,
@@ -85,7 +85,7 @@ export class ListProductsHandler {
     isActive: boolean;
     createdAt: Date;
     updatedAt: Date;
-  }): VariantDto {
+  }): VariantResponseDto {
     return {
       id: variant.id.value,
       sku: variant.sku.value,

@@ -29,7 +29,7 @@ import {
   GetSubscriptionRenewalInfoQuery,
   GetTrialEndingSubscriptionsQuery,
 } from '../../application/queries';
-import { SubscriptionDto } from '../../application/dtos';
+import { SubscriptionResponseDto } from './dto';
 import {
   SubscriptionStatus,
   BillingInterval,
@@ -111,7 +111,7 @@ export class SubscriptionController {
     @Query('customerId') customerId?: string,
     @Query('status') status?: SubscriptionStatus,
     @Query('activeOnly') activeOnly?: string,
-  ): Promise<SubscriptionDto[]> {
+  ): Promise<SubscriptionResponseDto[]> {
     if (customerId) {
       const query = new GetSubscriptionsByCustomerQuery(
         customerId,
@@ -132,7 +132,7 @@ export class SubscriptionController {
   @Get('trial-ending')
   async getTrialEndingSubscriptions(
     @Query('withinDays') withinDays?: string,
-  ): Promise<SubscriptionDto[]> {
+  ): Promise<SubscriptionResponseDto[]> {
     const days = withinDays ? parseInt(withinDays, 10) : 3;
     const query = new GetTrialEndingSubscriptionsQuery(days);
     return this.queryBus.execute(query);
@@ -141,7 +141,7 @@ export class SubscriptionController {
   @Get(':id')
   async getSubscription(
     @Param('id') id: string,
-  ): Promise<SubscriptionDto | null> {
+  ): Promise<SubscriptionResponseDto | null> {
     const query = new GetSubscriptionQuery(id);
     return this.queryBus.execute(query);
   }

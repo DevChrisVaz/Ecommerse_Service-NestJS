@@ -31,7 +31,10 @@ import {
   GetSubscriptionRenewalInfoQuery,
   GetTrialEndingSubscriptionsQuery,
 } from '../queries';
-import { SubscriptionDto, mapSubscriptionToDto } from '../dtos';
+import {
+  SubscriptionResponseDto,
+  mapSubscriptionToResponseDto,
+} from '../../infrastructure/api/dto';
 
 // Command Handlers
 
@@ -390,16 +393,16 @@ export class RecordPaymentFailureHandler implements CommandHandler<
 @QueryHandlerFor(GetSubscriptionQuery)
 export class GetSubscriptionQueryHandler implements QueryHandler<
   GetSubscriptionQuery,
-  SubscriptionDto | null
+  SubscriptionResponseDto | null
 > {
   constructor(private readonly repository: SubscriptionRepository) {}
 
-  async execute(query: GetSubscriptionQuery): Promise<SubscriptionDto | null> {
+  async execute(query: GetSubscriptionQuery): Promise<SubscriptionResponseDto | null> {
     const subscription = await this.repository.findById(query.subscriptionId);
     if (!subscription) {
       return null;
     }
-    return mapSubscriptionToDto(subscription);
+    return mapSubscriptionToResponseDto(subscription);
   }
 }
 
@@ -407,18 +410,18 @@ export class GetSubscriptionQueryHandler implements QueryHandler<
 @QueryHandlerFor(GetSubscriptionsByCustomerQuery)
 export class GetSubscriptionsByCustomerQueryHandler implements QueryHandler<
   GetSubscriptionsByCustomerQuery,
-  SubscriptionDto[]
+  SubscriptionResponseDto[]
 > {
   constructor(private readonly repository: SubscriptionRepository) {}
 
   async execute(
     query: GetSubscriptionsByCustomerQuery,
-  ): Promise<SubscriptionDto[]> {
+  ): Promise<SubscriptionResponseDto[]> {
     const subscriptions = query.activeOnly
       ? await this.repository.findActiveByCustomerId(query.customerId)
       : await this.repository.findByCustomerId(query.customerId);
 
-    return subscriptions.map(mapSubscriptionToDto);
+    return subscriptions.map(mapSubscriptionToResponseDto);
   }
 }
 
@@ -426,15 +429,15 @@ export class GetSubscriptionsByCustomerQueryHandler implements QueryHandler<
 @QueryHandlerFor(ListSubscriptionsByStatusQuery)
 export class ListSubscriptionsByStatusQueryHandler implements QueryHandler<
   ListSubscriptionsByStatusQuery,
-  SubscriptionDto[]
+  SubscriptionResponseDto[]
 > {
   constructor(private readonly repository: SubscriptionRepository) {}
 
   async execute(
     query: ListSubscriptionsByStatusQuery,
-  ): Promise<SubscriptionDto[]> {
+  ): Promise<SubscriptionResponseDto[]> {
     const subscriptions = await this.repository.findByStatus(query.status);
-    return subscriptions.map(mapSubscriptionToDto);
+    return subscriptions.map(mapSubscriptionToResponseDto);
   }
 }
 
@@ -471,17 +474,17 @@ export class GetSubscriptionRenewalInfoQueryHandler implements QueryHandler<
 @QueryHandlerFor(GetTrialEndingSubscriptionsQuery)
 export class GetTrialEndingSubscriptionsQueryHandler implements QueryHandler<
   GetTrialEndingSubscriptionsQuery,
-  SubscriptionDto[]
+  SubscriptionResponseDto[]
 > {
   constructor(private readonly repository: SubscriptionRepository) {}
 
   async execute(
     query: GetTrialEndingSubscriptionsQuery,
-  ): Promise<SubscriptionDto[]> {
+  ): Promise<SubscriptionResponseDto[]> {
     const subscriptions = await this.repository.findTrialEndingSoon(
       query.withinDays,
     );
-    return subscriptions.map(mapSubscriptionToDto);
+    return subscriptions.map(mapSubscriptionToResponseDto);
   }
 }
 

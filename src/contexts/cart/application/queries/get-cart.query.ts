@@ -1,7 +1,7 @@
 import { BaseQuery } from '../../../../shared/application';
-import { CartDto } from '../dtos/cart.dto';
+import { CartResponseDto } from '../../infrastructure/api/dto';
 
-export class GetCartQuery extends BaseQuery<CartDto | null> {
+export class GetCartQuery extends BaseQuery<CartResponseDto | null> {
   constructor(public readonly cartId: string) {
     super();
   }

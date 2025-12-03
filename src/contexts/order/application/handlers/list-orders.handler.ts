@@ -2,17 +2,17 @@ import { QueryHandlerFor, IQueryHandler } from '../../../../shared/application';
 import { OrderRepository } from '../../domain/repositories/order.repository';
 import { OrderStatus } from '../../domain/value-objects';
 import { ListOrdersQuery } from '../queries/list-orders.query';
-import { OrderDto } from '../dtos/order.dto';
+import { OrderResponseDto } from '../../infrastructure/api/dto';
 import { Order } from '../../domain/entities/order';
 
 @QueryHandlerFor(ListOrdersQuery)
 export class ListOrdersHandler implements IQueryHandler<
   ListOrdersQuery,
-  OrderDto[]
+  OrderResponseDto[]
 > {
   constructor(private readonly orderRepository: OrderRepository) {}
 
-  async execute(query: ListOrdersQuery): Promise<OrderDto[]> {
+  async execute(query: ListOrdersQuery): Promise<OrderResponseDto[]> {
     let orders: Order[];
 
     if (query.customerId && query.status) {
@@ -33,7 +33,7 @@ export class ListOrdersHandler implements IQueryHandler<
     return orders.map((order) => this.toDto(order));
   }
 
-  private toDto(order: Order): OrderDto {
+  private toDto(order: Order): OrderResponseDto {
     return {
       id: order.id.value,
       customerId: order.customerId,

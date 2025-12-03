@@ -1,7 +1,7 @@
 import { BaseQuery } from '../../../../shared/application/query';
-import { ProductDto } from '../dtos/product.dto';
+import { ProductResponseDto } from '../../infrastructure/api/dto';
 
-export type GetProductBySkuResult = ProductDto | null;
+export type GetProductBySkuResult = ProductResponseDto | null;
 
 export class GetProductBySkuQuery extends BaseQuery<GetProductBySkuResult> {
   constructor(public readonly sku: string) {

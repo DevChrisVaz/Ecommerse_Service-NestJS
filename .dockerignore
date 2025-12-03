@@ -1,0 +1,58 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build output
+dist
+build
+
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs
+
+# Environment files (use docker-compose environment instead)
+.env
+.env.*
+!.env.example
+
+# Test files
+coverage
+.nyc_output
+*.spec.ts
+*.test.ts
+__tests__
+test
+
+# Documentation
+*.md
+!README.md
+docs
+
+# Docker files (no need to copy into build context)
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# OpenSpec
+openspec
+
+# Misc
+.husky
+.eslintcache
+.prettierignore
+.editorconfig
+commitlint.config.js

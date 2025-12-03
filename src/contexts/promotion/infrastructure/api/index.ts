@@ -26,7 +26,10 @@ import {
   ValidatePromotionCodeQuery,
   GetApplicablePromotionsQuery,
 } from '../../application/queries';
-import { PromotionDto, ApplicablePromotionDto } from '../../application/dtos';
+import {
+  PromotionResponseDto,
+  ApplicablePromotionResponseDto,
+} from './dto';
 import { DiscountType, RuleType } from '../../domain/value-objects';
 
 // Request DTOs
@@ -123,13 +126,13 @@ export class PromotionController {
   }
 
   @Get()
-  async listActivePromotions(): Promise<PromotionDto[]> {
+  async listActivePromotions(): Promise<PromotionResponseDto[]> {
     const query = new ListActivePromotionsQuery();
     return this.queryBus.execute(query);
   }
 
   @Get(':id')
-  async getPromotion(@Param('id') id: string): Promise<PromotionDto | null> {
+  async getPromotion(@Param('id') id: string): Promise<PromotionResponseDto | null> {
     const query = new GetPromotionQuery(id);
     return this.queryBus.execute(query);
   }
@@ -137,7 +140,7 @@ export class PromotionController {
   @Get('code/:code')
   async getPromotionByCode(
     @Param('code') code: string,
-  ): Promise<PromotionDto | null> {
+  ): Promise<PromotionResponseDto | null> {
     const query = new GetPromotionByCodeQuery(code);
     return this.queryBus.execute(query);
   }
@@ -211,7 +214,7 @@ export class PromotionController {
   @Post('applicable')
   async getApplicablePromotions(
     @Body() dto: GetApplicableDto,
-  ): Promise<ApplicablePromotionDto[]> {
+  ): Promise<ApplicablePromotionResponseDto[]> {
     const query = new GetApplicablePromotionsQuery(
       dto.cartItems,
       dto.customerId,

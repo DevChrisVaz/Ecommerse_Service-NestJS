@@ -1,16 +1,16 @@
 import { QueryHandlerFor, IQueryHandler } from '../../../../shared/application';
 import { PriceListRepository } from '../../domain/repositories/price-list.repository';
 import { ListPriceListsQuery } from '../queries/list-price-lists.query';
-import { PriceListDto } from '../dtos/price-list.dto';
+import { PriceListResponseDto } from '../../infrastructure/api/dto';
 
 @QueryHandlerFor(ListPriceListsQuery)
 export class ListPriceListsHandler implements IQueryHandler<
   ListPriceListsQuery,
-  PriceListDto[]
+  PriceListResponseDto[]
 > {
   constructor(private readonly priceListRepository: PriceListRepository) {}
 
-  async execute(query: ListPriceListsQuery): Promise<PriceListDto[]> {
+  async execute(query: ListPriceListsQuery): Promise<PriceListResponseDto[]> {
     const priceLists = await this.priceListRepository.findAll();
 
     return priceLists

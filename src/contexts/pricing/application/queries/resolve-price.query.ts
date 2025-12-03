@@ -1,7 +1,7 @@
 import { BaseQuery } from '../../../../shared/application';
-import { ResolvedPriceDto } from '../dtos/resolved-price.dto';
+import { ResolvedPriceResponseDto } from '../../infrastructure/api/dto';
 
-export class ResolvePriceQuery extends BaseQuery<ResolvedPriceDto | null> {
+export class ResolvePriceQuery extends BaseQuery<ResolvedPriceResponseDto | null> {
   constructor(
     public readonly variantId: string,
     public readonly quantity: number,

@@ -2,17 +2,17 @@ import { QueryHandlerFor, IQueryHandler } from '../../../../shared/application';
 import { OrderRepository } from '../../domain/repositories/order.repository';
 import { OrderId } from '../../domain/value-objects';
 import { GetOrderQuery } from '../queries/get-order.query';
-import { OrderDto } from '../dtos/order.dto';
+import { OrderResponseDto } from '../../infrastructure/api/dto';
 import { Order } from '../../domain/entities/order';
 
 @QueryHandlerFor(GetOrderQuery)
 export class GetOrderHandler implements IQueryHandler<
   GetOrderQuery,
-  OrderDto | null
+  OrderResponseDto | null
 > {
   constructor(private readonly orderRepository: OrderRepository) {}
 
-  async execute(query: GetOrderQuery): Promise<OrderDto | null> {
+  async execute(query: GetOrderQuery): Promise<OrderResponseDto | null> {
     const orderId = OrderId.create(query.orderId);
     const order = await this.orderRepository.findById(orderId);
 
@@ -23,7 +23,7 @@ export class GetOrderHandler implements IQueryHandler<
     return this.toDto(order);
   }
 
-  private toDto(order: Order): OrderDto {
+  private toDto(order: Order): OrderResponseDto {
     return {
       id: order.id.value,
       customerId: order.customerId,

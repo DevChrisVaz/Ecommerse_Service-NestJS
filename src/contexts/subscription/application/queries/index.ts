@@ -1,15 +1,15 @@
 import { BaseQuery } from '../../../../shared/application';
-import { SubscriptionDto } from '../dtos';
+import { SubscriptionResponseDto } from '../../infrastructure/api/dto';
 import { SubscriptionStatus } from '../../domain/value-objects';
 
-export class GetSubscriptionQuery extends BaseQuery<SubscriptionDto | null> {
+export class GetSubscriptionQuery extends BaseQuery<SubscriptionResponseDto | null> {
   constructor(public readonly subscriptionId: string) {
     super();
   }
 }
 
 export class GetSubscriptionsByCustomerQuery extends BaseQuery<
-  SubscriptionDto[]
+  SubscriptionResponseDto[]
 > {
   constructor(
     public readonly customerId: string,
@@ -20,7 +20,7 @@ export class GetSubscriptionsByCustomerQuery extends BaseQuery<
 }
 
 export class ListSubscriptionsByStatusQuery extends BaseQuery<
-  SubscriptionDto[]
+  SubscriptionResponseDto[]
 > {
   constructor(public readonly status: SubscriptionStatus) {
     super();
@@ -38,7 +38,7 @@ export class GetSubscriptionRenewalInfoQuery extends BaseQuery<{
 }
 
 export class GetTrialEndingSubscriptionsQuery extends BaseQuery<
-  SubscriptionDto[]
+  SubscriptionResponseDto[]
 > {
   constructor(public readonly withinDays: number = 3) {
     super();
