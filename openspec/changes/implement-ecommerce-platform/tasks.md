@@ -64,7 +64,7 @@
 - [x] 2.2.7 Create commands: ReserveStock, ReleaseStock, AdjustStock
 - [x] 2.2.8 Create queries: GetInventory, CheckAvailability
 - [x] 2.2.9 Create handlers with distributed locking (Redis)
-- [ ] 2.2.10 Create scheduled job to release expired reservations
+- [x] 2.2.10 Create scheduled job to release expired reservations
 - [x] 2.2.11 Write tests for concurrent stock operations
 
 ### 2.3 Pricing Context
@@ -76,7 +76,7 @@
 - [x] 2.3.6 Create PriceListRepository port and adapter
 - [x] 2.3.7 Create commands: CreatePriceList, AddPriceEntry, UpdatePrice
 - [x] 2.3.8 Create queries: GetPriceForVariant, GetPriceList
-- [ ] 2.3.9 Create price caching strategy (Redis)
+- [x] 2.3.9 Create price caching strategy (Redis)
 - [ ] 2.3.10 Write tests for price resolution priority
 
 ### 2.4 Cart Context
@@ -85,7 +85,7 @@
 - [x] 2.4.3 Create value objects: CartToken, AppliedPromotion, CartStatus
 - [x] 2.4.4 Create domain events: CartCreated, ItemAdded, ItemRemoved, PromotionApplied
 - [x] 2.4.5 Create CartRepository port and adapter
-- [ ] 2.4.6 Create CartCalculationService domain service
+- [x] 2.4.6 Create CartCalculationService domain service
 - [x] 2.4.7 Create commands: CreateCart, AddItem, UpdateItemQuantity, RemoveItem, ApplyPromotion
 - [x] 2.4.8 Create queries: GetCart, GetCartSummary
 - [x] 2.4.9 Create handlers integrating with Pricing and Inventory contexts
@@ -145,26 +145,26 @@
 - [x] 3.3.7 Create SubscriptionBillingService domain service
 - [x] 3.3.8 Create commands: CreateSubscription, PauseSubscription, ResumeSubscription, CancelSubscription
 - [x] 3.3.9 Create queries: GetSubscription, ListSubscriptions
-- [ ] 3.3.10 Create scheduled job for renewal processing
+- [x] 3.3.10 Create scheduled job for renewal processing
 - [x] 3.3.11 Create REST controllers for `/v1/subscriptions`
 - [ ] 3.3.12 Write tests for billing cycle calculations
 
 ## Phase 4: Integration & Polish
 
 ### 4.1 External Service Adapters
-- [ ] 4.1.1 Create AuthServiceAdapter for JWT validation
-- [ ] 4.1.2 Create UsersServiceAdapter for customer profile fetching
-- [ ] 4.1.3 Create TaxServiceAdapter with fallback rates
-- [ ] 4.1.4 Create ShippingServiceAdapter for rate calculation
-- [ ] 4.1.5 Create FraudDetectionAdapter for risk scoring
-- [ ] 4.1.6 Create NotificationEventPublisher for Kafka events
-- [ ] 4.1.7 Implement circuit breakers for all external adapters
+- [x] 4.1.1 Create AuthServiceAdapter for JWT validation
+- [x] 4.1.2 Create UsersServiceAdapter for customer profile fetching
+- [x] 4.1.3 Create TaxServiceAdapter with fallback rates
+- [x] 4.1.4 Create ShippingServiceAdapter for rate calculation
+- [x] 4.1.5 Create FraudDetectionAdapter for risk scoring
+- [x] 4.1.6 Create NotificationEventPublisher for Kafka events
+- [x] 4.1.7 Implement circuit breakers for all external adapters
 - [ ] 4.1.8 Write integration tests with WireMock
 
 ### 4.2 Saga Implementation
-- [ ] 4.2.1 Create Saga base class with compensating transactions
-- [ ] 4.2.2 Implement CheckoutSaga (reserve → payment → order → confirm inventory)
-- [ ] 4.2.3 Implement SubscriptionRenewalSaga
+- [x] 4.2.1 Create Saga base class with compensating transactions
+- [x] 4.2.2 Implement CheckoutSaga (reserve → payment → order → confirm inventory)
+- [x] 4.2.3 Implement SubscriptionRenewalSaga
 - [ ] 4.2.4 Write tests for saga compensation flows
 
 ### 4.3 E2E Testing

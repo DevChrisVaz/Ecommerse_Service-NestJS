@@ -12,3 +12,6 @@ export * from './event-bus';
 // Persistence
 export * from './unit-of-work';
 export * from './repository';
+
+// Sagas
+export * from './sagas';

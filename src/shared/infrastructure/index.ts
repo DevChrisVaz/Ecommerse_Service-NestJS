@@ -21,3 +21,12 @@ export * from './metrics';
 
 // API (Controllers, Guards, Filters, Pipes, Middleware, Interceptors)
 export * from './api';
+
+// Resilience (Circuit Breaker, Retry, Timeout)
+export * from './resilience';
+
+// External Service Adapters
+export * from './adapters';
+
+// Scheduling
+export * from './scheduling';
