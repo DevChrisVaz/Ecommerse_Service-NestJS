@@ -1,0 +1,59 @@
+# =============================================================================
+# Docker Compose - Test Configuration
+# =============================================================================
+# This file is used for running tests in CI/CD pipelines
+# Usage: docker compose -f docker-compose.yml -f docker-compose.test.yml up
+# =============================================================================
+
+services:
+  # ===========================================================================
+  # Application Service - Test Mode
+  # ===========================================================================
+  app:
+    build:
+      target: builder
+    image: ecommerce-api:test
+    container_name: ecommerce-api-test
+    command: sh -c "pnpm test && pnpm test:e2e"
+    environment:
+      - NODE_ENV=test
+      - CI=true
+    # Disable health check for tests
+    healthcheck:
+      disable: true
+    # No port mapping needed for tests
+    ports: []
+
+  # ===========================================================================
+  # PostgreSQL - Test Database
+  # ===========================================================================
+  postgres:
+    environment:
+      - POSTGRES_DB=ecommerce_test
+      - POSTGRES_USER=ecommerce_test
+      - POSTGRES_PASSWORD=test_password
+    # Use tmpfs for faster tests (no persistence needed)
+    tmpfs:
+      - /var/lib/postgresql/data
+    # Remove health check delays for faster startup
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 3s
+
+  # ===========================================================================
+  # Redis - Test Cache
+  # ===========================================================================
+  redis:
+    # Use tmpfs for faster tests
+    tmpfs:
+      - /data
+    # Simplified Redis configuration for tests
+    command: redis-server --save "" --appendonly no
+    # Faster health checks
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 3s

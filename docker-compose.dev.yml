@@ -1,17 +1,97 @@
-# Development override - use with: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# =============================================================================
+# Docker Compose - Development Override Configuration
+# =============================================================================
+# This file provides development-specific overrides
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# =============================================================================
+
 services:
+  # ===========================================================================
+  # Application Service - Development Mode with Hot Reload
+  # ===========================================================================
   app:
     build:
-      target: deps
+      target: development
+    image: ecommerce-api:dev
     container_name: ecommerce-api-dev
     volumes:
+      # Mount source code for hot reload
       - .:/app
+      # Prevent node_modules from being overwritten by host
       - /app/node_modules
     command: pnpm start:dev
     environment:
       - NODE_ENV=development
+      # Enable debug mode
+      - DEBUG=*
+      # Database Configuration (use service names)
+      - DATABASE_HOST=postgres
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=${DATABASE_NAME:-ecommerce}
+      - DATABASE_USER=${DATABASE_USER:-ecommerce}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD:-ecommerce_secret}
+      # Redis Configuration
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      # Authentication
+      - JWT_SECRET=${JWT_SECRET:-your-super-secret-jwt-key-change-in-production}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-1d}
+    ports:
+      # Add debugger port
+      - "3000:3000"
+      - "9229:9229"
+    # Disable health check in development
+    healthcheck:
+      disable: true
+    # Remove resource limits for development
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 1G
 
-  # pgAdmin for database management
+  # ===========================================================================
+  # PostgreSQL - Development Configuration
+  # ===========================================================================
+  postgres:
+    # Expose port to host for direct database access
+    ports:
+      - "5432:5432"
+    environment:
+      # Add development-friendly settings
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    # Remove resource limits for development
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+
+  # ===========================================================================
+  # Redis - Development Configuration
+  # ===========================================================================
+  redis:
+    # Expose port to host for direct Redis access
+    ports:
+      - "6379:6379"
+    # More verbose logging for development
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --save 60 1000
+      --loglevel notice
+    # Remove resource limits for development
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  # ===========================================================================
+  # pgAdmin - Database Management UI
+  # ===========================================================================
   pgadmin:
     image: dpage/pgadmin4:latest
     container_name: ecommerce-pgadmin
@@ -19,17 +99,26 @@ services:
     ports:
       - "${PGADMIN_PORT:-5050}:80"
     environment:
-      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_EMAIL:-admin@localhost.com}
+      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_EMAIL:-admin@admin.com}
       - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PASSWORD:-admin}
       - PGADMIN_CONFIG_SERVER_MODE=False
+      - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
+      - PGADMIN_DISABLE_POSTFIX=true
     volumes:
       - pgadmin_data:/var/lib/pgadmin
     networks:
       - ecommerce-network
     depends_on:
       - postgres
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
 
-  # Redis Commander for Redis management
+  # ===========================================================================
+  # Redis Commander - Redis Management UI
+  # ===========================================================================
   redis-commander:
     image: rediscommander/redis-commander:latest
     container_name: ecommerce-redis-commander
@@ -38,11 +127,40 @@ services:
       - "${REDIS_COMMANDER_PORT:-8081}:8081"
     environment:
       - REDIS_HOSTS=local:redis:6379
+      - HTTP_USER=${REDIS_COMMANDER_USER:-admin}
+      - HTTP_PASSWORD=${REDIS_COMMANDER_PASSWORD:-admin}
     networks:
       - ecommerce-network
     depends_on:
       - redis
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
 
+  # ===========================================================================
+  # Maildev - Email Testing Tool (Optional)
+  # ===========================================================================
+  maildev:
+    image: maildev/maildev:latest
+    container_name: ecommerce-maildev
+    restart: unless-stopped
+    ports:
+      - "${MAILDEV_SMTP_PORT:-1025}:1025"  # SMTP port
+      - "${MAILDEV_WEB_PORT:-1080}:1080"   # Web UI port
+    networks:
+      - ecommerce-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+# =============================================================================
+# Development-specific Volumes
+# =============================================================================
 volumes:
   pgadmin_data:
     driver: local
+    name: ecommerce-pgadmin-data

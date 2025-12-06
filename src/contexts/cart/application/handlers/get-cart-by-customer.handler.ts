@@ -1,18 +1,22 @@
 import { QueryHandlerFor, IQueryHandler } from '../../../../shared/application';
 import { CartRepository } from '../../domain/repositories/cart.repository';
-import { GetCartBySessionQuery } from '../queries/get-cart-by-session.query';
+import { GetCartByCustomerQuery } from '../queries/get-cart-by-customer.query';
 import { CartResponseDto } from '../../infrastructure/api/dto';
 import { Cart } from '../../domain/entities/cart';
 
-@QueryHandlerFor(GetCartBySessionQuery)
-export class GetCartBySessionHandler implements IQueryHandler<
-  GetCartBySessionQuery,
+@QueryHandlerFor(GetCartByCustomerQuery)
+export class GetCartByCustomerHandler implements IQueryHandler<
+  GetCartByCustomerQuery,
   CartResponseDto | null
 > {
   constructor(private readonly cartRepository: CartRepository) {}
 
-  async execute(query: GetCartBySessionQuery): Promise<CartResponseDto | null> {
-    const cart = await this.cartRepository.findBySessionId(query.sessionId);
+  async execute(
+    query: GetCartByCustomerQuery,
+  ): Promise<CartResponseDto | null> {
+    const cart = await this.cartRepository.findActiveByCustomerId(
+      query.customerId,
+    );
 
     if (!cart) {
       return null;
@@ -25,7 +29,6 @@ export class GetCartBySessionHandler implements IQueryHandler<
     return {
       id: cart.id.value,
       customerId: cart.customerId,
-      sessionId: cart.sessionId,
       status: cart.status.toString(),
       currency: cart.currency,
       items: cart.items.map((item) => ({

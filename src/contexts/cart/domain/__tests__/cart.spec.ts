@@ -27,34 +27,24 @@ describe('Cart', () => {
 
   describe('create', () => {
     it('should create a cart with default values', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
 
-      expect(cart.sessionId).toBe('session-123');
-      expect(cart.customerId).toBeNull();
+      expect(cart.customerId).toBe('customer-123');
       expect(cart.status).toBe(CartStatus.ACTIVE);
       expect(cart.currency).toBe('USD');
       expect(cart.isEmpty).toBe(true);
     });
 
-    it('should create a cart with customer ID', () => {
-      const cart = Cart.create({
-        sessionId: 'session-123',
-        customerId: 'customer-456',
-      });
-
-      expect(cart.customerId).toBe('customer-456');
-    });
-
     it('should use provided ID', () => {
       const id = CartId.generate();
-      const cart = Cart.create({ id, sessionId: 'session-123' });
+      const cart = Cart.create({ id, customerId: 'customer-123' });
 
       expect(cart.id.equals(id)).toBe(true);
     });
 
     it('should create with custom currency', () => {
       const cart = Cart.create({
-        sessionId: 'session-123',
+        customerId: 'customer-123',
         currency: 'EUR',
       });
 
@@ -62,7 +52,7 @@ describe('Cart', () => {
     });
 
     it('should emit CartCreatedEvent', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
 
       expect(cart.domainEvents).toHaveLength(1);
       expect(cart.domainEvents[0].eventType).toBe('CartCreated');
@@ -70,7 +60,7 @@ describe('Cart', () => {
 
     it('should set expiration time', () => {
       const cart = Cart.create({
-        sessionId: 'session-123',
+        customerId: 'customer-123',
         expiresInHours: 48,
       });
 
@@ -81,7 +71,7 @@ describe('Cart', () => {
 
   describe('addItem', () => {
     it('should add an item to the cart', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.clearDomainEvents();
 
       const item = createTestItem();
@@ -94,7 +84,7 @@ describe('Cart', () => {
     });
 
     it('should increase quantity for existing variant', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       const item1 = createTestItem({ quantity: 2 });
       cart.addItem(item1);
       cart.clearDomainEvents();
@@ -109,7 +99,7 @@ describe('Cart', () => {
     });
 
     it('should recalculate totals', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
 
       cart.addItem(
         createTestItem({ quantity: 2, unitPrice: Money.create(1000, 'USD') }),
@@ -119,7 +109,7 @@ describe('Cart', () => {
     });
 
     it('should throw when cart is not active', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.markAsConverted('order-123');
 
       expect(() => cart.addItem(createTestItem())).toThrow(
@@ -130,7 +120,7 @@ describe('Cart', () => {
 
   describe('removeItem', () => {
     it('should remove an item from the cart', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       const item = createTestItem({ variantId: 'variant-1' });
       cart.addItem(item);
       cart.clearDomainEvents();
@@ -144,13 +134,13 @@ describe('Cart', () => {
     });
 
     it('should throw for non-existent item', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
 
       expect(() => cart.removeItem('non-existent')).toThrow('not found');
     });
 
     it('should recalculate totals', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.addItem(
         createTestItem({
           variantId: 'v1',
@@ -176,7 +166,7 @@ describe('Cart', () => {
 
   describe('updateItemQuantity', () => {
     it('should update item quantity', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.addItem(createTestItem({ variantId: 'variant-1', quantity: 2 }));
       cart.clearDomainEvents();
 
@@ -188,7 +178,7 @@ describe('Cart', () => {
     });
 
     it('should remove item when quantity is less than 1', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.addItem(createTestItem({ variantId: 'variant-1' }));
       cart.clearDomainEvents();
 
@@ -200,7 +190,7 @@ describe('Cart', () => {
     });
 
     it('should throw for non-existent item', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
 
       expect(() => cart.updateItemQuantity('non-existent', 5)).toThrow(
         'not found',
@@ -210,7 +200,7 @@ describe('Cart', () => {
 
   describe('clear', () => {
     it('should remove all items', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.addItem(createTestItem({ variantId: 'v1' }));
       cart.addItem(createTestItem({ variantId: 'v2' }));
       cart.clearDomainEvents();
@@ -224,7 +214,7 @@ describe('Cart', () => {
     });
 
     it('should reset totals', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.addItem(
         createTestItem({ quantity: 5, unitPrice: Money.create(1000, 'USD') }),
       );
@@ -236,7 +226,7 @@ describe('Cart', () => {
     });
 
     it('should remove applied promotions', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.addItem(createTestItem());
       cart.applyPromotion('promo-1', 100);
 
@@ -248,7 +238,7 @@ describe('Cart', () => {
 
   describe('applyPromotion', () => {
     it('should apply a promotion', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.addItem(createTestItem({ unitPrice: Money.create(1000, 'USD') }));
       cart.clearDomainEvents();
 
@@ -261,7 +251,7 @@ describe('Cart', () => {
     });
 
     it('should throw when applying duplicate promotion', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.addItem(createTestItem());
       cart.applyPromotion('promo-1', 100);
 
@@ -271,7 +261,7 @@ describe('Cart', () => {
     });
 
     it('should stack multiple promotions', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.addItem(createTestItem());
 
       cart.applyPromotion('promo-1', 100);
@@ -284,7 +274,7 @@ describe('Cart', () => {
 
   describe('removePromotion', () => {
     it('should remove a promotion', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.addItem(createTestItem());
       cart.applyPromotion('promo-1', 100);
 
@@ -295,7 +285,7 @@ describe('Cart', () => {
     });
 
     it('should throw when removing unapplied promotion', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
 
       expect(() => cart.removePromotion('promo-1', 100)).toThrow('not applied');
     });
@@ -303,7 +293,7 @@ describe('Cart', () => {
 
   describe('status transitions', () => {
     it('should mark cart as abandoned', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.clearDomainEvents();
 
       cart.markAsAbandoned();
@@ -314,7 +304,7 @@ describe('Cart', () => {
     });
 
     it('should mark cart as converted', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.clearDomainEvents();
 
       cart.markAsConverted('order-123');
@@ -325,7 +315,7 @@ describe('Cart', () => {
     });
 
     it('should throw when abandoning non-active cart', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.markAsConverted('order-123');
 
       expect(() => cart.markAsAbandoned()).toThrow(
@@ -334,7 +324,7 @@ describe('Cart', () => {
     });
 
     it('should throw when converting non-active cart', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.markAsAbandoned();
 
       expect(() => cart.markAsConverted('order-123')).toThrow(
@@ -359,19 +349,9 @@ describe('Cart', () => {
     });
   });
 
-  describe('assignCustomer', () => {
-    it('should assign customer to cart', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
-
-      cart.assignCustomer('customer-456');
-
-      expect(cart.customerId).toBe('customer-456');
-    });
-  });
-
   describe('totalQuantity', () => {
     it('should calculate total quantity of all items', () => {
-      const cart = Cart.create({ sessionId: 'session-123' });
+      const cart = Cart.create({ customerId: 'customer-123' });
       cart.addItem(createTestItem({ variantId: 'v1', quantity: 3 }));
       cart.addItem(createTestItem({ variantId: 'v2', quantity: 2 }));
       cart.addItem(createTestItem({ variantId: 'v3', quantity: 5 }));

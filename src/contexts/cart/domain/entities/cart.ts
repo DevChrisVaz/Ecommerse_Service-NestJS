@@ -13,8 +13,7 @@ import {
 } from '../events';
 
 interface CartProps {
-  customerId: string | null;
-  sessionId: string;
+  customerId: string;
   status: CartStatus;
   currency: string;
   items: Map<string, CartItem>;
@@ -26,8 +25,7 @@ interface CartProps {
 }
 
 export class Cart extends AggregateRoot<CartId> {
-  private _customerId: string | null;
-  private _sessionId: string;
+  private _customerId: string;
   private _status: CartStatus;
   private _currency: string;
   private _items: Map<string, CartItem>;
@@ -40,7 +38,6 @@ export class Cart extends AggregateRoot<CartId> {
   private constructor(id: CartId, props: CartProps) {
     super(id);
     this._customerId = props.customerId;
-    this._sessionId = props.sessionId;
     this._status = props.status;
     this._currency = props.currency;
     this._items = props.items;
@@ -53,8 +50,7 @@ export class Cart extends AggregateRoot<CartId> {
 
   static create(params: {
     id?: CartId;
-    customerId?: string;
-    sessionId: string;
+    customerId: string;
     currency?: string;
     expiresInHours?: number;
   }): Cart {
@@ -66,8 +62,7 @@ export class Cart extends AggregateRoot<CartId> {
     const id = params.id ?? CartId.generate();
 
     const cart = new Cart(id, {
-      customerId: params.customerId ?? null,
-      sessionId: params.sessionId,
+      customerId: params.customerId,
       status: CartStatus.ACTIVE,
       currency,
       items: new Map(),
@@ -79,12 +74,7 @@ export class Cart extends AggregateRoot<CartId> {
     });
 
     cart.addDomainEvent(
-      new CartCreatedEvent(
-        id.value,
-        cart._customerId,
-        cart._sessionId,
-        cart._currency,
-      ),
+      new CartCreatedEvent(id.value, cart._customerId, cart._currency),
     );
 
     return cart;
@@ -94,11 +84,8 @@ export class Cart extends AggregateRoot<CartId> {
     return new Cart(id, props);
   }
 
-  get customerId(): string | null {
+  get customerId(): string {
     return this._customerId;
-  }
-  get sessionId(): string {
-    return this._sessionId;
   }
   get status(): CartStatus {
     return this._status;
@@ -288,11 +275,6 @@ export class Cart extends AggregateRoot<CartId> {
     this._expiresAt = new Date(
       this._expiresAt.getTime() + hours * 60 * 60 * 1000,
     );
-    this._updatedAt = new Date();
-  }
-
-  assignCustomer(customerId: string): void {
-    this._customerId = customerId;
     this._updatedAt = new Date();
   }
 

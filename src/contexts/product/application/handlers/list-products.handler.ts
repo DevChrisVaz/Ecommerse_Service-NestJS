@@ -5,7 +5,10 @@ import {
   ListProductsResult,
 } from '../queries/list-products.query';
 import { ProductRepository } from '../../domain/repositories/product.repository';
-import { ProductResponseDto, VariantResponseDto } from '../../infrastructure/api/dto';
+import {
+  ProductResponseDto,
+  VariantResponseDto,
+} from '../../infrastructure/api/dto';
 import { Product } from '../../domain/entities/product';
 
 @Injectable()

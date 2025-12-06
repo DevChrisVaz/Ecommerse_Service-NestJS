@@ -1,44 +1,86 @@
+# =============================================================================
+# Docker Compose - Production Configuration
+# =============================================================================
+# This configuration is optimized for production deployments
+# For development, use: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# =============================================================================
+
 services:
   # ===========================================================================
-  # Application Service
+  # Application Service - NestJS Ecommerce API
   # ===========================================================================
   app:
     build:
       context: .
       dockerfile: Dockerfile
       target: production
+      # Build arguments for optimization
+      args:
+        NODE_ENV: production
+    image: ecommerce-api:latest
     container_name: ecommerce-api
     restart: unless-stopped
     ports:
-      - "${PORT:-3000}:3000"
+      - "${APP_PORT:-3000}:3000"
     environment:
+      # Application
       - NODE_ENV=production
       - PORT=3000
+
+      # Database Configuration
       - DATABASE_HOST=postgres
       - DATABASE_PORT=5432
       - DATABASE_NAME=${DATABASE_NAME:-ecommerce}
       - DATABASE_USER=${DATABASE_USER:-ecommerce}
       - DATABASE_PASSWORD=${DATABASE_PASSWORD:-ecommerce_secret}
+
+      # Redis Configuration
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - JWT_SECRET=${JWT_SECRET:-your-super-secret-jwt-key}
+
+      # Authentication
+      - JWT_SECRET=${JWT_SECRET:-your-super-secret-jwt-key-change-in-production}
       - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-1d}
+
+      # Performance tuning
+      - NODE_OPTIONS=--max-old-space-size=512
+
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
+
     networks:
       - ecommerce-network
+
+    # Health checks using NestJS terminus endpoints
     healthcheck:
       test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 10s
+      start_period: 15s
+
+    # Resource limits (adjust based on your needs)
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   # ===========================================================================
-  # PostgreSQL Database
+  # PostgreSQL Database - Primary Data Store
   # ===========================================================================
   postgres:
     image: postgres:16-alpine
@@ -50,8 +92,12 @@ services:
       - POSTGRES_DB=${DATABASE_NAME:-ecommerce}
       - POSTGRES_USER=${DATABASE_USER:-ecommerce}
       - POSTGRES_PASSWORD=${DATABASE_PASSWORD:-ecommerce_secret}
+      # Performance tuning
+      - POSTGRES_INITDB_ARGS=--encoding=UTF8 --locale=C
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      # Optional: Add init scripts
+      # - ./docker/postgres/init:/docker-entrypoint-initdb.d
     networks:
       - ecommerce-network
     healthcheck:
@@ -60,9 +106,22 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   # ===========================================================================
-  # Redis Cache & Event Store
+  # Redis - Cache & Event Store
   # ===========================================================================
   redis:
     image: redis:7-alpine
@@ -70,9 +129,17 @@ services:
     restart: unless-stopped
     ports:
       - "${REDIS_PORT:-6379}:6379"
-    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --save 60 1000
+      --loglevel warning
     volumes:
       - redis_data:/data
+      # Optional: Add custom redis.conf
+      # - ./docker/redis/redis.conf:/usr/local/etc/redis/redis.conf
     networks:
       - ecommerce-network
     healthcheck:
@@ -81,19 +148,35 @@ services:
       timeout: 5s
       retries: 5
       start_period: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 # =============================================================================
-# Networks
+# Networks - Isolated network for service communication
 # =============================================================================
 networks:
   ecommerce-network:
     driver: bridge
+    name: ecommerce-network
 
 # =============================================================================
-# Volumes
+# Volumes - Persistent data storage
 # =============================================================================
 volumes:
   postgres_data:
     driver: local
+    name: ecommerce-postgres-data
   redis_data:
     driver: local
+    name: ecommerce-redis-data

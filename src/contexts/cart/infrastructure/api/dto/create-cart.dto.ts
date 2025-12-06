@@ -1,22 +1,10 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import {
-  IsString,
-  IsNotEmpty,
-  IsOptional,
-  IsUUID,
-  Length,
-} from 'class-validator';
+import { IsString, IsOptional, IsUUID, Length } from 'class-validator';
 
 export class CreateCartDto {
-  @ApiProperty({ description: 'Session ID', example: 'session-abc123' })
-  @IsString()
-  @IsNotEmpty()
-  sessionId: string;
-
-  @ApiPropertyOptional({ description: 'Customer ID if logged in' })
-  @IsOptional()
+  @ApiProperty({ description: 'Customer ID' })
   @IsUUID('4')
-  customerId?: string;
+  customerId!: string;
 
   @ApiPropertyOptional({
     description: 'Currency code (ISO 4217)',

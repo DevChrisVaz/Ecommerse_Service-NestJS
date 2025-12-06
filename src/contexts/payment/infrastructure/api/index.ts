@@ -120,7 +120,9 @@ export class PaymentController {
   }
 
   @Get(':id')
-  async getPayment(@Param('id') id: string): Promise<PaymentResponseDto | null> {
+  async getPayment(
+    @Param('id') id: string,
+  ): Promise<PaymentResponseDto | null> {
     const query = new GetPaymentQuery(id);
     return this.queryBus.execute(query);
   }

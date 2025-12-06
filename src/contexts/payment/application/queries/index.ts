@@ -16,7 +16,9 @@ export class GetPaymentsByOrderQuery extends BaseQuery<PaymentResponseDto[]> {
   }
 }
 
-export class GetPaymentsByCustomerQuery extends BaseQuery<PaymentResponseDto[]> {
+export class GetPaymentsByCustomerQuery extends BaseQuery<
+  PaymentResponseDto[]
+> {
   constructor(
     public readonly customerId: string,
     public readonly limit?: number,
@@ -26,7 +28,9 @@ export class GetPaymentsByCustomerQuery extends BaseQuery<PaymentResponseDto[]> 
   }
 }
 
-export class GetPaymentMethodsQuery extends BaseQuery<PaymentMethodResponseDto[]> {
+export class GetPaymentMethodsQuery extends BaseQuery<
+  PaymentMethodResponseDto[]
+> {
   constructor(public readonly customerId: string) {
     super();
   }

@@ -504,7 +504,9 @@ export class GetPaymentsByCustomerQueryHandler implements QueryHandler<
 > {
   constructor(private readonly paymentRepository: PaymentRepository) {}
 
-  async execute(query: GetPaymentsByCustomerQuery): Promise<PaymentResponseDto[]> {
+  async execute(
+    query: GetPaymentsByCustomerQuery,
+  ): Promise<PaymentResponseDto[]> {
     const payments = await this.paymentRepository.findByCustomerId(
       query.customerId,
     );
@@ -525,7 +527,9 @@ export class GetPaymentMethodsQueryHandler implements QueryHandler<
     private readonly paymentMethodRepository: PaymentMethodRepository,
   ) {}
 
-  async execute(query: GetPaymentMethodsQuery): Promise<PaymentMethodResponseDto[]> {
+  async execute(
+    query: GetPaymentMethodsQuery,
+  ): Promise<PaymentMethodResponseDto[]> {
     const methods = await this.paymentMethodRepository.findActiveByCustomerId(
       query.customerId,
     );

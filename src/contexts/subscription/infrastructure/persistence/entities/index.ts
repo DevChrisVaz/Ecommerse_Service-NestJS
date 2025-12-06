@@ -14,46 +14,6 @@ import {
   BillingInterval,
 } from '../../../domain/value-objects';
 
-@Entity('subscription_items')
-export class SubscriptionItemEntity {
-  @PrimaryColumn('uuid')
-  id: string;
-
-  @Column('uuid')
-  subscriptionId: string;
-
-  @Column('uuid')
-  productId: string;
-
-  @Column('uuid', { nullable: true })
-  variantId: string | null;
-
-  @Column()
-  name: string;
-
-  @Column('int')
-  quantity: number;
-
-  @Column('decimal', { precision: 12, scale: 2 })
-  unitPrice: number;
-
-  @Column({ length: 3 })
-  currency: string;
-
-  @Column('jsonb', { default: '{}' })
-  metadata: Record<string, unknown>;
-
-  @CreateDateColumn()
-  createdAt: Date;
-
-  @UpdateDateColumn()
-  updatedAt: Date;
-
-  @ManyToOne(() => SubscriptionEntity, (sub) => sub.items)
-  @JoinColumn({ name: 'subscriptionId' })
-  subscription: SubscriptionEntity;
-}
-
 @Entity('subscriptions')
 @Index(['customerId'])
 @Index(['status'])
@@ -144,4 +104,44 @@ export class SubscriptionEntity {
     eager: true,
   })
   items: SubscriptionItemEntity[];
+}
+
+@Entity('subscription_items')
+export class SubscriptionItemEntity {
+  @PrimaryColumn('uuid')
+  id: string;
+
+  @Column('uuid')
+  subscriptionId: string;
+
+  @Column('uuid')
+  productId: string;
+
+  @Column('uuid', { nullable: true })
+  variantId: string | null;
+
+  @Column()
+  name: string;
+
+  @Column('int')
+  quantity: number;
+
+  @Column('decimal', { precision: 12, scale: 2 })
+  unitPrice: number;
+
+  @Column({ length: 3 })
+  currency: string;
+
+  @Column('jsonb', { default: '{}' })
+  metadata: Record<string, unknown>;
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
+
+  @ManyToOne(() => SubscriptionEntity, (sub) => sub.items)
+  @JoinColumn({ name: 'subscriptionId' })
+  subscription: SubscriptionEntity;
 }

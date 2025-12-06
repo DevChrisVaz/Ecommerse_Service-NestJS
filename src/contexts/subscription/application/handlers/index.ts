@@ -397,7 +397,9 @@ export class GetSubscriptionQueryHandler implements QueryHandler<
 > {
   constructor(private readonly repository: SubscriptionRepository) {}
 
-  async execute(query: GetSubscriptionQuery): Promise<SubscriptionResponseDto | null> {
+  async execute(
+    query: GetSubscriptionQuery,
+  ): Promise<SubscriptionResponseDto | null> {
     const subscription = await this.repository.findById(query.subscriptionId);
     if (!subscription) {
       return null;

@@ -15,13 +15,9 @@ export class CartEntity {
   @PrimaryColumn('uuid')
   id!: string;
 
-  @Column({ nullable: true })
-  @Index()
-  customerId?: string;
-
   @Column()
   @Index()
-  sessionId!: string;
+  customerId!: string;
 
   @Column()
   status!: string;

@@ -35,16 +35,6 @@ export class TypeOrmCartRepository extends CartRepository {
     return this.toDomain(entity);
   }
 
-  async findBySessionId(sessionId: string): Promise<Cart | null> {
-    const entity = await this.cartRepo.findOne({
-      where: { sessionId, status: CartStatus.ACTIVE },
-      relations: ['items'],
-    });
-
-    if (!entity) return null;
-    return this.toDomain(entity);
-  }
-
   async findByCustomerId(customerId: string): Promise<Cart[]> {
     const entities = await this.cartRepo.find({
       where: { customerId },
@@ -110,8 +100,7 @@ export class TypeOrmCartRepository extends CartRepository {
     }
 
     return Cart.reconstitute(CartId.create(entity.id), {
-      customerId: entity.customerId ?? null,
-      sessionId: entity.sessionId,
+      customerId: entity.customerId,
       status: entity.status as CartStatus,
       currency: entity.currency,
       items,
@@ -131,8 +120,7 @@ export class TypeOrmCartRepository extends CartRepository {
   private toEntity(cart: Cart): CartEntity {
     const entity = new CartEntity();
     entity.id = cart.id.value;
-    entity.customerId = cart.customerId ?? undefined;
-    entity.sessionId = cart.sessionId;
+    entity.customerId = cart.customerId;
     entity.status = cart.status;
     entity.currency = cart.currency;
     entity.subtotal = cart.totals.subtotal;

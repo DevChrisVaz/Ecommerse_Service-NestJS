@@ -11,7 +11,9 @@ export class GetPriceListHandler implements IQueryHandler<
 > {
   constructor(private readonly priceListRepository: PriceListRepository) {}
 
-  async execute(query: GetPriceListQuery): Promise<PriceListResponseDto | null> {
+  async execute(
+    query: GetPriceListQuery,
+  ): Promise<PriceListResponseDto | null> {
     const id = PriceListId.create(query.priceListId);
     const priceList = await this.priceListRepository.findById(id);
 

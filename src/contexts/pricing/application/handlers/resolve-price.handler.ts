@@ -10,7 +10,9 @@ export class ResolvePriceHandler implements IQueryHandler<
 > {
   constructor(private readonly priceResolver: PriceResolver) {}
 
-  async execute(query: ResolvePriceQuery): Promise<ResolvedPriceResponseDto | null> {
+  async execute(
+    query: ResolvePriceQuery,
+  ): Promise<ResolvedPriceResponseDto | null> {
     const resolved = await this.priceResolver.resolvePrice({
       variantId: query.variantId,
       quantity: query.quantity,

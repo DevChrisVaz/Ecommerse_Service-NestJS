@@ -108,7 +108,9 @@ export class PricingController {
   @ApiParam({ name: 'id', description: 'Price list ID' })
   @ApiResponse({ status: 200, description: 'Price list found' })
   @ApiResponse({ status: 404, description: 'Price list not found' })
-  async getPriceList(@Param('id') id: string): Promise<PriceListResponseDto | null> {
+  async getPriceList(
+    @Param('id') id: string,
+  ): Promise<PriceListResponseDto | null> {
     const query = new GetPriceListQuery(id);
     return this.queryBus.execute(query);
   }

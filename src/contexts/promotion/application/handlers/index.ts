@@ -385,7 +385,9 @@ export class GetPromotionHandler implements QueryHandler<
 > {
   constructor(private readonly repository: PromotionRepository) {}
 
-  async execute(query: GetPromotionQuery): Promise<PromotionResponseDto | null> {
+  async execute(
+    query: GetPromotionQuery,
+  ): Promise<PromotionResponseDto | null> {
     const promotion = await this.repository.findById(
       PromotionId.create(query.promotionId),
     );
@@ -404,7 +406,9 @@ export class GetPromotionByCodeHandler implements QueryHandler<
 > {
   constructor(private readonly repository: PromotionRepository) {}
 
-  async execute(query: GetPromotionByCodeQuery): Promise<PromotionResponseDto | null> {
+  async execute(
+    query: GetPromotionByCodeQuery,
+  ): Promise<PromotionResponseDto | null> {
     const promotion = await this.repository.findByCode(
       PromotionCode.create(query.code),
     );

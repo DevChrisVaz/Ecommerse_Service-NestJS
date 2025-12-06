@@ -5,7 +5,7 @@ export * from './update-item-quantity.handler';
 export * from './clear-cart.handler';
 export * from './apply-promotion.handler';
 export * from './get-cart.handler';
-export * from './get-cart-by-session.handler';
+export * from './get-cart-by-customer.handler';
 
 import { CreateCartHandler } from './create-cart.handler';
 import { AddItemHandler } from './add-item.handler';
@@ -14,7 +14,7 @@ import { UpdateItemQuantityHandler } from './update-item-quantity.handler';
 import { ClearCartHandler } from './clear-cart.handler';
 import { ApplyPromotionHandler } from './apply-promotion.handler';
 import { GetCartHandler } from './get-cart.handler';
-import { GetCartBySessionHandler } from './get-cart-by-session.handler';
+import { GetCartByCustomerHandler } from './get-cart-by-customer.handler';
 
 export const CartCommandHandlers = [
   CreateCartHandler,
@@ -25,4 +25,4 @@ export const CartCommandHandlers = [
   ApplyPromotionHandler,
 ];
 
-export const CartQueryHandlers = [GetCartHandler, GetCartBySessionHandler];
+export const CartQueryHandlers = [GetCartHandler, GetCartByCustomerHandler];

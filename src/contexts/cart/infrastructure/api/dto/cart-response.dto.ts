@@ -22,8 +22,7 @@ export interface CartTotalsResponseDto {
 
 export interface CartResponseDto {
   id: string;
-  customerId: string | null;
-  sessionId: string;
+  customerId: string;
   status: string;
   currency: string;
   items: CartItemResponseDto[];

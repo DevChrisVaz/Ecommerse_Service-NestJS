@@ -8,8 +8,7 @@ export class CartCreatedEvent extends BaseDomainEvent {
 
   constructor(
     public readonly aggregateId: string,
-    public readonly customerId: string | null,
-    public readonly sessionId: string,
+    public readonly customerId: string,
     public readonly currency: string,
   ) {
     super();
@@ -18,7 +17,6 @@ export class CartCreatedEvent extends BaseDomainEvent {
   get payload(): Record<string, unknown> {
     return {
       customerId: this.customerId,
-      sessionId: this.sessionId,
       currency: this.currency,
     };
   }
@@ -133,7 +131,7 @@ export class CartAbandonedEvent extends BaseDomainEvent {
 
   constructor(
     public readonly aggregateId: string,
-    public readonly customerId: string | null,
+    public readonly customerId: string,
   ) {
     super();
   }

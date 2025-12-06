@@ -15,7 +15,6 @@ export class CreateCartHandler implements ICommandHandler<
 
   async execute(command: CreateCartCommand): Promise<string> {
     const cart = Cart.create({
-      sessionId: command.sessionId,
       customerId: command.customerId,
       currency: command.currency,
     });

@@ -6,7 +6,10 @@ import {
 } from '../queries/get-product.query';
 import { ProductRepository } from '../../domain/repositories/product.repository';
 import { ProductId } from '../../domain/value-objects';
-import { ProductResponseDto, VariantResponseDto } from '../../infrastructure/api/dto';
+import {
+  ProductResponseDto,
+  VariantResponseDto,
+} from '../../infrastructure/api/dto';
 import { Product } from '../../domain/entities/product';
 
 @Injectable()

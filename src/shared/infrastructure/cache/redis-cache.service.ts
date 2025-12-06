@@ -12,9 +12,11 @@ export class RedisCacheService implements OnModuleDestroy {
   private readonly defaultTtl: number;
 
   constructor(private readonly configService: ConfigService) {
+    const redisHost = this.configService.get<string>('REDIS_HOST', 'localhost');
+    const redisPort = this.configService.get<number>('REDIS_PORT', 6379);
     const redisUrl = this.configService.get<string>(
       'REDIS_URL',
-      'redis://localhost:6379',
+      `redis://${redisHost}:${redisPort}`,
     );
     this.defaultTtl = this.configService.get<number>('CACHE_TTL', 3600);
 

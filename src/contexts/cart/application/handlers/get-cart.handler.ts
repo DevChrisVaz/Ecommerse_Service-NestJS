@@ -27,7 +27,6 @@ export class GetCartHandler implements IQueryHandler<
     return {
       id: cart.id.value,
       customerId: cart.customerId,
-      sessionId: cart.sessionId,
       status: cart.status.toString(),
       currency: cart.currency,
       items: cart.items.map((item) => ({

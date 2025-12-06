@@ -43,13 +43,13 @@ export class PaymentEntity {
   @Column('uuid', { nullable: true })
   paymentMethodId: string | null;
 
-  @Column({ nullable: true })
+  @Column('varchar', { nullable: true })
   gatewayId: string | null;
 
-  @Column({ nullable: true })
+  @Column('varchar', { nullable: true })
   gatewayTransactionId: string | null;
 
-  @Column({ nullable: true })
+  @Column('varchar', { nullable: true })
   authorizationCode: string | null;
 
   @Column('decimal', { precision: 12, scale: 2, default: 0 })
@@ -65,10 +65,10 @@ export class PaymentEntity {
     gatewayRefundId?: string;
   }>;
 
-  @Column({ nullable: true })
+  @Column('varchar', { nullable: true })
   errorCode: string | null;
 
-  @Column({ nullable: true })
+  @Column('text', { nullable: true })
   errorMessage: string | null;
 
   @Column('jsonb', { default: '{}' })
@@ -98,7 +98,7 @@ export class PaymentMethodEntity {
   })
   type: PaymentMethodType;
 
-  @Column()
+  @Column('varchar')
   gatewayToken: string;
 
   @Column({
@@ -108,7 +108,7 @@ export class PaymentMethodEntity {
   })
   cardBrand: CardBrand | null;
 
-  @Column({ length: 4, nullable: true })
+  @Column('varchar', { length: 4, nullable: true })
   cardLast4: string | null;
 
   @Column({ type: 'smallint', nullable: true })
@@ -117,7 +117,7 @@ export class PaymentMethodEntity {
   @Column({ type: 'smallint', nullable: true })
   cardExpiryYear: number | null;
 
-  @Column({ nullable: true })
+  @Column('varchar', { nullable: true })
   cardHolderName: string | null;
 
   @Column('jsonb', { nullable: true })
@@ -130,10 +130,10 @@ export class PaymentMethodEntity {
     country: string;
   } | null;
 
-  @Column({ default: false })
+  @Column('boolean', { default: false })
   isDefault: boolean;
 
-  @Column({ default: true })
+  @Column('boolean', { default: true })
   isActive: boolean;
 
   @CreateDateColumn()

@@ -16,7 +16,9 @@ export class GetPromotionByCodeQuery extends BaseQuery<PromotionResponseDto | nu
   }
 }
 
-export class ListActivePromotionsQuery extends BaseQuery<PromotionResponseDto[]> {
+export class ListActivePromotionsQuery extends BaseQuery<
+  PromotionResponseDto[]
+> {
   constructor() {
     super();
   }

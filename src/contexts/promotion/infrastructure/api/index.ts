@@ -26,10 +26,7 @@ import {
   ValidatePromotionCodeQuery,
   GetApplicablePromotionsQuery,
 } from '../../application/queries';
-import {
-  PromotionResponseDto,
-  ApplicablePromotionResponseDto,
-} from './dto';
+import { PromotionResponseDto, ApplicablePromotionResponseDto } from './dto';
 import { DiscountType, RuleType } from '../../domain/value-objects';
 
 // Request DTOs
@@ -132,7 +129,9 @@ export class PromotionController {
   }
 
   @Get(':id')
-  async getPromotion(@Param('id') id: string): Promise<PromotionResponseDto | null> {
+  async getPromotion(
+    @Param('id') id: string,
+  ): Promise<PromotionResponseDto | null> {
     const query = new GetPromotionQuery(id);
     return this.queryBus.execute(query);
   }

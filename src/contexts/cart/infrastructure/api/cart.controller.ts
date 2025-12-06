@@ -24,7 +24,10 @@ import {
   ClearCartCommand,
   ApplyPromotionCommand,
 } from '../../application/commands';
-import { GetCartQuery, GetCartBySessionQuery } from '../../application/queries';
+import {
+  GetCartQuery,
+  GetCartByCustomerQuery,
+} from '../../application/queries';
 import {
   CreateCartDto,
   AddItemDto,
@@ -48,11 +51,7 @@ export class CartController {
   @ApiResponse({ status: 201, description: 'Cart created successfully' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   async createCart(@Body() dto: CreateCartDto): Promise<{ id: string }> {
-    const command = new CreateCartCommand(
-      dto.sessionId,
-      dto.customerId,
-      dto.currency,
-    );
+    const command = new CreateCartCommand(dto.customerId, dto.currency);
 
     const id = await this.commandBus.execute<CreateCartCommand, string>(
       command,
@@ -69,14 +68,14 @@ export class CartController {
     return this.queryBus.execute(query);
   }
 
-  @Get('session/:sessionId')
-  @ApiOperation({ summary: 'Get a cart by session ID' })
+  @Get('customer/:customerId')
+  @ApiOperation({ summary: 'Get a cart by customer ID' })
   @ApiResponse({ status: 200, description: 'Cart found' })
   @ApiResponse({ status: 404, description: 'Cart not found' })
-  async getCartBySession(
-    @Param('sessionId') sessionId: string,
+  async getCartByCustomer(
+    @Param('customerId') customerId: string,
   ): Promise<CartResponseDto | null> {
-    const query = new GetCartBySessionQuery(sessionId);
+    const query = new GetCartByCustomerQuery(customerId);
     return this.queryBus.execute(query);
   }
 
